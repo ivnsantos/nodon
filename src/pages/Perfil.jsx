@@ -13,9 +13,22 @@ import api from '../utils/api'
 import useAlert from '../hooks/useAlert'
 import AlertModal from '../components/AlertModal'
 import './Perfil.css'
+import ChatInlineCheckout from '../components/GuestHomeChat/ChatInlineCheckout'
+import { isFreeTrialUser, FREE_INTERACTION_LIMIT, readFreeUses } from '../components/GuestHomeChat/guestHomeChatConfig'
+import '../components/GuestHomeChat/GuestHomeChat.css'
 
 const Perfil = () => {
   const { user, selectedClinicData, selectedClinicId, isClienteMaster, getRelacionamento, planoAcesso } = useAuth()
+  const { refreshUser } = useAuth()
+  // Plano comprado pelo Perfil: atualiza a conta e libera a plataforma
+  const handlePlanoComprado = async () => {
+    try {
+      await refreshUser?.()
+    } catch {
+      /* segue com os dados atuais */
+    }
+    window.location.assign('/app')
+  }
   const navigate = useNavigate()
   const { alertConfig, showError, hideAlert } = useAlert()
   const [loading, setLoading] = useState(true)
@@ -439,6 +452,18 @@ const Perfil = () => {
       <div className="perfil-content">
         {activeTab === 'perfil' ? (
           <>
+        {/* Conta grátis (criada pelo chat): plano para comprar, com o checkout em etapas */}
+        {isFreeTrialUser(user) && (
+          <div className="perfil-card perfil-plano-card">
+            <div className="perfil-plano-uso">
+              <strong>Seu plano: Grátis</strong>
+              <span>
+                {Math.max(0, FREE_INTERACTION_LIMIT - readFreeUses())} de {FREE_INTERACTION_LIMIT} interações grátis restantes no chat
+              </span>
+            </div>
+            <ChatInlineCheckout context="perfil" onSuccess={handlePlanoComprado} />
+          </div>
+        )}
         {/* Uso de Tokens - Apenas para ClienteMaster */}
         {isMaster && (
         <div className="perfil-card token-card">

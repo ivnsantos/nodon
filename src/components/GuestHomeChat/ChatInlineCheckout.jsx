@@ -107,7 +107,7 @@ const STEPS = [
 const applyDiscount = (value, discount) =>
   discount > 0 ? Math.max(0, value - (value * discount) / 100) : value
 
-export default function ChatInlineCheckout({ onSuccess }) {
+export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
   const { user, login } = useAuth()
   const [plans, setPlans] = useState([])
   const [loadingPlans, setLoadingPlans] = useState(true)
@@ -413,12 +413,25 @@ export default function ChatInlineCheckout({ onSuccess }) {
   if (step === 'intro') {
     return (
       <div className="guest-home-chat__panel gc-co gc-co--intro">
-        <span className="guest-home-chat__pill">Seu teste grátis terminou</span>
-        <h3>{firstName ? `${firstName}, que bom que você gostou!` : 'Que bom que você gostou!'}</h3>
-        <p className="gc-co__lead">
-          Você usou suas 5 conversas grátis. Para continuar estudando com a NODON sem limite,
-          é só escolher um plano. Leva uns 2 minutos.
-        </p>
+        {context === 'perfil' ? (
+          <>
+            <span className="guest-home-chat__pill">Plano grátis</span>
+            <h3>{firstName ? `${firstName}, libere a NODON completa` : 'Libere a NODON completa'}</h3>
+            <p className="gc-co__lead">
+              Você está no plano grátis, com interações limitadas no chat. Escolha um plano para
+              estudar sem limite. Leva uns 2 minutos.
+            </p>
+          </>
+        ) : (
+          <>
+            <span className="guest-home-chat__pill">Seu teste grátis terminou</span>
+            <h3>{firstName ? `${firstName}, que bom que você gostou!` : 'Que bom que você gostou!'}</h3>
+            <p className="gc-co__lead">
+              Você usou suas 5 conversas grátis. Para continuar estudando com a NODON sem limite,
+              é só escolher um plano. Leva uns 2 minutos.
+            </p>
+          </>
+        )}
 
         {loadingPlans ? (
           <p className="guest-home-chat__muted">Buscando o melhor plano para você...</p>
