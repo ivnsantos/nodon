@@ -40,7 +40,7 @@ const ProtectedRoute = ({ children }) => {
   // 0. Conta criada pelo chat da home, ainda sem plano: entra na área logada pelo chat,
   //    com as interações grátis e a compra do plano dentro dele (sem verificação/assinatura/consultório)
   if (isFreeTrialUser(user)) {
-    if (pathname === '/app/chat') return children
+    if (['/app/chat', '/app/anotacoes', '/app/perfil'].includes(pathname)) return children
     if (pathname.startsWith('/app') || ['/assinatura-pendente', '/select-clinic', '/verify-email'].includes(pathname)) {
       return <Navigate to="/app/chat" replace />
     }

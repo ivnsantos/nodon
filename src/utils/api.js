@@ -42,8 +42,10 @@ api.interceptors.request.use(
       const relacionamentoStr = localStorage.getItem('relacionamento')
       const selectedClinicId = localStorage.getItem('selectedClinicId')
       
-      // Se for plano estudante (planoAcesso = 'chat'), usar o ID do usuário como cliente master
-      if (planoAcesso === 'chat' && userStr) {
+      // Plano estudante (planoAcesso = 'chat') ou conta grátis criada pelo chat:
+      // usar o ID do usuário como cliente master
+      const contaGratis = localStorage.getItem('nodon_free_funnel') === '1'
+      if ((planoAcesso === 'chat' || contaGratis) && userStr) {
         try {
           const user = JSON.parse(userStr)
           if (user.id) {

@@ -346,7 +346,7 @@ const Layout = () => {
             <FontAwesomeIcon icon={faPenToSquare} className="gpt-sb__ico" />
             {!sidebarMinimized && <span>Novo chat</span>}
           </button>
-          {!freeTrial && (
+          {(
             <button
               type="button"
               className={`gpt-sb__item ${location.pathname === '/app/anotacoes' ? 'is-active' : ''}`}
@@ -437,7 +437,7 @@ const Layout = () => {
           <button
             type="button"
             className={`gpt-sb__user ${location.pathname === '/app/perfil' ? 'is-active' : ''}`}
-            onClick={() => { if (!freeTrial) { navigate('/app/perfil'); closeSidebar() } }}
+            onClick={() => { navigate('/app/perfil'); closeSidebar() }}
             title="Perfil"
           >
             <span className="gpt-sb__avatar">{userName.charAt(0).toUpperCase()}</span>

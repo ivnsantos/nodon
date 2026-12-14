@@ -52,7 +52,7 @@ const Anotacoes = () => {
     const planoAcesso = localStorage.getItem('planoAcesso')
     
     // Para plano estudante (planoAcesso = 'chat'), carregar sem selectedClinicData
-    if (planoAcesso === 'chat' && token) {
+    if ((planoAcesso === 'chat' || localStorage.getItem('nodon_free_funnel') === '1') && token) {
       loadAnotacoes()
     } else if (selectedClinicData) {
       loadAnotacoes()
