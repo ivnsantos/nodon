@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import './Auth.css'
@@ -9,8 +9,13 @@ const GoogleCallback = () => {
   const { setUser } = useAuth()
   const [error, setError] = useState('')
   const [processing, setProcessing] = useState(true)
+  // Processa o retorno uma vez só (o React em desenvolvimento roda efeitos duas vezes)
+  const handledRef = useRef(false)
 
   useEffect(() => {
+    if (handledRef.current) return
+    handledRef.current = true
+
     const processCallback = async () => {
       try {
         // Pegar parâmetros da URL

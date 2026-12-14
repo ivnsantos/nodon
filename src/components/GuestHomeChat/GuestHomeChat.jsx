@@ -26,6 +26,8 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 export const CHAT_GOOGLE_PENDING_KEY = 'nodon_chat_google_pending'
 const CHAT_RESUME_KEY = 'nodon_chat_resume'
 
+const GOOGLE_RETRY_KEY = 'nodon_chat_google_retry'
+
 const randomPassword = () => {
   const bytes = new Uint8Array(12)
   window.crypto.getRandomValues(bytes)
@@ -314,49 +316,59 @@ export default function GuestHomeChat({ embedded = false }) {
       return
     }
 
-    // Usuário que já tinha conta
+    // Usuário que já tinha conta: entra direto na área logada
     if (googleAuth.token && googleAuth.user) {
+      sessionStorage.removeItem(GOOGLE_RETRY_KEY)
       localStorage.setItem('token', googleAuth.token)
       localStorage.setItem('user', JSON.stringify(googleAuth.user))
       setUser(googleAuth.user)
       if (hasPaidPlan(googleAuth.user)) {
-        setStage('paid')
-        pushAssistant(`Bem-vindo de volta${googleAuth.user.nome ? `, ${googleAuth.user.nome.split(' ')[0]}` : ''}! Seu plano está ativo, pode continuar.`)
+        navigate('/app', { replace: true })
         return
       }
-      const used = readFreeUses()
-      setFreeUses(used)
-      if (used >= FREE_INTERACTION_LIMIT) {
-        setStage('paywall')
-        pushAssistant('Bem-vindo de volta! Você já usou as interações grátis. Escolha um plano abaixo para continuar.')
-      } else {
-        setStage('free')
-        pushAssistant('Bem-vindo de volta! Pode continuar a conversa.')
-      }
+      // Sem plano pago: segue no funil grátis (interações no chat e depois o plano)
+      markFreeFunnel()
+      navigate('/app/chat', { replace: true })
       return
     }
 
-    // Usuário novo: cria a conta com os dados do Google
+    // Usuário novo: cria a conta com os dados do Google e entra de novo pelo Google.
+    // O backend cria a conta mas não devolve a sessão; o segundo login com Google devolve.
     if (googleAuth.email) {
-      setBusy(true)
-      const base = {
-        nome: googleAuth.nome || googleAuth.email.split('@')[0],
-        name: googleAuth.nome || googleAuth.email.split('@')[0],
-        email: googleAuth.email,
-        password: randomPassword(),
-        tipo: 'master'
-      }
-      let result = await register({ ...base, googleId: googleAuth.googleId, foto: googleAuth.foto || undefined })
-      if (!result?.success) result = await register(base)
-      setBusy(false)
-      if (result?.success) {
-        markFreeFunnel()
-        handleRegistered()
+      if (sessionStorage.getItem(GOOGLE_RETRY_KEY) === '1') {
+        // Já criamos a conta e o Google ainda a trata como nova: não entra em loop
+        sessionStorage.removeItem(GOOGLE_RETRY_KEY)
+        setStage('register')
+        pushAssistant('Sua conta foi criada, mas não consegui entrar automaticamente com o Google. Toque em "Entrar com Google" de novo.')
         return
       }
-      setRegisterPrefill({ nome: googleAuth.nome || '', email: googleAuth.email })
-      setStage('register')
-      pushAssistant('Quase lá! Já preenchi seu nome e e-mail do Google — só crie uma senha abaixo para finalizar.')
+      setBusy(true)
+      const nome = googleAuth.nome || googleAuth.email.split('@')[0]
+      try {
+        await api.post('/auth/register-master', {
+          nome,
+          name: nome,
+          email: googleAuth.email,
+          password: randomPassword(),
+          tipo: 'master',
+          googleId: googleAuth.googleId || undefined,
+          foto: googleAuth.foto || undefined
+        })
+      } catch (registerError) {
+        // 409 = conta já existe: tudo bem, segue para o login com Google
+        if (registerError.response?.status !== 409) {
+          setBusy(false)
+          setStage('register')
+          const message = registerError.response?.data?.message
+          pushAssistant(`Não consegui criar sua conta com o Google${message ? `: ${message}` : ''}. Tente de novo ou cadastre com e-mail.`)
+          return
+        }
+      }
+      markFreeFunnel()
+      writeFreeUses(0)
+      sessionStorage.setItem(GOOGLE_RETRY_KEY, '1')
+      pushAssistant('Conta criada! Entrando com o Google…')
+      handleGoogleStart()
       return
     }
 

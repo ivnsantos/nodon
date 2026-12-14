@@ -46,22 +46,15 @@ const ProtectedRoute = ({ children }) => {
     }
   }
 
-  const phoneVerified = user.isEmailVerified || user.phoneVerified || user.emailVerified || false
-  const allowedPathsWithoutVerification = ['/verify-email', '/select-clinic', '/assinatura-pendente', '/usuario-inativo']
+  // Telefone não precisa mais ser verificado para usar a plataforma
+  const phoneVerified = true
   
-  // 1. PRIMEIRO: Verificar se o telefone está validado
-  if (!allowedPathsWithoutVerification.includes(pathname) && !phoneVerified) {
-    const telefone = user.telefone || user.phone || user.telefoneCelular || ''
-    if (telefone) {
-      return <Navigate to={`/verify-email?telefone=${encodeURIComponent(telefone)}`} replace />
-    } else {
-      return <Navigate to="/verify-email" replace />
-    }
-  }
+  // 1. Verificação de telefone por SMS não é mais obrigatória:
+  //    o telefone é pedido só no pagamento.
 
   // 2. SEGUNDO: Verificar se assinatura é null (usuário sem assinatura ativa)
   // Bloquear TODAS as rotas exceto /assinatura-pendente
-  if (phoneVerified && user.assinatura === null && pathname !== '/assinatura-pendente') {
+  if (user.assinatura === null && pathname !== '/assinatura-pendente') {
     return <Navigate to="/assinatura-pendente" replace />
   }
 

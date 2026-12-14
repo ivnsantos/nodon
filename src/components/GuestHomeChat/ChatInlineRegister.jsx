@@ -6,32 +6,11 @@ import { useAuth } from '../../context/useAuth'
 import api from '../../utils/api'
 import { markFreeFunnel, writeFreeUses } from './guestHomeChatConfig'
 
-const formatPhone = (value) => {
-  let numbers = value.replace(/\D/g, '')
-  if (numbers.startsWith('55')) numbers = numbers.substring(2)
-  numbers = numbers.substring(0, 11)
-  if (numbers.length <= 10) {
-    return numbers.replace(/(\d{2})(\d{4})(\d{0,4})/, (_, ddd, p1, p2) => {
-      if (p2) return `(${ddd}) ${p1}-${p2}`
-      if (p1) return `(${ddd}) ${p1}`
-      if (ddd) return `(${ddd})`
-      return numbers
-    })
-  }
-  return numbers.replace(/(\d{2})(\d{5})(\d{0,4})/, (_, ddd, p1, p2) => {
-    if (p2) return `(${ddd}) ${p1}-${p2}`
-    if (p1) return `(${ddd}) ${p1}`
-    if (ddd) return `(${ddd})`
-    return numbers
-  })
-}
-
 export default function ChatInlineRegister({ onSuccess, onGoogle, prefill }) {
   const { login } = useAuth()
   const [form, setForm] = useState({
     nome: '',
     email: '',
-    telefone: '',
     password: '',
     confirmPassword: ''
   })
@@ -58,7 +37,7 @@ export default function ChatInlineRegister({ onSuccess, onGoogle, prefill }) {
     const { name, value } = event.target
     setForm((prev) => ({
       ...prev,
-      [name]: name === 'telefone' ? formatPhone(value) : value
+      [name]: value
     }))
   }
 
@@ -81,14 +60,13 @@ export default function ChatInlineRegister({ onSuccess, onGoogle, prefill }) {
 
     setLoading(true)
     try {
-      const phoneDigits = form.telefone.replace(/\D/g, '')
+      // Telefone não é pedido no cadastro: só no pagamento
       const payload = {
         nome: form.nome.trim(),
         name: form.nome.trim(),
         email: form.email.trim(),
         password: form.password,
-        tipo: 'master',
-        telefone: phoneDigits ? (phoneDigits.startsWith('55') ? phoneDigits : `55${phoneDigits}`) : undefined
+        tipo: 'master'
       }
 
       try {
@@ -152,13 +130,9 @@ export default function ChatInlineRegister({ onSuccess, onGoogle, prefill }) {
           <span>Nome</span>
           <input name="nome" value={form.nome} onChange={onChange} autoComplete="name" required />
         </label>
-        <label>
+        <label className="full">
           <span>E-mail</span>
           <input type="email" name="email" value={form.email} onChange={onChange} autoComplete="email" required />
-        </label>
-        <label>
-          <span>Telefone</span>
-          <input name="telefone" value={form.telefone} onChange={onChange} placeholder="(11) 98765-4321" />
         </label>
         <label>
           <span>Senha</span>
