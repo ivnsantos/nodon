@@ -1,17 +1,36 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { 
   faChartBar, faUsers, faFileAlt, faComments, faSignOutAlt, faUserFriends,
   faBars, faTimes, faUserMd, faChevronLeft, faChevronRight, faUserCircle, faBuilding,
   faCalendarAlt, faClipboardQuestion, faComment, faDollarSign, faStickyNote,
-  faFileInvoiceDollar
+  faFileInvoiceDollar, faPenToSquare, faChevronDown, faBriefcaseMedical
 } from '@fortawesome/free-solid-svg-icons'
+import api from '../../utils/api'
+import { isFreeTrialUser } from '../GuestHomeChat/guestHomeChatConfig'
+import './SidebarGpt.css'
 import { useAuth } from '../../context/useAuth'
 import { useChatHeader } from '../../context/ChatHeaderContext'
 import ChatHeader from '../ChatHeader'
 import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../../utils/nodonLogos'
 import './Layout.css'
+
+// Agrupa conversas como o ChatGPT: Hoje, Ontem, 7 dias, 30 dias, Mais antigas
+const agruparConversas = (lista) => {
+  const hoje = new Date()
+  hoje.setHours(0, 0, 0, 0)
+  const dia = 24 * 60 * 60 * 1000
+  const grupos = new Map()
+  lista.forEach((conv) => {
+    const d = conv.data ? new Date(conv.data) : null
+    const diff = d ? Math.floor((hoje - new Date(d).setHours(0, 0, 0, 0)) / dia) : 999
+    const nome = diff <= 0 ? 'Hoje' : diff === 1 ? 'Ontem' : diff <= 7 ? 'Últimos 7 dias' : diff <= 30 ? 'Últimos 30 dias' : 'Mais antigas'
+    if (!grupos.has(nome)) grupos.set(nome, [])
+    grupos.get(nome).push(conv)
+  })
+  return [...grupos.entries()]
+}
 
 const Layout = () => {
   const navigate = useNavigate()
@@ -22,6 +41,46 @@ const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarMinimized, setSidebarMinimized] = useState(false)
   const [expandedSubmenu, setExpandedSubmenu] = useState(null)
+  const [conversas, setConversas] = useState([])
+  const [gestaoAberta, setGestaoAberta] = useState(false)
+  const freeTrial = isFreeTrialUser(user)
+  const conversaAtual = new URLSearchParams(location.search).get('c')
+
+  // Histórico de conversas do chat (lista da barra lateral, estilo ChatGPT)
+  const carregarConversas = useCallback(async () => {
+    if (!user || freeTrial) return
+    try {
+      const response = await api.get('/chat/conversations')
+      let data = response.data
+      if (data?.data?.data) data = data.data.data
+      else if (data?.data) data = data.data
+      const lista = Array.isArray(data)
+        ? data
+        : data?.conversations || data?.history || data?.chats || []
+      setConversas(
+        lista
+          .map((conv) => {
+            const firstUser = Array.isArray(conv.messages) ? conv.messages.find((m) => m.role === 'user') : null
+            return {
+              id: conv.conversationId || conv.id || conv._id,
+              titulo: (conv.title || conv.mensagem || conv.message || conv.userMessage || firstUser?.content || 'Nova conversa').trim(),
+              data: conv.updatedAt || conv.updated_at || conv.created_at || conv.createdAt
+            }
+          })
+          .filter((conv) => conv.id)
+          .sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0))
+      )
+    } catch {
+      /* sem histórico: a lista fica vazia */
+    }
+  }, [user, freeTrial])
+
+  useEffect(() => {
+    carregarConversas()
+    const onChange = () => carregarConversas()
+    window.addEventListener('nodon:conversas-atualizadas', onChange)
+    return () => window.removeEventListener('nodon:conversas-atualizadas', onChange)
+  }, [carregarConversas])
   
   // Carregar dados completos do cliente master ao acessar /app
   // Isso garante que sempre temos os dados atualizados do plano, incluindo limiteAnalises
@@ -157,6 +216,16 @@ const Layout = () => {
     }
   }
 
+  // Itens de gestão (tudo que não é chat, anotações e perfil)
+  const gestaoItems = menuItems.filter(
+    (item) => !['/app/chat', '/app/anotacoes', '/app/perfil'].includes(item.path)
+  )
+  const gestaoAtiva = gestaoItems.some(
+    (item) => location.pathname === item.path ||
+      (item.path === '/app/dashboard' && location.pathname === '/app') ||
+      (item.path !== '/app/dashboard' && location.pathname.startsWith(`${item.path}/`))
+  )
+
   const handleLogout = async () => {
     await logout()
     navigate('/login')
@@ -249,140 +318,140 @@ const Layout = () => {
         )}
       </div>
 
-      <aside className={`sidebar ${sidebarOpen ? 'open' : ''} ${sidebarMinimized ? 'minimized' : ''}`}>
-        <div className="sidebar-header">
+      <aside className={`sidebar gpt-sb ${sidebarOpen ? 'open' : ''} ${sidebarMinimized ? 'minimized' : ''}`}>
+        <div className="gpt-sb__top">
           {!sidebarMinimized && (
-            <>
-              <div className="logo">
-                <img src={clinicLogo} alt={clinicName} className="logo-image" />
-                <h1 className="logo-text" style={{ color: clinicColor }}>{clinicName}</h1>
-                {clinicDocumento && (
-                  <p style={{
-                    fontSize: '0.75rem',
-                    color: '#9ca3af',
-                    marginTop: '0.25rem'
-                  }}>
-                    {clinicDocumento}
-                  </p>
-                )}
-                <button className="minimize-btn" onClick={toggleMinimize} title={sidebarMinimized ? 'Expandir menu' : 'Minimizar menu'}>
-                  <FontAwesomeIcon icon={sidebarMinimized ? faChevronRight : faChevronLeft} />
-                </button>
-              </div>
-            </>
+            <button type="button" className="gpt-sb__brand" onClick={() => { navigate('/app/chat'); closeSidebar() }}>
+              <img src={clinicLogo} alt={clinicName} />
+              <span>{clinicName}</span>
+            </button>
           )}
-          {sidebarMinimized && (
-            <div className="logo-minimized">
-              <img src={clinicLogo} alt={clinicName} className="logo-image-minimized" />
-              <button className="minimize-btn" onClick={toggleMinimize} title={sidebarMinimized ? 'Expandir menu' : 'Minimizar menu'}>
-                <FontAwesomeIcon icon={sidebarMinimized ? faChevronRight : faChevronLeft} />
-              </button>
-            </div>
-          )}
+          <button
+            type="button"
+            className="gpt-sb__icon-btn gpt-sb__collapse"
+            onClick={toggleMinimize}
+            title={sidebarMinimized ? 'Abrir barra lateral' : 'Fechar barra lateral'}
+          >
+            <FontAwesomeIcon icon={sidebarMinimized ? faChevronRight : faChevronLeft} />
+          </button>
         </div>
-        
-        <nav className="sidebar-nav">
-          {menuItems.map((item) => {
-            const hasSubmenu = item.submenu && item.submenu.length > 0
-            const isSubmenuExpanded = expandedSubmenu === item.path
-            const isActive = location.pathname === item.path || 
-                           (item.path === '/app/dashboard' && location.pathname === '/app') ||
-                           (hasSubmenu && item.submenu.some(subItem => location.pathname === subItem.path))
-            
-            return (
-              <div key={item.path} className="nav-item-wrapper">
-                <button
-                  className={`nav-item ${isActive ? 'active' : ''} ${hasSubmenu ? 'has-submenu' : ''}`}
-                  onClick={() => {
-                    if (hasSubmenu) {
-                      setExpandedSubmenu(isSubmenuExpanded ? null : item.path)
-                    } else {
-                      navigate(item.path)
-                      closeSidebar()
-                    }
-                  }}
-                  title={sidebarMinimized ? item.label : ''}
-                >
-                  <span className="nav-icon">
-                    <FontAwesomeIcon icon={item.icon} />
-                  </span>
-                  {!sidebarMinimized && <span className="nav-label">{item.label}</span>}
-                  {!sidebarMinimized && hasSubmenu && (
-                    <FontAwesomeIcon 
-                      icon={faChevronRight} 
-                      className={`submenu-arrow ${isSubmenuExpanded ? 'expanded' : ''}`}
-                    />
-                  )}
-                </button>
-                {hasSubmenu && isSubmenuExpanded && !sidebarMinimized && (
-                  <div className="submenu">
-                    {item.submenu.map((subItem) => {
-                      const isSubActive = location.pathname === subItem.path
-                      return (
-                        <button
-                          key={subItem.path}
-                          className={`submenu-item ${isSubActive ? 'active' : ''}`}
-                          onClick={() => {
-                            navigate(subItem.path)
-                            closeSidebar()
-                          }}
-                        >
-                          <span className="nav-icon">
-                            <FontAwesomeIcon icon={subItem.icon} />
-                          </span>
-                          <span className="nav-label">{subItem.label}</span>
-                        </button>
-                      )}
-                    )}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-          
-          {/* Botão no final do menu - Não mostrar para plano estudante */}
-          {planoAcesso !== 'chat' && (
-            <div className="nav-menu-footer">
-              <button 
-                className="nav-item clinic-btn-nav" 
-                onClick={() => {
-                  clearUserComumId()
-                  navigate('/select-clinic')
-                  closeSidebar()
-                }}
-                title={sidebarMinimized ? 'Voltar para o Inicio' : ''}
+
+        <nav className="gpt-sb__nav">
+          <button
+            type="button"
+            className="gpt-sb__item"
+            onClick={() => { navigate(`/app/chat?novo=${Date.now()}`); closeSidebar() }}
+            title="Novo chat"
+          >
+            <FontAwesomeIcon icon={faPenToSquare} className="gpt-sb__ico" />
+            {!sidebarMinimized && <span>Novo chat</span>}
+          </button>
+          {!freeTrial && (
+            <button
+              type="button"
+              className={`gpt-sb__item ${location.pathname === '/app/anotacoes' ? 'is-active' : ''}`}
+              onClick={() => { navigate('/app/anotacoes'); closeSidebar() }}
+              title="Anotações"
+            >
+              <FontAwesomeIcon icon={faStickyNote} className="gpt-sb__ico" />
+              {!sidebarMinimized && <span>Anotações</span>}
+            </button>
+          )}
+
+          {/* Telas de gestão do consultório: só para planos com acesso completo */}
+          {!freeTrial && gestaoItems.length > 0 && (
+            <div className="gpt-sb__group">
+              <button
+                type="button"
+                className={`gpt-sb__item ${gestaoAtiva ? 'is-active-soft' : ''}`}
+                onClick={() => (sidebarMinimized ? (setSidebarMinimized(false), setGestaoAberta(true)) : setGestaoAberta(!gestaoAberta))}
+                title="Consultório"
               >
-                <span className="nav-icon">
-                  <FontAwesomeIcon icon={faBuilding} />
-                </span>
-                {!sidebarMinimized && <span className="nav-label">Voltar para o Inicio</span>}
+                <FontAwesomeIcon icon={faBriefcaseMedical} className="gpt-sb__ico" />
+                {!sidebarMinimized && <span>Consultório</span>}
+                {!sidebarMinimized && (
+                  <FontAwesomeIcon icon={faChevronDown} className={`gpt-sb__caret ${gestaoAberta || gestaoAtiva ? 'is-open' : ''}`} />
+                )}
               </button>
+              {!sidebarMinimized && (gestaoAberta || gestaoAtiva) && (
+                <div className="gpt-sb__sub">
+                  {gestaoItems.map((item) => {
+                    const ativo = location.pathname === item.path ||
+                      (item.path === '/app/dashboard' && location.pathname === '/app') ||
+                      (item.path !== '/app/dashboard' && location.pathname.startsWith(`${item.path}/`))
+                    return (
+                      <button
+                        key={item.path}
+                        type="button"
+                        className={`gpt-sb__item gpt-sb__item--sub ${ativo ? 'is-active' : ''}`}
+                        onClick={() => { navigate(item.path); closeSidebar() }}
+                      >
+                        <FontAwesomeIcon icon={item.icon} className="gpt-sb__ico" />
+                        <span>{item.label}</span>
+                      </button>
+                    )
+                  })}
+                  {planoAcesso !== 'chat' && (
+                    <button
+                      type="button"
+                      className="gpt-sb__item gpt-sb__item--sub"
+                      onClick={() => { clearUserComumId(); navigate('/select-clinic'); closeSidebar() }}
+                    >
+                      <FontAwesomeIcon icon={faBuilding} className="gpt-sb__ico" />
+                      <span>Trocar consultório</span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </nav>
 
-        <div className="sidebar-footer">
+        {!sidebarMinimized && !freeTrial && (
+          <div className="gpt-sb__history">
+            {conversas.length === 0 ? (
+              <p className="gpt-sb__empty">Suas conversas aparecem aqui.</p>
+            ) : (
+              agruparConversas(conversas).map(([grupo, itens]) => (
+                <div key={grupo} className="gpt-sb__hgroup">
+                  <div className="gpt-sb__hlabel">{grupo}</div>
+                  {itens.map((conv) => (
+                    <button
+                      key={conv.id}
+                      type="button"
+                      className={`gpt-sb__conv ${location.pathname === '/app/chat' && conversaAtual === String(conv.id) ? 'is-active' : ''}`}
+                      onClick={() => { navigate(`/app/chat?c=${conv.id}`); closeSidebar() }}
+                      title={conv.titulo}
+                    >
+                      {conv.titulo}
+                    </button>
+                  ))}
+                </div>
+              ))
+            )}
+          </div>
+        )}
+        {(sidebarMinimized || freeTrial) && <div className="gpt-sb__spacer" />}
+
+        <div className="gpt-sb__footer">
+          <button
+            type="button"
+            className={`gpt-sb__user ${location.pathname === '/app/perfil' ? 'is-active' : ''}`}
+            onClick={() => { if (!freeTrial) { navigate('/app/perfil'); closeSidebar() } }}
+            title="Perfil"
+          >
+            <span className="gpt-sb__avatar">{userName.charAt(0).toUpperCase()}</span>
+            {!sidebarMinimized && (
+              <span className="gpt-sb__user-text">
+                <strong>{userDisplayName}</strong>
+                <small>{freeTrial ? 'Plano grátis' : 'Perfil'}</small>
+              </span>
+            )}
+          </button>
           {!sidebarMinimized && (
-            <div className="user-info-footer">
-              <div className="user-avatar">
-                {userName.charAt(0).toUpperCase()}
-              </div>
-              <div className="user-name-footer">
-                {userDisplayName}
-              </div>
-              <button 
-                className="logout-btn-footer" 
-                onClick={handleLogout}
-                title="Sair"
-              >
-                <FontAwesomeIcon icon={faSignOutAlt} />
-              </button>
-            </div>
-          )}
-          {sidebarMinimized && (
-            <div className="user-avatar-minimized">
-              {userName.charAt(0).toUpperCase()}
-            </div>
+            <button type="button" className="gpt-sb__icon-btn" onClick={handleLogout} title="Sair">
+              <FontAwesomeIcon icon={faSignOutAlt} />
+            </button>
           )}
         </div>
       </aside>

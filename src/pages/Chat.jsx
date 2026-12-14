@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { useSearchParams } from 'react-router-dom'
 import { 
   faComments, faRobot, faPaperPlane, faUser, faShieldAlt,
   faHistory, faBars, faTimes, faPlus, faExclamationTriangle, faLock, faStop,
@@ -437,6 +438,28 @@ const Chat = () => {
     setCurrentConversationId(null)
     setShowHistory(false)
   }
+
+  // Barra lateral (estilo ChatGPT): ?c=<id> abre uma conversa, ?novo=<n> começa outra
+  const [searchParams] = useSearchParams()
+  const conversaParam = searchParams.get('c')
+  const novoParam = searchParams.get('novo')
+  useEffect(() => {
+    if (conversaParam && conversaParam !== String(currentConversationId || '')) {
+      loadConversation(conversaParam)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conversaParam])
+  useEffect(() => {
+    if (novoParam) startNewConversation()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [novoParam])
+
+  // Conversa nova criada pelo envio: atualiza o histórico da barra lateral
+  useEffect(() => {
+    if (currentConversationId) {
+      window.dispatchEvent(new Event('nodon:conversas-atualizadas'))
+    }
+  }, [currentConversationId])
 
   const handleInputFocus = () => {
     // Quando o input recebe foco, garantir que fique visível

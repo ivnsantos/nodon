@@ -92,7 +92,9 @@ export const streamAuthenticatedChat = async ({
   conversationId,
   images,
   audioBlob,
-  onChunk
+  onChunk,
+  clienteMasterId,
+  masterHeader = true
 }) => {
   const token = localStorage.getItem('token')
   if (!token) throw new Error('Faça login para continuar a conversa.')
@@ -105,13 +107,14 @@ export const streamAuthenticatedChat = async ({
 
   try {
     const user = userStr ? JSON.parse(userStr) : null
-    if (user?.id) headers['X-Cliente-Master-Id'] = user.id
+    if (user?.id && masterHeader) headers['X-Cliente-Master-Id'] = user.id
+    if (!clienteMasterId && user?.id) clienteMasterId = user.id
   } catch {
     /* ignore */
   }
 
   const payload = {
-    clienteMasterId: headers['X-Cliente-Master-Id'],
+    clienteMasterId,
     history: history?.length ? history : undefined,
     conversationId: conversationId || undefined
   }

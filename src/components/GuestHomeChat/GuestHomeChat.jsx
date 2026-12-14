@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowUp, faImage, faMicrophone, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons'
@@ -55,13 +55,20 @@ const WELCOME_MESSAGE = {
 
 const withWelcome = (list) => [WELCOME_MESSAGE, ...list.filter((msg) => !msg.intro)]
 
+// Boas-vindas do chat da plataforma (plano ativo)
+const paidWelcome = (user) => ({
+  role: 'assistant',
+  intro: true,
+  content: `**Olá${user?.nome ? `, ${user.nome.split(' ')[0]}` : ''}! Como posso ajudar hoje?**\n\nPergunte por texto, voz ou imagem.`
+})
+
 const SUGGESTIONS = [
   'Sou estudante de medicina',
   'Sou da enfermagem',
   'Sou da odontologia'
 ]
 
-export default function GuestHomeChat({ embedded = false }) {
+export default function GuestHomeChat({ embedded = false, mode = 'free', clienteMasterId = null, masterHeader = true }) {
   const { user, setUser, register, refreshUser } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
@@ -102,6 +109,13 @@ export default function GuestHomeChat({ embedded = false }) {
       return
     }
 
+    if (embedded && mode === 'paid') {
+      // Plataforma com plano ativo: mesmo chat da home, liberado
+      setStage('paid')
+      setMessages([paidWelcome(user)])
+      return
+    }
+
     if (embedded) {
       // Dentro da área logada: boas-vindas de conta nova, sem o texto de visitante
       const used = readFreeUses()
@@ -134,6 +148,52 @@ export default function GuestHomeChat({ embedded = false }) {
     }
   }, [user])
 
+  // Barra lateral da plataforma: ?c=<id> abre uma conversa, ?novo=<n> começa outra
+  const [searchParams] = useSearchParams()
+  const conversaParam = embedded && mode === 'paid' ? searchParams.get('c') : null
+  const novoParam = embedded && mode === 'paid' ? searchParams.get('novo') : null
+
+  useEffect(() => {
+    if (!conversaParam || conversaParam === String(conversationId || '')) return
+    let cancelado = false
+    ;(async () => {
+      setBusy(true)
+      try {
+        const response = await api.get(`/chat/history/${conversaParam}`)
+        let data = response.data
+        if (data?.data?.data) data = data.data.data
+        else if (data?.data) data = data.data
+        const lista = Array.isArray(data?.messages) ? data.messages : Array.isArray(data) ? data : []
+        const historico = lista
+          .filter((msg) => msg.role === 'user' || msg.role === 'assistant')
+          .map((msg) => ({
+            role: msg.role,
+            content: msg.content || msg.mensagem || msg.text || '',
+            images: Array.isArray(msg.imageUrls) && msg.imageUrls.length ? msg.imageUrls : undefined
+          }))
+        if (cancelado) return
+        setConversationId(conversaParam)
+        setMessages(historico.length ? historico : [paidWelcome(user)])
+      } catch {
+        if (!cancelado) pushAssistant('Não consegui abrir essa conversa agora. Tente de novo em instantes.')
+      } finally {
+        if (!cancelado) setBusy(false)
+      }
+    })()
+    return () => {
+      cancelado = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conversaParam])
+
+  useEffect(() => {
+    if (!novoParam) return
+    setConversationId(null)
+    setMessages([paidWelcome(user)])
+    setInput('')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [novoParam])
+
   useEffect(() => {
     const el = listRef.current
     if (el) el.scrollTop = el.scrollHeight
@@ -165,6 +225,8 @@ export default function GuestHomeChat({ embedded = false }) {
       conversationId,
       images: extras.images,
       audioBlob: extras.audioBlob,
+      clienteMasterId: clienteMasterId || undefined,
+      masterHeader,
       onChunk: (chunk) => {
         setMessages((prev) => {
           const next = [...prev]
@@ -176,7 +238,13 @@ export default function GuestHomeChat({ embedded = false }) {
         })
       }
     })
-    if (result.conversationId) setConversationId(result.conversationId)
+    if (result.conversationId) {
+      if (result.conversationId !== conversationId && embedded) {
+        // Conversa nova: entra no histórico da barra lateral
+        window.dispatchEvent(new Event('nodon:conversas-atualizadas'))
+      }
+      setConversationId(result.conversationId)
+    }
     setMessages((prev) => {
       const next = [...prev]
       const last = next[next.length - 1]
@@ -456,7 +524,7 @@ export default function GuestHomeChat({ embedded = false }) {
           </div>
         ) : null}
 
-        {stage !== 'guest' ? <div className="guest-home-chat__status">{statusLabel}</div> : null}
+        {stage !== 'guest' && !(embedded && stage === 'paid') ? <div className="guest-home-chat__status">{statusLabel}</div> : null}
 
         <form
           className="guest-home-chat__composer"
