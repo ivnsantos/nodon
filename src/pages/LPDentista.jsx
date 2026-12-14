@@ -37,6 +37,7 @@ import PlanosSaudeCarousel from '../components/PlanoSaudeCard/PlanosSaudeCarouse
 import './LPDentista.css'
 import '../components/ChatPromptStarter/ChatPromptStarter.css'
 import '../styles/LPEliteTheme.css'
+import LoginShortcut from '../components/LoginShortcut/LoginShortcut'
 
 const LPDentista = () => {
   const navigate = useNavigate()
@@ -441,6 +442,7 @@ const LPDentista = () => {
                 Começar Agora
               </button>
             </nav>
+            <LoginShortcut inline />
             <button className="mobile-menu-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               <FontAwesomeIcon icon={mobileMenuOpen ? faTimes : faBars} />
             </button>

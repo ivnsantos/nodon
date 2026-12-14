@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEnvelope, faLock, faArrowRight, faXRay, faFileMedical, faSearch, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import { faGoogle, faFacebook } from '@fortawesome/free-brands-svg-icons'
 import api from '../utils/api'
-import { NODON_LOGO_DARK_BG as nodoLogo } from '../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import './Auth.css'
 
 // URL base da API
@@ -79,7 +79,7 @@ const Login = () => {
         <div className="auth-branding">
           <h1 className="auth-brand-title">NODON</h1>
           <p className="auth-brand-subtitle">
-            Plataforma inteligente para Suade
+            Plataforma inteligente para saúde
           </p>
           <div className="auth-features">
             <div className="auth-feature-item">

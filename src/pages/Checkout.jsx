@@ -17,7 +17,7 @@ import {
 import FloatingWhatsApp from '../components/FloatingWhatsApp'
 import PlanosSaudeCarousel from '../components/PlanoSaudeCard/PlanosSaudeCarousel'
 import axios from 'axios'
-import { NODON_LOGO_DARK_BG as nodoLogo } from '../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import api from '../utils/api'
 import { mapPlanosCheckout } from '../utils/checkoutPlans'
 import { getCicloFromPlano } from '../utils/planoCiclo'
@@ -132,7 +132,7 @@ const Checkout = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const origemParam = searchParams.get('origem')
   const origemSaude = origemParam === 'saude' || origemParam === 'estudante'
-
+  
   const [selectedPlan, setSelectedPlan] = useState(null)
   const [plans, setPlans] = useState([])
   const [loadingPlans, setLoadingPlans] = useState(true)
@@ -143,7 +143,7 @@ const Checkout = () => {
   const [couponApplied, setCouponApplied] = useState(false)
   const [appliedCoupon, setAppliedCoupon] = useState(null)
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false)
-
+  
   const [formData, setFormData] = useState({
     nome: '',
     email: '',
@@ -333,10 +333,10 @@ const Checkout = () => {
     try {
       const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`)
       const data = await res.json()
-      if (data.erro) {
+        if (data.erro) {
         showAlert('CEP não encontrado. Preencha o endereço manualmente.', 'error')
-        return
-      }
+          return
+        }
       setFormData((p) => ({
         ...p,
         rua: data.logradouro || p.rua,
@@ -393,17 +393,17 @@ const Checkout = () => {
     const payload = {
       name: formData.nome.trim(),
       email: formData.email.trim(),
-      password: formData.password,
-      cpf: formData.cpf.replace(/\D/g, ''),
+        password: formData.password,
+        cpf: formData.cpf.replace(/\D/g, ''),
       phone: normalizePhone(),
-      postalCode: formData.cep.replace(/\D/g, ''),
-      address: formData.rua,
-      addressNumber: formData.numero,
-      complement: formData.complemento || '',
-      province: formData.bairro,
-      city: formData.cidade,
-      state: formData.estado
-    }
+        postalCode: formData.cep.replace(/\D/g, ''),
+        address: formData.rua,
+        addressNumber: formData.numero,
+        complement: formData.complemento || '',
+        province: formData.bairro,
+        city: formData.cidade,
+        state: formData.estado
+      }
     const response = await api.post('/assinaturas/customer', payload)
     const outer = response.data?.data
     const inner = outer?.data ?? outer
@@ -451,15 +451,15 @@ const Checkout = () => {
 
         if (status === 'CONFIRMED') {
           finishSuccess(paymentId)
-          return
-        }
+        return
+      }
         if (attempts >= maxAttempts) {
           setIsPolling(false)
           setIsSubmitting(false)
           setShowPollingModal(false)
           showAlert('Não foi possível confirmar o pagamento. Verifique mais tarde.', 'error')
-          return
-        }
+        return
+      }
         setTimeout(poll, interval)
       } catch {
         if (attempts >= maxAttempts) {
@@ -467,8 +467,8 @@ const Checkout = () => {
           setIsSubmitting(false)
           setShowPollingModal(false)
           showAlert('Erro ao verificar pagamento.', 'error')
-          return
-        }
+        return
+      }
         setTimeout(poll, interval)
       }
     }
@@ -502,14 +502,14 @@ const Checkout = () => {
       }
 
       const { token, lastFourDigits, brand } = await tokenizeCardPagarMe({
-        number: formData.numeroCartao,
-        holder_name: formData.nomeCartao,
-        holder_document: formData.cpf,
-        exp_month: expiryMonth || '01',
+          number: formData.numeroCartao,
+          holder_name: formData.nomeCartao,
+          holder_document: formData.cpf,
+          exp_month: expiryMonth || '01',
         exp_year: expiryYear?.length === 2 ? expiryYear : (expiryYear || '').slice(-2),
-        cvv: formData.cvv,
-        billing_address
-      })
+          cvv: formData.cvv,
+          billing_address
+        })
 
       const checkoutPayload = {
         userId: uid,
@@ -540,7 +540,7 @@ const Checkout = () => {
       const orderId = responseData?.orderId ?? responseData?.order?.id ?? innerData?.orderId
       const paymentId = orderId || pagamento?.id || assinatura?.id
       const paymentStatus = pagamento?.status || (assinatura?.status === 'ACTIVE' ? 'CONFIRMED' : null)
-
+      
       if (
         (statusCode === 200 || statusCode === 201 || response.status === 201) &&
         (assinatura?.status === 'ACTIVE' || paymentStatus === 'CONFIRMED')
@@ -548,7 +548,7 @@ const Checkout = () => {
         finishSuccess(paymentId)
         return
       }
-
+      
       if (statusCode === 202 && paymentStatus === 'PENDING') {
         setShowLoadingModal(false)
         setIsPolling(true)
@@ -557,7 +557,7 @@ const Checkout = () => {
         await pollPaymentStatus(paymentId)
         return
       }
-
+      
       throw new Error('Resposta inesperada do pagamento. Tente novamente.')
     } catch (error) {
       const msg =
@@ -593,17 +593,17 @@ const Checkout = () => {
           <section className="checkout-plans-section" aria-label="Escolha do plano">
             <div className="checkout-plans-section-head">
               <div>
-                <h2>Escolha seu plano</h2>
+              <h2>Escolha seu plano</h2>
                 <p className="checkout-plans-hint">
                   Compare e clique no card para selecionar.
                 </p>
-              </div>
+                  </div>
               {!loadingPlans && plans.length > 0 && (
                 <span className="checkout-plans-count">{plans.length} plano{plans.length !== 1 ? 's' : ''}</span>
-              )}
-            </div>
+                )}
+              </div>
 
-            {loadingPlans ? (
+              {loadingPlans ? (
               <div className="checkout-plans-grid checkout-plans-grid--loading">
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="checkout-plan-card checkout-plan-card--skeleton" aria-hidden="true">
@@ -617,8 +617,8 @@ const Checkout = () => {
             ) : plans.length === 0 ? (
               <div className="checkout-plans-empty">
                 <p>Nenhum plano disponível no momento.</p>
-              </div>
-            ) : (
+                </div>
+              ) : (
               <>
               <PlanosSaudeCarousel
                 className="planos-saude-carousel--checkout"
@@ -634,7 +634,7 @@ const Checkout = () => {
                     (plan.oldPrice && !couponApplied) ||
                     (couponApplied && plan.price !== finalPrice)
                   const cicloInfo = getCicloFromPlano(plan)
-
+                  
                   return (
                     <div
                       key={plan.id}
@@ -665,8 +665,8 @@ const Checkout = () => {
                           <span className="checkout-plan-selected-pill">
                             <FontAwesomeIcon icon={faCheckCircle} /> Selecionado
                           </span>
-                        )}
-                      </div>
+                          )}
+                        </div>
 
                       <div className="checkout-plan-card-price">
                         {showOldPrice && (
@@ -690,23 +690,23 @@ const Checkout = () => {
 
                       {plan.features?.length > 0 && (
                         <>
-                          <button
-                            type="button"
+                      <button 
+                        type="button"
                             className="checkout-plan-features-toggle"
                             onClick={(e) => togglePlanFeatures(plan.id, e)}
                           >
                             {expanded ? 'Ocultar recursos' : 'Ver recursos'}
                             <FontAwesomeIcon icon={faChevronDown} className={expanded ? 'expanded' : ''} />
-                          </button>
+                      </button>
                           {expanded && (
                             <ul className="checkout-plan-card-features">
                               {plan.features.map((f, i) => (
                                 <li key={i}>
-                                  <FontAwesomeIcon icon={faCheckCircle} />
+                              <FontAwesomeIcon icon={faCheckCircle} />
                                   <span>{f}</span>
-                                </li>
-                              ))}
-                            </ul>
+                            </li>
+                          ))}
+                        </ul>
                           )}
                         </>
                       )}
@@ -716,7 +716,7 @@ const Checkout = () => {
                       </span>
                     </div>
                   )
-                })}
+                  })}
               </PlanosSaudeCarousel>
               <p className="checkout-plans-continue-hint">Cadastro e pagamento abaixo ↓</p>
               </>
@@ -731,14 +731,14 @@ const Checkout = () => {
                       <strong>{appliedCoupon.name}</strong>
                       <span className="checkout-coupon-applied-pct">−{discount}%</span>
                     </span>
-                    <button
-                      type="button"
+                      <button 
+                        type="button"
                       className="btn-coupon-remove btn-coupon-remove--link"
                       onClick={removeCoupon}
                     >
                       Remover
-                    </button>
-                  </div>
+                      </button>
+                    </div>
                   <p className="checkout-coupon-ok">
                     <FontAwesomeIcon icon={faCheckCircle} aria-hidden />
                     Desconto aplicado em todos os planos
@@ -747,8 +747,8 @@ const Checkout = () => {
               ) : (
                 <div className="checkout-coupon-inline">
                   <FontAwesomeIcon icon={faTag} aria-hidden />
-                  <input
-                    type="text"
+                      <input
+                        type="text"
                     placeholder="Cupom de desconto"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
@@ -763,9 +763,9 @@ const Checkout = () => {
                   >
                     {isApplyingCoupon ? '…' : 'Aplicar'}
                   </button>
+                        </div>
+                  )}
                 </div>
-              )}
-            </div>
           </section>
 
           <div className="checkout-single-grid checkout-single-grid--form">
@@ -797,7 +797,7 @@ const Checkout = () => {
                   <span>Confirmar senha *</span>
                   <input type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleInputChange} required />
                 </label>
-              </div>
+                      </div>
 
               <h3 className="checkout-subtitle">Endereço</h3>
               <div className="checkout-fields-grid">
@@ -834,22 +834,22 @@ const Checkout = () => {
                     ))}
                   </select>
                 </label>
-              </div>
+                      </div>
 
               <h3 className="checkout-subtitle">
                 <FontAwesomeIcon icon={faLock} /> Pagamento
-              </h3>
+                      </h3>
               <div className="checkout-fields-grid">
                 <label className="checkout-field full">
                   <span>Número do cartão *</span>
-                  <input
-                    name="numeroCartao"
-                    value={formData.numeroCartao}
+                        <input
+                          name="numeroCartao"
+                          value={formData.numeroCartao}
                     onChange={(e) => setFormData((p) => ({ ...p, numeroCartao: formatCardNumber(e.target.value) }))}
-                    placeholder="0000 0000 0000 0000"
+                          placeholder="0000 0000 0000 0000"
                     maxLength={19}
-                    required
-                  />
+                          required
+                        />
                 </label>
                 <label className="checkout-field full">
                   <span>Nome no cartão *</span>
@@ -857,20 +857,20 @@ const Checkout = () => {
                 </label>
                 <label className="checkout-field">
                   <span>Validade *</span>
-                  <input
-                    name="validade"
-                    value={formData.validade}
+                        <input
+                            name="validade"
+                            value={formData.validade}
                     onChange={(e) => setFormData((p) => ({ ...p, validade: formatExpiry(e.target.value) }))}
-                    placeholder="MM/AA"
+                            placeholder="MM/AA"
                     maxLength={5}
-                    required
-                  />
+                            required
+                          />
                 </label>
                 <label className="checkout-field">
                   <span>CVV *</span>
                   <input name="cvv" value={formData.cvv} onChange={handleInputChange} maxLength={4} required />
                 </label>
-              </div>
+                        </div>
             </section>
 
             {/* Resumo */}
@@ -882,31 +882,31 @@ const Checkout = () => {
                   <div className="summary-line">
                     <span>Subtotal</span>
                     <span>{formatMoney(selectedPlan.price)}</span>
-                  </div>
+                        </div>
                   {couponApplied && (
                     <div className="summary-line discount">
                       <span>Desconto</span>
                       <span>− {formatMoney(discountValue)}</span>
-                    </div>
+                      </div>
                   )}
                   <div className="summary-total-line">
                     <span>{getCicloFromPlano(selectedPlan).resumoTotal}</span>
                     <strong>{formatMoney(total)}</strong>
-                  </div>
+                    </div>
                   <p className="summary-note">{getCicloFromPlano(selectedPlan).notaRecorrente}</p>
                 </>
               ) : (
                 <p className="summary-empty">Selecione um plano</p>
               )}
 
-              <button
+                  <button 
                 type="submit"
                 className="btn-checkout-submit"
                 disabled={isSubmitting || isPolling || !selectedPlan}
-              >
-                <FontAwesomeIcon icon={faLock} />
+                  >
+                    <FontAwesomeIcon icon={faLock} />
                 {isPolling ? 'Verificando...' : isSubmitting ? 'Processando...' : 'Finalizar assinatura'}
-              </button>
+                  </button>
 
               <p className="checkout-secure">
                 <FontAwesomeIcon icon={faShieldAlt} /> Pagamento seguro via Pagar.me
@@ -935,7 +935,7 @@ const Checkout = () => {
               <div className="polling-loader-container">
                 <div className="spinner"><div className="spinner-ring" /><div className="spinner-ring" /><div className="spinner-ring" /></div>
                 <div className="spinner-center"><FontAwesomeIcon icon={faLock} /></div>
-              </div>
+                </div>
               <h2 className="polling-title">Processando</h2>
               <p className="polling-status">{loadingMessage}</p>
             </div>
@@ -947,7 +947,7 @@ const Checkout = () => {
       {showSuccessAnimation && typeof document !== 'undefined' && createPortal(
         <div className="success-animation-overlay">
           <div className="success-animation-modal">
-            <img src={nodoLogo} alt="NODON" className="success-logo" />
+                <img src={nodoLogo} alt="NODON" className="success-logo" />
             <h2 className="success-title">Pagamento confirmado!</h2>
             <p className="success-message">Sua assinatura foi ativada.</p>
             {periodoGratis?.ativo && (
@@ -967,7 +967,7 @@ const Checkout = () => {
             <div className="polling-modal-content">
               <h2 className="polling-title">Verificando pagamento</h2>
               <p className="polling-status">{pollingStatus}</p>
-              <div className="polling-progress-bar-wrapper">
+                <div className="polling-progress-bar-wrapper">
                 <div className="polling-progress-bar-fill" style={{ width: `${(pollingAttempt / 3) * 100}%` }} />
               </div>
             </div>

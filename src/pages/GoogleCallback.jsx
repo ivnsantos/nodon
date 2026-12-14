@@ -19,42 +19,49 @@ const GoogleCallback = () => {
         const userDataParam = searchParams.get('user')
         const errorParam = searchParams.get('error')
 
+        let parsedUser = null
+        if (userDataParam) {
+          try {
+            parsedUser = JSON.parse(decodeURIComponent(userDataParam))
+          } catch {
+            parsedUser = null
+          }
+        }
+
+        // Login/cadastro com Google iniciado pelo chat da home (marcação válida por 15 min)
+        const PENDING_KEY = 'nodon_chat_google_pending'
+        const pendingAt = Number(localStorage.getItem(PENDING_KEY) || 0)
+        const fromChat =
+          sessionStorage.getItem(PENDING_KEY) === '1' ||
+          (pendingAt > 0 && Date.now() - pendingAt < 15 * 60 * 1000)
+        sessionStorage.removeItem(PENDING_KEY)
+        localStorage.removeItem(PENDING_KEY)
+
+        // Volta para o chat da home, que termina o login ou o cadastro.
+        // Conta nova SEMPRE vai para o chat (nunca para o /checkout antigo).
+        if (fromChat || isNewUser) {
+          navigate('/', {
+            replace: true,
+            state: {
+              googleAuth: {
+                error: errorParam ? decodeURIComponent(errorParam) : null,
+                token: isNewUser ? null : token,
+                user: isNewUser ? null : parsedUser,
+                isNewUser,
+                email: searchParams.get('email') || parsedUser?.email || '',
+                nome: searchParams.get('nome') || parsedUser?.nome || '',
+                googleId: searchParams.get('googleId') || '',
+                foto: searchParams.get('foto') || ''
+              }
+            }
+          })
+          return
+        }
+
         // Verificar se houve erro
         if (errorParam) {
           setError(decodeURIComponent(errorParam))
           setProcessing(false)
-          return
-        }
-
-        // Se é um novo usuário, redirecionar para checkout (NÃO precisa de token)
-        if (isNewUser) {
-          // Passar dados do Google/Facebook para a página de checkout via URL params
-          const socialEmail = searchParams.get('email') || ''
-          const socialName = searchParams.get('nome') || ''
-          const googleId = searchParams.get('googleId') || ''
-          const facebookId = searchParams.get('facebookId') || ''
-          const socialFoto = searchParams.get('foto') || ''
-
-          // Determinar se é Google ou Facebook
-          const socialData = googleId 
-            ? {
-                googleData: {
-                  googleId,
-                  email: socialEmail,
-                  nome: socialName,
-                  foto: socialFoto
-                }
-              }
-            : {
-                facebookData: {
-                  facebookId,
-                  email: socialEmail,
-                  nome: socialName,
-                  foto: socialFoto
-                }
-              }
-
-          navigate('/checkout', { state: socialData })
           return
         }
 
@@ -65,18 +72,11 @@ const GoogleCallback = () => {
           return
         }
 
-        // Usuário já existe - salvar token e dados do usuário
-        sessionStorage.setItem('token', token)
-
-        // Se veio dados do usuário na URL, usar
-        if (userDataParam) {
-          try {
-            const userData = JSON.parse(decodeURIComponent(userDataParam))
-            sessionStorage.setItem('user', JSON.stringify(userData))
-            setUser(userData)
-          } catch (e) {
-            console.error('Erro ao parsear dados do usuário:', e)
-          }
+        // Usuário já existe - salvar sessão onde o AuthContext lê (localStorage)
+        localStorage.setItem('token', token)
+        if (parsedUser) {
+          localStorage.setItem('user', JSON.stringify(parsedUser))
+          setUser(parsedUser)
         }
 
         // Redirecionar para seleção de clínica

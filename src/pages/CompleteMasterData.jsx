@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBuilding, faSpinner, faXRay, faFileMedical, faSearch, faArrowRight, faSignOutAlt, faImage, faPalette, faUpload, faTimes } from '@fortawesome/free-solid-svg-icons'
-import { NODON_LOGO_DARK_BG as nodoLogo } from '../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import { useAuth } from '../context/useAuth'
 import api from '../utils/api'
 import './Auth.css'
@@ -220,11 +220,11 @@ const CompleteMasterData = () => {
               position: 'absolute',
               top: '1.5rem',
               right: '1.5rem',
-              background: 'rgba(255, 255, 255, 0.1)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
+              background: '#f1f5f9',
+              border: '1px solid #e2e8f0',
               borderRadius: '0.5rem',
               padding: '0.75rem 1rem',
-              color: '#ffffff',
+              color: '#0f172a',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -235,10 +235,10 @@ const CompleteMasterData = () => {
               zIndex: 10
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)'
+              e.currentTarget.style.background = '#f1f5f9'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'
+              e.currentTarget.style.background = '#f1f5f9'
             }}
           >
             <FontAwesomeIcon icon={faSignOutAlt} />
@@ -305,7 +305,7 @@ const CompleteMasterData = () => {
                       maxWidth: '200px', 
                       maxHeight: '200px', 
                       borderRadius: '0.5rem',
-                      border: '2px solid rgba(255, 255, 255, 0.2)',
+                      border: '2px solid #e2e8f0',
                       objectFit: 'contain'
                     }} 
                   />
@@ -395,9 +395,9 @@ const CompleteMasterData = () => {
                   color: '#9ca3af',
                   fontSize: '0.875rem'
                 }}>
-                  <div style={{ flex: 1, height: '1px', background: 'rgba(255, 255, 255, 0.1)' }}></div>
+                  <div style={{ flex: 1, height: '1px', background: '#f1f5f9' }}></div>
                   <span>OU</span>
-                  <div style={{ flex: 1, height: '1px', background: 'rgba(255, 255, 255, 0.1)' }}></div>
+                  <div style={{ flex: 1, height: '1px', background: '#f1f5f9' }}></div>
                 </div>
               )}
 
@@ -434,7 +434,7 @@ const CompleteMasterData = () => {
                     width: '60px',
                     height: '40px',
                     borderRadius: '0.5rem',
-                    border: '2px solid rgba(255, 255, 255, 0.2)',
+                    border: '2px solid #e2e8f0',
                     cursor: 'pointer'
                   }}
                 />
@@ -449,11 +449,11 @@ const CompleteMasterData = () => {
                   placeholder="#0ea5e9"
                   style={{
                     flex: 1,
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '2px solid rgba(255, 255, 255, 0.2)',
+                    background: '#ffffff',
+                    border: '2px solid #e2e8f0',
                     borderRadius: '0.5rem',
                     padding: '0.75rem',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.875rem'
                   }}
                 />

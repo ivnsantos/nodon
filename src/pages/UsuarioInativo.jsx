@@ -19,7 +19,7 @@ const UsuarioInativo = () => {
     return (
       <div className="usuario-inativo-page">
         <div style={{ 
-          color: '#ffffff', 
+          color: '#0f172a', 
           textAlign: 'center',
           padding: '2rem'
         }}>

@@ -30,6 +30,7 @@ import { isPlanoChatExcluirDentista, resolvePlanoBadge, resolvePlanoFeatured } f
 import './LPDentistaPROv2.css'
 import './LPDentistaPRO_plans.css'
 import '../styles/LPEliteTheme.css'
+import LoginShortcut from '../components/LoginShortcut/LoginShortcut'
 
 // Componente individual para cada card de plano
 const PricingCard = ({ 
@@ -471,6 +472,7 @@ const LPDentistaPROv2 = () => {
               Transformar minha renda
             </button>
           </nav>
+          <LoginShortcut inline />
           <button type="button" className="lp-v2-menu-btn" aria-label="Menu" onClick={() => setMobileMenuOpen((o) => !o)}>
             <FontAwesomeIcon icon={mobileMenuOpen ? faTimes : faBars} />
           </button>

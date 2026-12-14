@@ -14,8 +14,8 @@ const PublicRoute = ({ children }) => {
         alignItems: 'center', 
         minHeight: '100vh',
         width: '100%',
-        background: 'linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%)',
-        color: '#e2e8f0',
+        background: '#f8fafc',
+        color: '#475569',
         fontSize: '1rem'
       }}>
         Carregando...

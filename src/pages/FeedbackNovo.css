@@ -1,8 +1,8 @@
 .feedback-novo-page {
   padding: 2rem;
   min-height: 100vh;
-  background: #0a0e27;
-  color: #ffffff;
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 .feedback-novo-loading {
@@ -12,7 +12,7 @@
   justify-content: center;
   min-height: 60vh;
   gap: 1.5rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
 }
 
 .feedback-novo-loading p {
@@ -27,9 +27,9 @@
 }
 
 .btn-back {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
   padding: 0.75rem 1.25rem;
   border-radius: 0.75rem;
   font-size: 0.9375rem;
@@ -42,14 +42,14 @@
 }
 
 .btn-back:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #f1f5f9;
+  border-color: #cbd5e1;
 }
 
 .feedback-novo-header h1 {
   font-size: 2rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
   display: flex;
   align-items: center;
@@ -68,8 +68,8 @@
 }
 
 .form-section {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 2rem;
   backdrop-filter: blur(10px);
@@ -78,7 +78,7 @@
 .form-section h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0 0 1.5rem 0;
   display: flex;
   align-items: center;
@@ -119,17 +119,17 @@
 .form-group label {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
 }
 
 .form-group input,
 .form-group textarea,
 .form-group select {
   padding: 0.875rem 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   font-family: inherit;
   transition: all 0.3s ease;
@@ -140,13 +140,13 @@
 .form-group select:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.12);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .checkbox-label {
@@ -169,9 +169,9 @@
 
 .pergunta-item {
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -189,7 +189,7 @@
   justify-content: space-between;
   align-items: flex-start;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .pergunta-title-section {
@@ -216,7 +216,7 @@
 .btn-icon {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   cursor: pointer;
   padding: 0.5rem;
   border-radius: 0.5rem;
@@ -227,8 +227,8 @@
 }
 
 .btn-icon:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .btn-icon.btn-danger:hover {
@@ -243,7 +243,7 @@
   justify-content: center;
   padding: 3rem 2rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   gap: 1rem;
 }
 
@@ -260,7 +260,7 @@
 .perguntas-add-footer {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid #e2e8f0;
 }
 
 .perguntas-add-footer .btn-add-pergunta {
@@ -290,7 +290,7 @@
   justify-content: flex-end;
   gap: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
 }
 
 .btn-primary {
@@ -320,9 +320,9 @@
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
   padding: 0.75rem 1.5rem;
   border-radius: 0.75rem;
   font-size: 0.9375rem;
@@ -335,8 +335,8 @@
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #f1f5f9;
+  border-color: #cbd5e1;
 }
 
 /* Responsive */

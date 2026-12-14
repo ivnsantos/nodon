@@ -48,6 +48,7 @@ import { isPlanoChatExcluirDentista, resolvePlanoBadge, resolvePlanoFeatured } f
 import './LPDentistaPRO.css'
 import '../styles/LPEliteTheme.css'
 import './LPDentistaPRO_plans.css'
+import LoginShortcut from '../components/LoginShortcut/LoginShortcut'
 
 // Componente individual para cada card de plano
 const PricingCard = ({ 
@@ -484,6 +485,8 @@ const LPDentistaPRO = () => {
             </button>
 
           </nav>
+
+          <LoginShortcut inline />
 
           <button
 

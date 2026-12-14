@@ -3061,7 +3061,7 @@ const ClienteDetalhes = () => {
                   ))}
                 </select>
                 {anamnesesDisponiveis.length === 0 && (
-                  <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.875rem', marginBottom: '1rem' }}>
+                  <p style={{ color: '#475569', fontSize: '0.875rem', marginBottom: '1rem' }}>
                     Todas as anamneses já estão vinculadas ou não há anamneses disponíveis.
                   </p>
                 )}
@@ -3289,21 +3289,21 @@ const ClienteDetalhes = () => {
               </button>
             </div>
             <div className="modal-body">
-              <p style={{ color: 'rgba(255, 255, 255, 0.8)', marginBottom: '0.625rem', fontSize: '0.8125rem' }}>
+              <p style={{ color: '#475569', marginBottom: '0.625rem', fontSize: '0.8125rem' }}>
                 O link será enviado para:
               </p>
               <div style={{ 
                 padding: '0.625rem 0.75rem',
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
                 borderRadius: '0.5rem',
-                color: 'rgba(255, 255, 255, 0.7)',
+                color: '#475569',
                 fontSize: '0.875rem'
               }}>
-                <div style={{ fontWeight: 600, color: '#ffffff', marginBottom: '0.25rem' }}>
+                <div style={{ fontWeight: 600, color: '#0f172a', marginBottom: '0.25rem' }}>
                   {cliente?.nome || 'Nome não informado'}
                 </div>
-                <div style={{ fontSize: '0.8125rem', color: 'rgba(255, 255, 255, 0.6)' }}>
+                <div style={{ fontSize: '0.8125rem', color: '#475569' }}>
                   {formatTelefone(whatsAppPhoneNumber)}
                 </div>
               </div>
@@ -3326,7 +3326,7 @@ const ClienteDetalhes = () => {
                 disabled={sendingWhatsApp || !whatsAppPhoneNumber.trim()}
                 style={{
                   background: sendingWhatsApp ? 'rgba(37, 211, 102, 0.5)' : '#25D366',
-                  color: '#ffffff',
+                  color: '#0f172a',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem'
@@ -3363,21 +3363,21 @@ const ClienteDetalhes = () => {
               </button>
             </div>
             <div className="modal-body">
-              <p style={{ color: 'rgba(255, 255, 255, 0.8)', marginBottom: '0.625rem', fontSize: '0.8125rem' }}>
+              <p style={{ color: '#475569', marginBottom: '0.625rem', fontSize: '0.8125rem' }}>
                 O link será enviado para:
               </p>
               <div style={{ 
                 padding: '0.625rem 0.75rem',
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
                 borderRadius: '0.5rem',
-                color: 'rgba(255, 255, 255, 0.7)',
+                color: '#475569',
                 fontSize: '0.875rem'
               }}>
-                <div style={{ fontWeight: 600, color: '#ffffff', marginBottom: '0.25rem' }}>
+                <div style={{ fontWeight: 600, color: '#0f172a', marginBottom: '0.25rem' }}>
                   {cliente?.nome || 'Nome não informado'}
                 </div>
-                <div style={{ fontSize: '0.8125rem', color: 'rgba(255, 255, 255, 0.6)' }}>
+                <div style={{ fontSize: '0.8125rem', color: '#475569' }}>
                   {formatTelefone(whatsAppAnamnesePhoneNumber)}
                 </div>
               </div>
@@ -3400,7 +3400,7 @@ const ClienteDetalhes = () => {
                 disabled={sendingWhatsAppAnamnese || !whatsAppAnamnesePhoneNumber.trim()}
                 style={{
                   background: sendingWhatsAppAnamnese ? 'rgba(37, 211, 102, 0.5)' : '#25D366',
-                  color: '#ffffff',
+                  color: '#0f172a',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem'

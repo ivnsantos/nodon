@@ -1,6 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { useContext } from 'react'
 import { AuthContext } from '../context/AuthContextRef'
+import { isFreeTrialUser } from './GuestHomeChat/guestHomeChatConfig'
 
 const ProtectedRoute = ({ children }) => {
   const location = useLocation()
@@ -12,8 +13,8 @@ const ProtectedRoute = ({ children }) => {
       justifyContent: 'center', 
       alignItems: 'center', 
       height: '100vh',
-      color: '#ffffff',
-      background: '#0a0e27'
+      color: '#475569',
+      background: '#f8fafc'
     }}>Carregando...</div>
   }
   
@@ -25,8 +26,8 @@ const ProtectedRoute = ({ children }) => {
       justifyContent: 'center', 
       alignItems: 'center', 
       height: '100vh',
-      color: '#ffffff',
-      background: '#0a0e27'
+      color: '#475569',
+      background: '#f8fafc'
     }}>Carregando...</div>
   }
 
@@ -35,6 +36,16 @@ const ProtectedRoute = ({ children }) => {
   }
 
   const pathname = location.pathname
+
+  // 0. Conta criada pelo chat da home, ainda sem plano: entra na área logada pelo chat,
+  //    com as interações grátis e a compra do plano dentro dele (sem verificação/assinatura/consultório)
+  if (isFreeTrialUser(user)) {
+    if (pathname === '/app/chat') return children
+    if (pathname.startsWith('/app') || ['/assinatura-pendente', '/select-clinic', '/verify-email'].includes(pathname)) {
+      return <Navigate to="/app/chat" replace />
+    }
+  }
+
   const phoneVerified = user.isEmailVerified || user.phoneVerified || user.emailVerified || false
   const allowedPathsWithoutVerification = ['/verify-email', '/select-clinic', '/assinatura-pendente', '/usuario-inativo']
   

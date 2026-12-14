@@ -18,8 +18,8 @@ function LoadingFallback({ onContinue }) {
         alignItems: 'center',
         minHeight: '100vh',
         width: '100%',
-        background: '#0a0e27',
-        color: '#e2e8f0'
+        background: '#f8fafc',
+        color: '#475569'
       }}
       aria-busy="true"
     >
@@ -232,7 +232,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('Erro ao fazer login:', error)
       console.error('Resposta do erro:', error.response?.data)
-      const errorMessage = error.response?.data?.message || error.response?.data?.data?.message || 'Credenciais inválidas'
+      const errorMessage = error.response?.data?.message || error.response?.data?.data?.message || (!error.response ? 'Não foi possível conectar ao servidor. Tente novamente em instantes.' : 'Credenciais inválidas')
       return { 
         success: false, 
         message: errorMessage
@@ -315,7 +315,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('Erro ao registrar:', error)
       console.error('Resposta do erro:', error.response?.data)
-      const errorMessage = error.response?.data?.message || error.response?.data?.data?.message || 'Erro ao criar conta'
+      const errorMessage = error.response?.data?.message || error.response?.data?.data?.message || (!error.response ? 'Não foi possível conectar ao servidor. Tente novamente em instantes.' : 'Erro ao criar conta')
       return { 
         success: false, 
         message: errorMessage

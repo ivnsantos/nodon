@@ -10,7 +10,7 @@ import ReactMarkdown from 'react-markdown'
 import api from '../utils/api'
 import { useAuth } from '../context/useAuth'
 import { useChatHeader } from '../context/ChatHeaderContext'
-import { NODON_LOGO_DARK_BG as nodoLogo } from '../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import { consumePendingChatMessage } from '../components/ChatPromptStarter'
 import './Chat.css'
 

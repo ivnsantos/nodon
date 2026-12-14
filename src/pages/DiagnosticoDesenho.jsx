@@ -2577,7 +2577,7 @@ const DiagnosticoDesenho = () => {
 
         {/* Elementos Arrastáveis */}
         <div className="toolbar-section">
-          <h3 style={{ color: '#fff', margin: 0, fontSize: '0.875rem' }}>Elementos:</h3>
+          <h3 style={{ color: '#0f172a', margin: 0, fontSize: '0.875rem' }}>Elementos:</h3>
           {availableElements.map(tool => (
             <button
               key={tool.type}

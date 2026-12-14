@@ -1,6 +1,6 @@
 .anamnese-entrada-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--cor-empresa) 45%, #0a0a0f) 0%, color-mix(in srgb, var(--cor-empresa) 25%, #050508) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cor-empresa) 45%, #f8fafc) 0%, color-mix(in srgb, var(--cor-empresa) 25%, #f8fafc) 100%);
   padding: 0;
   display: flex;
   justify-content: center;
@@ -59,8 +59,8 @@
 /* Cards - fundo/borda: cor PRINCIPAL */
 .anamnese-info-card,
 .paciente-info-card {
-  background: color-mix(in srgb, var(--cor-empresa, #0ea5e9) 8%, rgba(255, 255, 255, 0.05));
-  border: 1px solid color-mix(in srgb, var(--cor-empresa, #0ea5e9) 28%, rgba(255, 255, 255, 0.1));
+  background: color-mix(in srgb, var(--cor-empresa, #0ea5e9) 8%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--cor-empresa, #0ea5e9) 28%, #e2e8f0);
   border-radius: 12px;
   padding: 1rem;
   display: flex;
@@ -260,8 +260,8 @@
 }
 
 .concluida-info {
-  background: color-mix(in srgb, var(--cor-empresa, #0ea5e9) 8%, rgba(255, 255, 255, 0.05));
-  border: 1px solid color-mix(in srgb, var(--cor-empresa, #0ea5e9) 30%, rgba(255, 255, 255, 0.1));
+  background: color-mix(in srgb, var(--cor-empresa, #0ea5e9) 8%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--cor-empresa, #0ea5e9) 30%, #e2e8f0);
   border-radius: 8px;
   padding: 0.75rem;
   margin-top: 1rem;
@@ -307,7 +307,7 @@
   }
 
   .anamnese-entrada-content {
-    background: color-mix(in srgb, var(--cor-empresa, #0ea5e9) 8%, rgba(26, 31, 58, 0.95));
+    background: color-mix(in srgb, var(--cor-empresa, #0ea5e9) 8%, rgba(255, 255, 255, 0.95));
     backdrop-filter: blur(20px);
     border-radius: 20px;
     border: 2px solid color-mix(in srgb, var(--cor-empresa, #0ea5e9) 35%, transparent);

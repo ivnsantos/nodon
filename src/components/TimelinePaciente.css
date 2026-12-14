@@ -1,6 +1,6 @@
 .timeline-paciente {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 1.5rem;
   margin-top: 1.5rem;
@@ -12,11 +12,11 @@
   align-items: center;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .timeline-header h2 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.5rem;
   font-weight: 600;
   display: flex;
@@ -75,7 +75,7 @@
 
 .form-group label {
   display: block;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   font-size: 0.75rem;
   font-weight: 500;
   margin-bottom: 0.375rem;
@@ -87,11 +87,11 @@
 .form-select,
 .form-textarea {
   width: 100%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
   padding: 0.625rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   transition: all 0.2s;
 }
@@ -101,7 +101,7 @@
 .form-textarea:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
 }
 
@@ -157,7 +157,7 @@
 .timeline-vazia {
   text-align: center;
   padding: 3rem 1rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .timeline-loading svg,
@@ -170,12 +170,12 @@
 .timeline-vazia p {
   font-size: 1.125rem;
   margin-bottom: 0.5rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
 }
 
 .timeline-vazia small {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
 }
 
 .timeline-lista {
@@ -210,7 +210,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   box-shadow: 0 0 0 4px rgba(10, 14, 39, 1);
   z-index: 1;
@@ -218,16 +218,16 @@
 
 .timeline-item-content {
   flex: 1;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   padding: 1.25rem;
   transition: all 0.2s;
 }
 
 .timeline-item-content:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: #ffffff;
+  border-color: #e2e8f0;
 }
 
 .timeline-item-header {
@@ -254,18 +254,18 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .timeline-item-titulo {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.125rem;
   font-weight: 600;
   margin: 0 0 0.75rem 0;
 }
 
 .timeline-item-observacao {
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 0.875rem;
   line-height: 1.6;
   margin-bottom: 0.75rem;
@@ -285,7 +285,7 @@
   left: 0;
   right: 0;
   height: 2em;
-  background: linear-gradient(to bottom, transparent, rgba(10, 14, 39, 0.9));
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.9));
 }
 
 .btn-expandir {
@@ -313,7 +313,7 @@
   flex-wrap: wrap;
   margin-bottom: 0.75rem;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .timeline-item-tags .tag {
@@ -342,7 +342,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   margin-bottom: 0.75rem;
 }
 
@@ -350,16 +350,16 @@
   display: flex;
   gap: 0.5rem;
   padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid #e2e8f0;
 }
 
 .btn-editar-evolucao,
 .btn-deletar-evolucao {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.375rem;
   padding: 0.5rem 0.75rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   cursor: pointer;
   font-size: 0.875rem;
   transition: all 0.2s;

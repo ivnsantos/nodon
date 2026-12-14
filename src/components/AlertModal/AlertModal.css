@@ -33,7 +33,7 @@
 }
 
 .alert-modal-container {
-  background: linear-gradient(145deg, #1a2332, #141b27);
+  background: linear-gradient(145deg, #ffffff, #ffffff);
   border-radius: 16px;
   padding: 32px;
   max-width: 420px;
@@ -42,7 +42,7 @@
   position: relative !important;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
   animation: slideIn 0.3s ease-out;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   z-index: 1000000 !important;
 }
 
@@ -61,8 +61,8 @@
 }
 
 .alert-modal-close:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .alert-modal-icon {
@@ -104,13 +104,13 @@
 .alert-modal-title {
   font-size: 20px;
   font-weight: 600;
-  color: #fff;
+  color: #0f172a;
   margin: 0 0 12px;
 }
 
 .alert-modal-message {
   font-size: 15px;
-  color: #a0aec0;
+  color: #64748b;
   line-height: 1.6;
   margin: 0 0 24px;
   word-break: break-word;

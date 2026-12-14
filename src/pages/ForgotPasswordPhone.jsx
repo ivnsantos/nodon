@@ -15,7 +15,7 @@ import {
   faClock
 } from '@fortawesome/free-solid-svg-icons'
 import api from '../utils/api'
-import { NODON_LOGO_DARK_BG as nodoLogo } from '../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import './Auth.css'
 
 const ForgotPasswordPhone = () => {

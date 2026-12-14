@@ -130,7 +130,7 @@ api.interceptors.response.use(
       ]
       
       // Verificar se a rota atual é pública
-      const isPublicPath = publicPaths.some(path => currentPath.startsWith(path))
+      const isPublicPath = currentPath === '/' || currentPath === '/chat' || publicPaths.some(path => currentPath.startsWith(path))
       
       if (!isPublicPath && currentPath !== '/login' && currentPath !== '/register' && !redirectingToLogin) {
         redirectingToLogin = true

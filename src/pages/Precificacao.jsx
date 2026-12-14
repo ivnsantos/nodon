@@ -1544,17 +1544,17 @@ const GraficosSection = ({ selectedClinicData, formatCurrency }) => {
             <div className="chart-content">
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={topTratamentosChartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis 
                     dataKey="name" 
-                    stroke="rgba(255, 255, 255, 0.6)"
+                    stroke="#64748b"
                     fontSize={12}
                     angle={-45}
                     textAnchor="end"
                     height={80}
                   />
                   <YAxis 
-                    stroke="rgba(255, 255, 255, 0.6)"
+                    stroke="#64748b"
                     fontSize={12}
                     tickFormatter={(value) => `R$ ${value.toFixed(0)}`}
                   />
@@ -1582,17 +1582,17 @@ const GraficosSection = ({ selectedClinicData, formatCurrency }) => {
             <div className="chart-content">
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={topTratamentosChartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis 
                     dataKey="name" 
-                    stroke="rgba(255, 255, 255, 0.6)"
+                    stroke="#64748b"
                     fontSize={12}
                     angle={-45}
                     textAnchor="end"
                     height={80}
                   />
                   <YAxis 
-                    stroke="rgba(255, 255, 255, 0.6)"
+                    stroke="#64748b"
                     fontSize={12}
                     tickFormatter={(value) => `R$ ${value.toFixed(0)}`}
                   />
@@ -1636,17 +1636,17 @@ const GraficosSection = ({ selectedClinicData, formatCurrency }) => {
               <div className="chart-content">
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={topTratamentosChartData} layout="vertical">
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis 
                       type="number"
-                      stroke="rgba(255, 255, 255, 0.6)"
+                      stroke="#64748b"
                       fontSize={12}
                       tickFormatter={(value) => `${value}%`}
                     />
                     <YAxis 
                       type="category"
                       dataKey="name" 
-                      stroke="rgba(255, 255, 255, 0.6)"
+                      stroke="#64748b"
                       fontSize={12}
                       width={100}
                     />
@@ -1715,14 +1715,14 @@ const GraficosSection = ({ selectedClinicData, formatCurrency }) => {
               <div className="chart-content">
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={evolucaoChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis 
                       dataKey="name" 
-                      stroke="rgba(255, 255, 255, 0.6)"
+                      stroke="#64748b"
                       fontSize={12}
                     />
                     <YAxis 
-                      stroke="rgba(255, 255, 255, 0.6)"
+                      stroke="#64748b"
                       fontSize={12}
                       tickFormatter={(value) => `R$ ${value.toFixed(0)}`}
                     />
@@ -1802,17 +1802,17 @@ const GraficosSection = ({ selectedClinicData, formatCurrency }) => {
                     name: label || 'Sem nome',
                     custo: indirectCostsData.custosPorCategoriaBarras.datasets?.[0]?.data?.[index] || 0
                   }))}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis 
                       dataKey="name" 
-                      stroke="rgba(255, 255, 255, 0.6)"
+                      stroke="#64748b"
                       fontSize={12}
                       angle={-45}
                       textAnchor="end"
                       height={80}
                     />
                     <YAxis 
-                      stroke="rgba(255, 255, 255, 0.6)"
+                      stroke="#64748b"
                       fontSize={12}
                       tickFormatter={(value) => `R$ ${value.toFixed(0)}`}
                     />
@@ -1846,14 +1846,14 @@ const GraficosSection = ({ selectedClinicData, formatCurrency }) => {
                     valor: comparativeData.comparativoReceitaCustos.datasets?.[0]?.data?.[index] || 0,
                     color: comparativeData.comparativoReceitaCustos.datasets?.[0]?.backgroundColor?.[index] || '#8884d8'
                   }))}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.1)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis 
                       dataKey="name" 
-                      stroke="rgba(255, 255, 255, 0.6)"
+                      stroke="#64748b"
                       fontSize={12}
                     />
                     <YAxis 
-                      stroke="rgba(255, 255, 255, 0.6)"
+                      stroke="#64748b"
                       fontSize={12}
                       tickFormatter={(value) => `R$ ${value.toFixed(0)}`}
                     />

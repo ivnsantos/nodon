@@ -13,7 +13,7 @@ import Diagnosticos from './pages/Diagnosticos'
 import DiagnosticoDetalhes from './pages/DiagnosticoDetalhes'
 import DiagnosticoDesenho from './pages/DiagnosticoDesenho'
 import DetalhamentoProfissional from './pages/DetalhamentoProfissional'
-import Chat from './pages/Chat'
+import PlatformChat from './pages/PlatformChat'
 import Clientes from './pages/Clientes'
 import ClienteDetalhes from './pages/ClienteDetalhes'
 import ClienteNovo from './pages/ClienteNovo'
@@ -58,6 +58,7 @@ import AgendamentoPublico from './pages/AgendamentoPublico'
 import ConfirmarAgendamento from './pages/ConfirmarAgendamento'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { ChatHeaderProvider } from './context/ChatHeaderContext'
+import LoginShortcut from './components/LoginShortcut/LoginShortcut'
 
 function App() {
   return (
@@ -71,6 +72,7 @@ function App() {
         <Route path="/*" element={
           <AuthProvider>
             <ChatHeaderProvider>
+              <LoginShortcut />
               <Routes>
                 <Route path="/" element={
                   <PublicRoute>
@@ -224,7 +226,7 @@ function App() {
                   <Route path="precificacao/produto/novo" element={<PrecificacaoProduto />} />
                   <Route path="precificacao/produto/:id/editar" element={<PrecificacaoProduto />} />
                   <Route path="anotacoes" element={<Anotacoes />} />
-                  <Route path="chat" element={<Chat />} />
+                  <Route path="chat" element={<PlatformChat />} />
                   <Route path="perfil" element={<Perfil />} />
                   <Route path="clientes" element={<Clientes />} />
                   <Route path="clientes/novo" element={<ClienteNovo />} />

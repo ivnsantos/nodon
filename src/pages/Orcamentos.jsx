@@ -2000,7 +2000,7 @@ const Orcamentos = () => {
                             className="item-preview-status status-badge-clickable"
                             style={{ 
                               backgroundColor: getItemStatusColor(item.status),
-                              color: '#ffffff'
+                              color: '#0f172a'
                             }}
                             onClick={(e) => {
                               e.stopPropagation()

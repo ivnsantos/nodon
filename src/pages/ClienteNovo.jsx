@@ -534,7 +534,7 @@ const ClienteNovo = () => {
                   <FontAwesomeIcon icon={faClipboardQuestion} /> Vincular Anamnese (Opcional)
                 </label>
                 {loadingAnamneses ? (
-                  <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.875rem' }}>
+                  <p style={{ color: '#475569', fontSize: '0.875rem' }}>
                     Carregando anamneses...
                   </p>
                 ) : (
@@ -551,7 +551,7 @@ const ClienteNovo = () => {
                   </select>
                 )}
                 {anamneses.length === 0 && !loadingAnamneses && (
-                  <small style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '0.875rem' }}>
+                  <small style={{ color: '#64748b', fontSize: '0.875rem' }}>
                     Nenhuma anamnese disponível. Você pode vincular uma depois no perfil do paciente.
                   </small>
                 )}

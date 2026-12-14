@@ -1,6 +1,6 @@
 .assinatura-pendente-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0e27 0%, #1e293b 100%);
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,8 +27,8 @@
 .assinatura-pendente-header h1 {
   font-size: 2.5rem;
   font-weight: 900;
-  color: #ffffff;
-  background: linear-gradient(45deg, #ffffff 0%, #7dd3fc 100%);
+  color: #0f172a;
+  background: linear-gradient(45deg, #0c4a6e 0%, #7dd3fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -36,7 +36,7 @@
 }
 
 .assinatura-pendente-card {
-  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  background: linear-gradient(145deg, #ffffff 0%, #ffffff 100%);
   border-radius: 2rem;
   padding: 3rem;
   box-shadow: 
@@ -89,9 +89,9 @@
 .assinatura-pendente-card h2 {
   font-size: 2rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0 0 1rem;
-  background: linear-gradient(135deg, #ffffff 0%, #fbbf24 100%);
+  background: linear-gradient(135deg, #0c4a6e 0%, #fbbf24 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -99,17 +99,17 @@
 
 .assinatura-pendente-description {
   font-size: 1.125rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   margin: 0 0 2rem;
   line-height: 1.6;
 }
 
 .assinatura-pendente-plano-info {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 1rem;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .plano-info-item {
@@ -117,7 +117,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .plano-info-item:last-child {
@@ -126,20 +126,20 @@
 
 .plano-info-label {
   font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   font-weight: 500;
 }
 
 .plano-info-value {
   font-size: 1rem;
-  color: #ffffff;
+  color: #0f172a;
   font-weight: 600;
   text-align: right;
 }
 
 .plano-info-old-price {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   text-decoration: line-through;
   margin-left: 0.5rem;
 }
@@ -156,7 +156,7 @@
 
 .checking-status {
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   margin-bottom: 1.5rem;
 }
 
@@ -167,7 +167,7 @@
 .progress-bar {
   width: 100%;
   height: 8px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f5f9;
   border-radius: 4px;
   overflow: hidden;
   margin-bottom: 0.5rem;
@@ -182,7 +182,7 @@
 
 .progress-text {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .assinatura-pendente-actions {
@@ -245,7 +245,7 @@
 
 .assinatura-pendente-info p {
   font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   margin: 0;
   text-align: left;
   line-height: 1.5;

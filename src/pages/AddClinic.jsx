@@ -7,7 +7,7 @@ import {
   faChevronRight, faChevronLeft, faChevronDown, faTag, faLock,
   faExclamationTriangle, faTimes, faCheck, faArrowLeft
 } from '@fortawesome/free-solid-svg-icons'
-import { NODON_LOGO_DARK_BG as nodoLogo } from '../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import api from '../utils/api'
 import { useAuth } from '../context/useAuth'
 import { getCicloFromPlano } from '../utils/planoCiclo'
@@ -399,11 +399,11 @@ const AddClinic = () => {
           position: 'absolute',
           top: '1.5rem',
           left: '1.5rem',
-          background: 'rgba(255, 255, 255, 0.1)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
+          background: '#f1f5f9',
+          border: '1px solid #e2e8f0',
           borderRadius: '0.5rem',
           padding: '0.75rem 1rem',
-          color: '#ffffff',
+          color: '#0f172a',
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
@@ -414,10 +414,10 @@ const AddClinic = () => {
           zIndex: 10
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)'
+          e.currentTarget.style.background = '#f1f5f9'
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'
+          e.currentTarget.style.background = '#f1f5f9'
         }}
       >
         <FontAwesomeIcon icon={faArrowLeft} />
@@ -428,7 +428,7 @@ const AddClinic = () => {
         <div className="checkout-header">
           <img src={nodoLogo} alt="NODON" className="checkout-logo" />
           <h1>Adicionar</h1>
-          <p style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '1.125rem', marginTop: '0.5rem' }}>Escolha um plano e complete o pagamento</p>
+          <p style={{ color: '#475569', fontSize: '1.125rem', marginTop: '0.5rem' }}>Escolha um plano e complete o pagamento</p>
         </div>
 
         <div className="checkout-steps">
@@ -475,7 +475,7 @@ const AddClinic = () => {
               <div className="checkout-step">
               <h2>Escolha seu plano</h2>
               {loadingPlans ? (
-                <div style={{ textAlign: 'center', padding: '2rem', color: '#ffffff' }}>
+                <div style={{ textAlign: 'center', padding: '2rem', color: '#0f172a' }}>
                   Carregando planos...
                 </div>
               ) : (
@@ -704,7 +704,7 @@ const AddClinic = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'rgba(10, 14, 39, 0.95)',
+            background: 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(20px)'
           }}
         >
@@ -746,7 +746,7 @@ const AddClinic = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'rgba(10, 14, 39, 0.95)',
+            background: 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(20px)'
           }}
         >

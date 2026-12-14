@@ -34,8 +34,8 @@ class ErrorBoundary extends Component {
             alignItems: 'center',
             justifyContent: 'center',
             padding: 24,
-            background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-            color: '#e2e8f0',
+            background: 'linear-gradient(135deg, #ffffff 0%, #ffffff 100%)',
+            color: '#0f172a',
             fontFamily: 'system-ui, -apple-system, sans-serif',
             textAlign: 'center'
           }}

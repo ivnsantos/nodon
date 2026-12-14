@@ -770,7 +770,7 @@ const OrcamentoNovo = () => {
                             className="item-status-badge status-badge-clickable"
                             style={{ 
                               backgroundColor: getItemStatusColor(item.status),
-                              color: '#ffffff'
+                              color: '#0f172a'
                             }}
                             onClick={() => setItemStatusDropdowns(prev => ({
                               ...prev,

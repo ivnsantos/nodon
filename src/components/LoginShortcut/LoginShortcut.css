@@ -1,0 +1,58 @@
+.login-shortcut {
+  position: fixed;
+  top: max(0.85rem, env(safe-area-inset-top));
+  right: 1rem;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  background: #0c4a6e;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.6rem 1.15rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(12, 74, 110, 0.22);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  animation: login-shortcut-in 0.4s ease both;
+}
+
+.login-shortcut:hover {
+  background: #075985;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(12, 74, 110, 0.28);
+}
+
+@keyframes login-shortcut-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Versão dentro do cabeçalho das landing pages */
+.login-shortcut.login-shortcut--inline {
+  position: static;
+  z-index: auto;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: 0.6rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  box-shadow: none;
+  animation: none;
+}
+
+/* O menu (☰) logo depois fica colado ao botão, sem dividir o espaço */
+.login-shortcut--inline + * {
+  margin-left: 0 !important;
+}
+
+@media (max-width: 480px) {
+  .login-shortcut {
+    right: 0.75rem;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.85rem;
+  }
+}

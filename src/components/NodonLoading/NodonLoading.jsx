@@ -1,4 +1,4 @@
-import { NODON_LOGO_DARK_BG } from '../../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG } from '../../utils/nodonLogos'
 import './NodonLoading.css'
 
 const SIZES = {
@@ -13,7 +13,7 @@ function NodonLoading({ text = 'Carregando...', fullScreen = false, size = 'md',
   const content = (
     <div className={`nodon-loading nodon-loading--${size} ${className}`.trim()} role="status" aria-live="polite" aria-busy="true">
       <img
-        src={NODON_LOGO_DARK_BG}
+        src={NODON_LOGO_LIGHT_BG}
         alt="NODON"
         className="nodon-loading__icon"
         width={iconSize}
@@ -34,7 +34,7 @@ function NodonLoading({ text = 'Carregando...', fullScreen = false, size = 'md',
 export function NodonSpinner({ size = 48, className = '' }) {
   return (
     <img
-      src={NODON_LOGO_DARK_BG}
+      src={NODON_LOGO_LIGHT_BG}
       alt=""
       role="presentation"
       aria-hidden="true"

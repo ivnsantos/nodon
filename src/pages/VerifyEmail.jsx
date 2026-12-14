@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPhone, faArrowRight, faSpinner, faCheckCircle, faXRay, faFileMedical, faSearch, faSignOutAlt } from '@fortawesome/free-solid-svg-icons'
-import { NODON_LOGO_DARK_BG as nodoLogo } from '../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import { useAuth } from '../context/useAuth'
 import api from '../utils/api'
 import useAlert from '../hooks/useAlert'
@@ -246,11 +246,11 @@ const VerifyEmail = () => {
               position: 'absolute',
               top: '1.5rem',
               right: '1.5rem',
-              background: 'rgba(255, 255, 255, 0.1)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
+              background: '#f1f5f9',
+              border: '1px solid #e2e8f0',
               borderRadius: '0.5rem',
               padding: '0.75rem 1rem',
-              color: '#ffffff',
+              color: '#0f172a',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -261,10 +261,10 @@ const VerifyEmail = () => {
               zIndex: 10
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)'
+              e.currentTarget.style.background = '#f1f5f9'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'
+              e.currentTarget.style.background = '#f1f5f9'
             }}
           >
             <FontAwesomeIcon icon={faSignOutAlt} />
@@ -333,10 +333,10 @@ const VerifyEmail = () => {
                           textAlign: 'center',
                           fontSize: '1.5rem',
                           fontWeight: '600',
-                          border: '2px solid rgba(255, 255, 255, 0.2)',
+                          border: '2px solid #e2e8f0',
                           borderRadius: '0.5rem',
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          color: '#ffffff',
+                          background: '#ffffff',
+                          color: '#0f172a',
                           transition: 'all 0.2s'
                         }}
                         onFocus={(e) => {
@@ -344,8 +344,8 @@ const VerifyEmail = () => {
                           e.target.style.background = 'rgba(14, 165, 233, 0.1)'
                         }}
                         onBlur={(e) => {
-                          e.target.style.borderColor = 'rgba(255, 255, 255, 0.2)'
-                          e.target.style.background = 'rgba(255, 255, 255, 0.05)'
+                          e.target.style.borderColor = '#e2e8f0'
+                          e.target.style.background = '#ffffff'
                         }}
                       />
                     ))}

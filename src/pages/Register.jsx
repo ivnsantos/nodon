@@ -7,7 +7,7 @@ import {
   faChevronRight, faChevronLeft, faTag, faLock, faChevronDown,
   faExclamationTriangle, faTimes, faCheck, faUser, faEnvelope, faPhone, faIdCard, faHome, faCalendarAlt
 } from '@fortawesome/free-solid-svg-icons'
-import { NODON_LOGO_DARK_BG as nodoLogo } from '../utils/nodonLogos'
+import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import { getCicloFromPlano } from '../utils/planoCiclo'
 import './Checkout.css'
 

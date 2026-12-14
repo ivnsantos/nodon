@@ -1269,7 +1269,7 @@ const Calendario = () => {
               
               {/* Campo para nome, telefone e botão de enviar SMS */}
               <div style={{ marginTop: '1.5rem' }}>
-                <label style={{ display: 'block', marginBottom: '0.75rem', fontSize: '0.875rem', fontWeight: 600, color: 'rgba(255, 255, 255, 0.9)' }}>
+                <label style={{ display: 'block', marginBottom: '0.75rem', fontSize: '0.875rem', fontWeight: 600, color: '#0f172a' }}>
                   <FontAwesomeIcon icon={faPhone} style={{ marginRight: '0.5rem' }} />
                   Enviar SMS (opcional)
                 </label>
@@ -1335,7 +1335,7 @@ const Calendario = () => {
                     Enviar SMS
                   </button>
                 </div>
-                <small style={{ display: 'block', marginTop: '0.5rem', fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.6)' }}>
+                <small style={{ display: 'block', marginTop: '0.5rem', fontSize: '0.75rem', color: '#475569' }}>
                   Digite o nome e telefone do paciente para enviar o link por SMS
                 </small>
               </div>
@@ -2182,7 +2182,7 @@ const NewEventModal = ({ eventTypes, selectedDate, events, editingEvent, setEdit
                       )}
                       {/* Botão Enviar SMS - aparece quando status é "link" */}
                       {editingEvent.status === 'link' && getPatient()?.telefone && onSendSMS && (
-                        <div className="event-view-value-item" style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                        <div className="event-view-value-item" style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid #e2e8f0' }}>
                           <button
                             type="button"
                             onClick={async () => {
@@ -2210,7 +2210,7 @@ const NewEventModal = ({ eventTypes, selectedDate, events, editingEvent, setEdit
                        editingEvent.status === 'agendada' &&
                        onSolicitarConfirmacao && 
                        isTodayOrTomorrow(editingEvent.date) && (
-                        <div className="event-view-value-item" style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                        <div className="event-view-value-item" style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid #e2e8f0' }}>
                           <button
                             type="button"
                             onClick={() => onSolicitarConfirmacao(editingEvent.id)}
@@ -2316,8 +2316,8 @@ const NewEventModal = ({ eventTypes, selectedDate, events, editingEvent, setEdit
                     
                     {/* Opção de enviar SMS quando status for "link" */}
                     {editingEvent.status === 'link' && (
-                      <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
-                        <label style={{ display: 'block', marginBottom: '0.75rem', fontSize: '0.875rem', fontWeight: 600, color: 'rgba(255, 255, 255, 0.9)' }}>
+                      <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
+                        <label style={{ display: 'block', marginBottom: '0.75rem', fontSize: '0.875rem', fontWeight: 600, color: '#0f172a' }}>
                           <FontAwesomeIcon icon={faPhone} style={{ marginRight: '0.5rem' }} />
                           Enviar Link por SMS
                         </label>
@@ -2395,7 +2395,7 @@ const NewEventModal = ({ eventTypes, selectedDate, events, editingEvent, setEdit
                             )}
                           </button>
                         </div>
-                        <small style={{ display: 'block', marginTop: '0.5rem', fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.6)' }}>
+                        <small style={{ display: 'block', marginTop: '0.5rem', fontSize: '0.75rem', color: '#475569' }}>
                           Digite o nome e telefone do paciente para enviar o link por SMS
                         </small>
                       </div>

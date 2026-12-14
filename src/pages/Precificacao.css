@@ -1,7 +1,7 @@
 .precificacao-page {
   padding: 2rem;
-  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  color: #0f172a;
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
@@ -45,7 +45,7 @@
 }
 
 .valor-hora-badge {
-  background: rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.8125rem;
@@ -56,7 +56,7 @@
 .precificacao-header {
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid #e2e8f0;
 }
 
 .header-content h1 {
@@ -66,7 +66,7 @@
   font-size: 1.75rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   flex-wrap: wrap;
 }
 
@@ -76,7 +76,7 @@
 
 .header-subtitle {
   font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   margin: 0;
   line-height: 1.5;
 }
@@ -86,7 +86,7 @@
   display: flex;
   gap: 0.5rem;
   margin-bottom: 2rem;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid #e2e8f0;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -105,7 +105,7 @@
   background: transparent;
   border: none;
   border-bottom: 3px solid transparent;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
@@ -124,8 +124,8 @@
 }
 
 .tab-button:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.05);
+  color: #0f172a;
+  background: #ffffff;
 }
 
 .tab-button.active {
@@ -172,7 +172,7 @@
 .content-header h2 {
   font-size: 1.375rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
   word-wrap: break-word;
   overflow-wrap: break-word;
@@ -197,7 +197,7 @@
 .search-icon {
   position: absolute;
   left: 0.875rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   font-size: 0.9375rem;
   pointer-events: none;
   z-index: 1;
@@ -206,23 +206,23 @@
 .search-input {
   width: 100%;
   padding: 0.75rem 0.875rem 0.75rem 2.75rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   transition: all 0.3s ease;
   box-sizing: border-box;
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .search-input:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
 }
 
@@ -236,7 +236,7 @@
   right: 0.75rem;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   cursor: pointer;
   padding: 0.25rem;
   display: flex;
@@ -248,8 +248,8 @@
 }
 
 .search-clear:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
+  color: #0f172a;
+  background: #f1f5f9;
 }
 
 .search-clear svg {
@@ -282,9 +282,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   font-size: 1rem;
   font-weight: 600;
@@ -293,7 +293,7 @@
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
 }
 
 .btn-icon {
@@ -306,10 +306,10 @@
   min-height: 40px;
   max-width: 40px;
   max-height: 40px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.625rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   cursor: pointer;
   transition: all 0.2s ease;
   font-size: 1rem;
@@ -318,8 +318,8 @@
 }
 
 .btn-icon:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
   transform: translateY(-2px);
 }
 
@@ -401,8 +401,8 @@
 .tratamento-card,
 .categoria-card,
 .produto-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   padding: 1rem;
   transition: all 0.3s ease;
@@ -543,7 +543,7 @@
 /* 31-40%: Bom Lucro - Amarelo/Verde claro */
 .profit-indicator-good {
   background: linear-gradient(135deg, #84cc16 0%, #65a30d 100%);
-  color: #ffffff;
+  color: #0f172a;
   animation: pulseGreen 2s ease-in-out infinite;
 }
 
@@ -582,42 +582,42 @@
 
 /* Background sutil baseado no status */
 .profit-card-none {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.03) 0%, rgba(255, 255, 255, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.03) 0%, #ffffff 100%);
   border-color: rgba(239, 68, 68, 0.2);
 }
 
 /* Negativo até 10%: Atenção - Vermelho escuro */
 .profit-card-attention {
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, rgba(255, 255, 255, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, #ffffff 100%);
   border-color: rgba(220, 38, 38, 0.3);
 }
 
 /* 10-20%: Lucro Baixo - Vermelho */
 .profit-card-low {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.03) 0%, rgba(255, 255, 255, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.03) 0%, #ffffff 100%);
   border-color: rgba(239, 68, 68, 0.2);
 }
 
 /* 21-30%: Lucro Bruto Razoável - Laranja */
 .profit-card-reasonable {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.03) 0%, rgba(255, 255, 255, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.03) 0%, #ffffff 100%);
   border-color: rgba(245, 158, 11, 0.2);
 }
 
 /* 31-40%: Bom Lucro - Amarelo/Verde claro */
 .profit-card-good {
-  background: linear-gradient(135deg, rgba(132, 204, 22, 0.03) 0%, rgba(255, 255, 255, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(132, 204, 22, 0.03) 0%, #ffffff 100%);
   border-color: rgba(132, 204, 22, 0.2);
 }
 
 /* 41%+: Ótimo Lucro Bruto - Verde */
 .profit-card-excellent {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(255, 255, 255, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, #ffffff 100%);
   border-color: rgba(16, 185, 129, 0.2);
 }
 
 .profit-card-none:hover {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(255, 255, 255, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, #f1f5f9 100%);
   border-color: rgba(239, 68, 68, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(239, 68, 68, 0.15);
@@ -625,7 +625,7 @@
 
 /* Negativo até 10%: Atenção - Vermelho escuro */
 .profit-card-attention:hover {
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.08) 0%, rgba(255, 255, 255, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.08) 0%, #f1f5f9 100%);
   border-color: rgba(220, 38, 38, 0.4);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(220, 38, 38, 0.2);
@@ -633,7 +633,7 @@
 
 /* 10-20%: Lucro Baixo - Vermelho */
 .profit-card-low:hover {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(255, 255, 255, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, #f1f5f9 100%);
   border-color: rgba(239, 68, 68, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(239, 68, 68, 0.15);
@@ -641,7 +641,7 @@
 
 /* 21-30%: Lucro Bruto Razoável - Laranja */
 .profit-card-reasonable:hover {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(255, 255, 255, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, #f1f5f9 100%);
   border-color: rgba(245, 158, 11, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(245, 158, 11, 0.15);
@@ -649,7 +649,7 @@
 
 /* 31-40%: Bom Lucro - Amarelo/Verde claro */
 .profit-card-good:hover {
-  background: linear-gradient(135deg, rgba(132, 204, 22, 0.05) 0%, rgba(255, 255, 255, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(132, 204, 22, 0.05) 0%, #f1f5f9 100%);
   border-color: rgba(132, 204, 22, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(132, 204, 22, 0.15);
@@ -657,7 +657,7 @@
 
 /* 41%+: Ótimo Lucro Bruto - Verde */
 .profit-card-excellent:hover {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(255, 255, 255, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, #f1f5f9 100%);
   border-color: rgba(16, 185, 129, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(16, 185, 129, 0.1);
@@ -736,7 +736,7 @@
 .tratamento-card:hover,
 .categoria-card:hover,
 .produto-card:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   transform: translateY(-4px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
   border-color: rgba(14, 165, 233, 0.3);
@@ -751,7 +751,7 @@
   min-width: 0;
   padding-bottom: 0.75rem;
   padding-right: 2.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #e2e8f0;
   margin-bottom: 0.75rem;
   margin-top: 0.5rem;
   box-sizing: border-box;
@@ -777,7 +777,7 @@
 .card-header h3 {
   font-size: 1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0 0 0.375rem 0;
   line-height: 1.3;
   word-wrap: break-word;
@@ -785,7 +785,7 @@
 }
 
 .card-subtitle {
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   font-size: 0.6875rem;
   margin: 0;
   line-height: 1.4;
@@ -853,9 +853,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 1px solid #e2e8f0;
   border-radius: 0.5rem;
   transition: all 0.2s ease;
   width: 100%;
@@ -867,8 +867,8 @@
 }
 
 .info-item-compact:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: #ffffff;
+  border-color: #e2e8f0;
 }
 
 .info-icon-compact {
@@ -985,7 +985,7 @@
 
 .info-label-compact {
   font-size: 0.5625rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -995,7 +995,7 @@
 .info-value-compact {
   font-size: 0.8125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -1048,7 +1048,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
 }
 
 .info-item svg {
@@ -1082,7 +1082,7 @@
     flex-direction: column;
     gap: 0.75rem;
     padding-top: 0.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid #e2e8f0;
     animation: slideDown 0.3s ease-out;
     overflow: hidden;
   }
@@ -1157,11 +1157,11 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.875rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.625rem;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
 }
 
 .categoria-products-info svg {
@@ -1182,8 +1182,8 @@
   align-items: center;
   gap: 0.875rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.625rem;
   transition: all 0.3s ease;
   width: 100%;
@@ -1192,7 +1192,7 @@
 }
 
 .produto-info-card:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   border-color: rgba(14, 165, 233, 0.2);
 }
 
@@ -1240,7 +1240,7 @@
 
 .produto-info-label {
   font-size: 0.625rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -1249,14 +1249,14 @@
 .produto-info-value {
   font-size: 0.875rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   line-height: 1.3;
   word-break: break-word;
 }
 
 .card-products {
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
   width: 100%;
   min-width: 0;
 }
@@ -1277,7 +1277,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   font-size: 0.8125rem;
   font-weight: 600;
   transition: color 0.2s ease;
@@ -1289,7 +1289,7 @@
 }
 
 .expand-icon {
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   font-size: 0.875rem;
   transition: transform 0.2s ease;
   flex-shrink: 0;
@@ -1321,8 +1321,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
   transition: all 0.2s ease;
   width: 100%;
@@ -1331,19 +1331,19 @@
 }
 
 .product-tag:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   border-color: rgba(14, 165, 233, 0.2);
 }
 
 .product-name {
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   font-size: 0.8125rem;
   font-weight: 500;
   flex: 1;
 }
 
 .product-quantity {
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.25rem 0.5rem;
@@ -1356,7 +1356,7 @@
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
 }
 
 .empty-state svg {
@@ -1384,8 +1384,8 @@
   align-items: center;
   gap: 1rem;
   padding: 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   transition: all 0.3s ease;
   width: 100%;
@@ -1394,7 +1394,7 @@
 }
 
 .summary-card:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   border-color: rgba(14, 165, 233, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -1437,7 +1437,7 @@
 
 .summary-label {
   font-size: 0.6875rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -1446,7 +1446,7 @@
 .summary-value {
   font-size: 1.375rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   line-height: 1.2;
   word-break: break-word;
   overflow-wrap: break-word;
@@ -1455,7 +1455,7 @@
 .section-divider {
   margin: 2rem 0 1.5rem 0;
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid #e2e8f0;
   width: 100%;
   box-sizing: border-box;
 }
@@ -1463,7 +1463,7 @@
 .section-divider h3 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
   display: flex;
   align-items: center;
@@ -1482,7 +1482,7 @@
 }
 
 .indirect-card .card-header:hover {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: #ffffff;
 }
 
 .indirect-product-card {
@@ -1506,8 +1506,8 @@
 }
 
 .modal-content {
-  background: rgba(30, 41, 59, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #e2e8f0;
   border-radius: 1rem;
   max-width: 600px;
   width: 100%;
@@ -1535,7 +1535,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
   gap: 1rem;
   flex-wrap: wrap;
 }
@@ -1543,7 +1543,7 @@
 .modal-header h2 {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
   display: flex;
   align-items: center;
@@ -1554,7 +1554,7 @@
 .btn-close-modal {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   cursor: pointer;
   font-size: 1.25rem;
   padding: 0.5rem;
@@ -1564,14 +1564,14 @@
 
 .btn-close:hover,
 .btn-close-modal:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .modal-header h3 {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
   display: flex;
   align-items: center;
@@ -1585,7 +1585,7 @@
   justify-content: flex-end;
   gap: 1rem;
   padding: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
   flex-wrap: wrap;
 }
 
@@ -1598,7 +1598,7 @@
   justify-content: flex-end;
   gap: 1rem;
   padding: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
 }
 
 /* Form */
@@ -1611,7 +1611,7 @@
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
 }
 
   .form-group input,
@@ -1619,10 +1619,10 @@
   .form-group select {
     width: 100%;
     padding: 0.875rem;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
     border-radius: 0.5rem;
-    color: #ffffff;
+    color: #0f172a;
     font-size: 1rem;
     transition: all 0.3s ease;
     box-sizing: border-box;
@@ -1633,25 +1633,25 @@
 .form-group select:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .form-group select option {
-  background: #1e293b;
-  color: #ffffff;
+  background: #ffffff;
+  color: #0f172a;
 }
 
 .form-help {
   display: block;
   margin-top: 0.5rem;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .form-row {
@@ -1663,7 +1663,7 @@
 .form-section {
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
 }
 
 .section-header {
@@ -1676,16 +1676,16 @@
 .section-header h3 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
 .empty-message {
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   font-size: 0.875rem;
   text-align: center;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 0.5rem;
 }
 
@@ -1701,8 +1701,8 @@
   gap: 1rem;
   align-items: end;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
 }
 
@@ -2102,7 +2102,7 @@
 
 /* Modal de Confirmação de Exclusão */
 .modal-confirm-delete {
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(14, 165, 233, 0.3);
   border-radius: 1.5rem;
@@ -2152,14 +2152,14 @@
 }
 
 .modal-confirm-delete h3 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
 }
 
 .modal-confirm-delete p {
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 1rem;
   line-height: 1.6;
   margin-bottom: 0.75rem;
@@ -2199,14 +2199,14 @@
 }
 
 .btn-modal-cancel {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
 }
 
 .btn-modal-cancel:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #f1f5f9;
+  border-color: #cbd5e1;
   transform: translateY(-2px);
 }
 
@@ -2688,16 +2688,16 @@
   align-items: center;
   gap: 1rem;
   padding: 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   transition: all 0.3s ease;
   box-sizing: border-box;
 }
 
 .stat-card:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border-color: #e2e8f0;
   transform: translateY(-2px);
 }
 
@@ -2722,7 +2722,7 @@
 
 .stat-label {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -2731,7 +2731,7 @@
 .stat-value {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   line-height: 1.2;
   word-break: break-word;
   overflow-wrap: break-word;
@@ -2739,8 +2739,8 @@
 
 /* Cards de Gráficos */
 .chart-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   padding: 1.5rem;
   width: 100%;
@@ -2750,7 +2750,7 @@
 }
 
 .chart-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: #e2e8f0;
 }
 
 .chart-header {
@@ -2759,7 +2759,7 @@
   gap: 0.75rem;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .chart-header h3 {
@@ -2768,12 +2768,12 @@
   gap: 0.75rem;
   font-size: 1.125rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
 .chart-header svg {
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
 }
 
 .chart-content {
@@ -2784,7 +2784,7 @@
 /* Tooltip Customizado */
 .chart-tooltip {
   background: rgba(0, 0, 0, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
   padding: 0.75rem;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
@@ -2800,7 +2800,7 @@
 .chart-tooltip p {
   margin: 0.25rem 0;
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
 }
 
 /* Cards de Informação Adicional */
@@ -2816,7 +2816,7 @@
   padding: 1.5rem;
   border-radius: 0.75rem;
   border: 2px solid;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   transition: all 0.3s ease;
   box-sizing: border-box;
 }
@@ -2850,7 +2850,7 @@
 .info-card-header h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -2863,7 +2863,7 @@
 .info-card-title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -2875,7 +2875,7 @@
 
 .info-card-stats span {
   font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
 }
 
 /* Responsivo para Gráficos */
@@ -3095,8 +3095,8 @@
     gap: 0.75rem;
     position: sticky;
     bottom: 0;
-    background: rgba(30, 41, 59, 0.98);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 1px solid #e2e8f0;
   }
 
   .modal-footer button {
@@ -3123,7 +3123,7 @@
 
 .valor-hora-info p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   font-size: 0.9375rem;
 }
 

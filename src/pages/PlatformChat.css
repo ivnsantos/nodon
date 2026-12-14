@@ -1,0 +1,21 @@
+.platform-free-chat {
+  display: flex;
+  flex-direction: column;
+  /* topo da plataforma (65px) + espaçamento da área de conteúdo (16px em cima e embaixo) */
+  height: calc(100dvh - 97px);
+  min-height: 420px;
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.platform-free-chat .guest-home-chat {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 768px) {
+  .platform-free-chat {
+    height: calc(100dvh - 97px);
+  }
+}

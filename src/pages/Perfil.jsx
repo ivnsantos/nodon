@@ -262,7 +262,7 @@ const Perfil = () => {
           justifyContent: 'center', 
           alignItems: 'center', 
           height: '100vh',
-          color: '#ffffff'
+          color: '#0f172a'
         }}>
           <FontAwesomeIcon icon={faSpinner} spin size="2x" />
         </div>

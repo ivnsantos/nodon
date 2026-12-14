@@ -1,8 +1,8 @@
 .feedback-container {
   padding: 2rem;
   min-height: 100vh;
-  background: #0a0e27;
-  color: #ffffff;
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 .feedback-loading {
@@ -12,7 +12,7 @@
   justify-content: center;
   min-height: 60vh;
   gap: 1.5rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
 }
 
 .feedback-loading p {
@@ -31,7 +31,7 @@
 .feedback-header-content h1 {
   font-size: 2rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
@@ -43,7 +43,7 @@
 }
 
 .feedback-header-content p {
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   font-size: 1rem;
   margin: 0;
 }
@@ -70,9 +70,9 @@
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
   padding: 0.75rem 1.5rem;
   border-radius: 0.75rem;
   font-size: 0.9375rem;
@@ -85,14 +85,14 @@
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #f1f5f9;
+  border-color: #cbd5e1;
 }
 
 .btn-icon {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   cursor: pointer;
   padding: 0.5rem;
   border-radius: 0.5rem;
@@ -103,8 +103,8 @@
 }
 
 .btn-icon:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .btn-icon.btn-danger:hover {
@@ -125,7 +125,7 @@
   min-height: 60vh;
   gap: 1.5rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
 }
 
 .feedback-empty svg {
@@ -135,7 +135,7 @@
 .feedback-empty h2 {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -151,8 +151,8 @@
 }
 
 .feedback-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 1.5rem;
   backdrop-filter: blur(10px);
@@ -185,7 +185,7 @@
 .feedback-card-title h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -218,7 +218,7 @@
 }
 
 .feedback-card-description {
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   font-size: 0.9375rem;
   line-height: 1.5;
   margin: 0;
@@ -229,14 +229,14 @@
   gap: 1.5rem;
   flex-wrap: wrap;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
 }
 
 .info-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   font-size: 0.875rem;
 }
 
@@ -263,7 +263,7 @@
 }
 
 .modal-content {
-  background: #1a1f3a;
+  background: #ffffff;
   border-radius: 1.25rem;
   width: 100%;
   max-width: 900px;
@@ -272,7 +272,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .modal-content.modal-large {
@@ -289,7 +289,7 @@
 }
 
 .modal-confirm-message {
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   font-size: 1rem;
   margin: 0 0 0.5rem 0;
   line-height: 1.5;
@@ -320,7 +320,7 @@
 .btn-danger:hover {
   background: rgba(239, 68, 68, 0.3);
   border-color: #ef4444;
-  color: #fff;
+  color: #0f172a;
 }
 
 .modal-header {
@@ -328,20 +328,20 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .modal-header h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
 .btn-close {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   cursor: pointer;
   padding: 0.5rem;
   border-radius: 0.5rem;
@@ -352,8 +352,8 @@
 }
 
 .btn-close:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .modal-body {
@@ -367,13 +367,13 @@
 }
 
 .modal-description {
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 1rem;
   margin-bottom: 1.5rem;
 }
 
 .modal-description strong {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .feedback-form {
@@ -391,17 +391,17 @@
 .form-group label {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
 }
 
 .form-group input,
 .form-group textarea,
 .form-group select {
   padding: 0.875rem 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   font-family: inherit;
   transition: all 0.3s ease;
@@ -412,13 +412,13 @@
 .form-group select:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.12);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .checkbox-label {
@@ -444,9 +444,9 @@
   flex-direction: column;
   gap: 1rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
   border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid #e2e8f0;
 }
 
 .section-header {
@@ -458,15 +458,15 @@
 .section-header h3 {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
 .pergunta-item {
   padding: 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -491,7 +491,7 @@
   justify-content: center;
   padding: 3rem 2rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   gap: 1rem;
 }
 
@@ -505,7 +505,7 @@
   justify-content: flex-end;
   gap: 1rem;
   padding: 1.5rem 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
 }
 
 /* Paciente Search */
@@ -523,17 +523,17 @@
 .paciente-search-input-wrapper .search-icon {
   position: absolute;
   left: 1rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   z-index: 1;
 }
 
 .paciente-search-input {
   width: 100%;
   padding: 0.875rem 1rem 0.875rem 3rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   transition: all 0.3s ease;
 }
@@ -541,18 +541,18 @@
 .paciente-search-input:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.12);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
 }
 
 .paciente-search-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .search-spinner {
   position: absolute;
   right: 1rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
 }
 
 .paciente-search-results {
@@ -561,8 +561,8 @@
   left: 0;
   right: 0;
   margin-top: 0.5rem;
-  background: rgba(26, 31, 58, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   max-height: 350px;
   overflow-y: auto;
@@ -574,15 +574,15 @@
   padding: 0.75rem 1rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .search-result-item {
   padding: 1rem;
   cursor: pointer;
   transition: all 0.2s ease;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid #e2e8f0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -594,7 +594,7 @@
 }
 
 .search-result-item:hover:not(.selected) {
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f5f9;
 }
 
 .search-result-item.selected {
@@ -611,7 +611,7 @@
 
 .search-result-nome {
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
 }
 
@@ -624,7 +624,7 @@
 .search-result-cpf,
 .search-result-email {
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .search-result-check {
@@ -656,7 +656,7 @@
 .search-no-results {
   padding: 2rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -665,7 +665,7 @@
 
 .search-no-results svg {
   font-size: 2rem;
-  color: rgba(255, 255, 255, 0.3);
+  color: #64748b;
 }
 
 .search-no-results p {
@@ -677,7 +677,7 @@
 .selected-pacientes-section {
   margin-top: 0;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -687,7 +687,7 @@
 .selected-pacientes-section h3 {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -728,7 +728,7 @@
 
 .selected-paciente-nome {
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
 }
 
@@ -741,7 +741,7 @@
 .selected-paciente-cpf,
 .selected-paciente-email {
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .btn-remove-paciente {
@@ -776,15 +776,15 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .paciente-checkbox:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   border-color: rgba(14, 165, 233, 0.3);
 }
 
@@ -803,13 +803,13 @@
 
 .paciente-nome {
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
 }
 
 .paciente-email {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 /* Respostas */
@@ -820,8 +820,8 @@
 }
 
 .resposta-item {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   padding: 1.5rem;
   display: flex;
@@ -849,13 +849,13 @@
 
 .resposta-paciente strong {
   font-size: 1.125rem;
-  color: #ffffff;
+  color: #0f172a;
   display: block;
 }
 
 .resposta-email {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .resposta-status {
@@ -887,7 +887,7 @@
   flex-direction: column;
   gap: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
 }
 
 .resposta-pergunta {
@@ -898,12 +898,12 @@
 
 .pergunta-texto {
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   font-size: 0.9375rem;
 }
 
 .resposta-valor {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   padding: 0.75rem 1rem;
   background: rgba(14, 165, 233, 0.1);
@@ -916,9 +916,9 @@
   gap: 1.5rem;
   flex-wrap: wrap;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 /* Link Público */
@@ -929,7 +929,7 @@
 }
 
 .link-description {
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 1rem;
   line-height: 1.6;
   margin: 0;
@@ -944,10 +944,10 @@
 .link-input {
   flex: 1;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   font-family: 'Courier New', monospace;
   word-break: break-all;
@@ -957,7 +957,7 @@
 .link-input:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.12);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
 }
 
@@ -1001,7 +1001,7 @@
 }
 
 .link-info p {
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 0.9375rem;
   line-height: 1.5;
   margin: 0;

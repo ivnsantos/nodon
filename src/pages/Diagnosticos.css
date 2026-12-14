@@ -15,7 +15,7 @@
 .diagnosticos-header h2 {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@
 }
 
 .diagnosticos-header p {
-  color: #9ca3af;
+  color: #64748b;
   font-size: 0.9375rem;
 }
 
@@ -63,11 +63,11 @@
 }
 
 .form-card-modern {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   backdrop-filter: blur(20px);
   border-radius: 1.5rem;
   padding: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   box-shadow: 
     0 8px 32px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -76,7 +76,7 @@
 .form-card-modern h3 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 1.5rem;
 }
 
@@ -103,7 +103,7 @@
 
 .form-group-modern label {
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   display: flex;
   align-items: center;
@@ -113,10 +113,10 @@
 .form-group-modern input,
 .form-group-modern textarea {
   padding: 0.875rem 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   font-family: inherit;
   transition: all 0.3s ease;
@@ -124,31 +124,31 @@
 
 .form-group-modern input::placeholder,
 .form-group-modern textarea::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
 }
 
 .form-group-modern input:focus,
 .form-group-modern textarea:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
   box-shadow: 
     0 0 0 3px rgba(14, 165, 233, 0.2),
     0 0 20px rgba(14, 165, 233, 0.1);
 }
 
 .image-upload-area {
-  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border: 2px dashed #cbd5e1;
   border-radius: 0.75rem;
   padding: 2rem;
   text-align: center;
   transition: all 0.3s ease;
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
 }
 
 .image-upload-area:hover {
   border-color: rgba(14, 165, 233, 0.5);
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
 }
 
 .upload-label {
@@ -157,12 +157,12 @@
   align-items: center;
   gap: 1rem;
   cursor: pointer;
-  color: #9ca3af;
+  color: #64748b;
   transition: color 0.3s ease;
 }
 
 .upload-label:hover {
-  color: #7dd3fc;
+  color: #0284c7;
 }
 
 .image-preview {
@@ -215,8 +215,8 @@
   position: relative;
   border-radius: 0.75rem;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
 }
 
 .image-preview-item img {
@@ -257,28 +257,28 @@
   border-radius: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: #7dd3fc;
+  color: #0284c7;
 }
 
 .upload-hint {
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   margin-top: 0.25rem;
 }
 
 .images-upload-container .upload-label {
-  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border: 2px dashed #cbd5e1;
   border-radius: 0.75rem;
   padding: 2rem;
   text-align: center;
   transition: all 0.3s ease;
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
   width: 100%;
 }
 
 .images-upload-container .upload-label:hover {
   border-color: rgba(14, 165, 233, 0.5);
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
 }
 
 .btn-submit-modern {
@@ -320,20 +320,20 @@
 .cliente-search-section {
   margin-bottom: 2rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .cliente-search-section h4 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
 .search-hint {
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   font-size: 0.875rem;
   margin-bottom: 1rem;
 }
@@ -347,17 +347,17 @@
 .search-icon {
   position: absolute;
   left: 1rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   z-index: 1;
 }
 
 .cliente-search-input {
   width: 100%;
   padding: 0.875rem 1rem 0.875rem 3rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   transition: all 0.3s ease;
 }
@@ -365,12 +365,12 @@
 .cliente-search-input:focus {
   outline: none;
   border-color: rgba(14, 165, 233, 0.5);
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
 }
 
 .cliente-search-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .clear-search-btn {
@@ -378,7 +378,7 @@
   right: 0.75rem;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   cursor: pointer;
   padding: 0.5rem;
   display: flex;
@@ -396,14 +396,14 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   font-size: 0.875rem;
 }
 
 .loading-spinner-small {
   width: 20px;
   height: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  border: 2px solid #e2e8f0;
   border-top-color: #0ea5e9;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -418,8 +418,8 @@
   max-height: 300px;
   overflow-y: auto;
   border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
 }
 
 .search-result-item {
@@ -427,7 +427,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid #e2e8f0;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -437,7 +437,7 @@
 }
 
 .search-result-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
 }
 
 .result-info {
@@ -445,7 +445,7 @@
 }
 
 .result-name {
-  color: #ffffff;
+  color: #0f172a;
   font-weight: 600;
   font-size: 0.9375rem;
   margin-bottom: 0.25rem;
@@ -456,7 +456,7 @@
   flex-direction: column;
   gap: 0.25rem;
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .result-details span {
@@ -474,7 +474,7 @@
   margin-top: 1rem;
   padding: 2rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
 }
 
 .no-results p {
@@ -511,7 +511,7 @@
 }
 
 .new-cliente-form-quick h5 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 1rem;
@@ -531,17 +531,17 @@
 }
 
 .form-group-quick label {
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .form-group-quick input {
   padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   transition: all 0.3s ease;
 }
@@ -549,11 +549,11 @@
 .form-group-quick input:focus {
   outline: none;
   border-color: rgba(16, 185, 129, 0.5);
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
 }
 
 .form-group-quick input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .form-actions-quick {
@@ -577,12 +577,12 @@
 }
 
 .btn-cancel-quick {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.8);
+  background: #f1f5f9;
+  color: #475569;
 }
 
 .btn-cancel-quick:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
 }
 
 .btn-save-quick {
@@ -627,23 +627,23 @@
 }
 
 .selected-cliente-details strong {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   display: block;
   margin-bottom: 0.25rem;
 }
 
 .selected-cliente-details span {
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   font-size: 0.8125rem;
 }
 
 .btn-change-cliente {
   padding: 0.5rem 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 0.8125rem;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -653,7 +653,7 @@
 }
 
 .btn-change-cliente:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
 }
 
 /* Formulário de Radiografia */
@@ -667,7 +667,7 @@
   justify-content: flex-end;
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
   align-items: center;
 }
 
@@ -678,10 +678,10 @@
 
 .btn-cancel-radiografia {
   padding: 1rem 1.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
@@ -693,7 +693,7 @@
 }
 
 .btn-cancel-radiografia:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
 }
 
 .cliente-link {
@@ -731,7 +731,7 @@
   border-radius: 0.75rem;
   backdrop-filter: blur(20px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .custom-alert.error .alert-content {
@@ -767,7 +767,7 @@
 
 .alert-message {
   flex: 1;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.4;
@@ -776,7 +776,7 @@
 .alert-close {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   cursor: pointer;
   padding: 0.25rem;
   display: flex;
@@ -787,7 +787,7 @@
 }
 
 .alert-close:hover {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 /* Modal de Detalhes */
@@ -818,10 +818,10 @@
 }
 
 .modal-content-detalhes {
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   border-radius: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   width: 90%;
   max-width: 1200px;
@@ -848,12 +848,12 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
 }
 
 .modal-header-detalhes h2 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.5rem;
   font-weight: 700;
   display: flex;
@@ -863,10 +863,10 @@
 }
 
 .modal-close-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   width: 40px;
   height: 40px;
   display: flex;
@@ -877,8 +877,8 @@
 }
 
 .modal-close-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .modal-body-detalhes {
@@ -891,8 +891,8 @@
   margin-bottom: 2rem;
   border-radius: 1rem;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
 }
 
 .detalhes-imagem {
@@ -906,7 +906,7 @@
 .detalhes-imagem-placeholder {
   padding: 4rem 2rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
 }
 
 .detalhes-imagem-placeholder p {
@@ -922,14 +922,14 @@
 }
 
 .detalhes-info-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 1.5rem;
 }
 
 .detalhes-info-card h3 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 1rem;
@@ -937,7 +937,7 @@
   align-items: center;
   gap: 0.5rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .info-item {
@@ -952,27 +952,27 @@
 }
 
 .info-item strong {
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .info-item span {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   font-weight: 500;
 }
 
 .detalhes-section {
   margin-bottom: 2rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 1.5rem;
 }
 
 .detalhes-section h3 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 1rem;
@@ -980,11 +980,11 @@
   align-items: center;
   gap: 0.5rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .detalhes-text-content {
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   font-size: 0.9375rem;
   line-height: 1.8;
 }
@@ -1004,7 +1004,7 @@
 }
 
 .detalhes-list li {
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   font-size: 0.9375rem;
   line-height: 1.8;
   margin-bottom: 0.75rem;
@@ -1026,8 +1026,8 @@
 
 .modal-footer-detalhes {
   padding: 1.5rem 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
   display: flex;
   justify-content: flex-end;
 }
@@ -1060,10 +1060,10 @@
 }
 
 .diagnostico-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   backdrop-filter: blur(20px);
   border-radius: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
@@ -1093,7 +1093,7 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
 }
 
 .diagnostico-image-container {
@@ -1101,7 +1101,7 @@
   width: 100%;
   height: 280px;
   overflow: hidden;
-  background: linear-gradient(180deg, #0a0e1a 0%, #151d2e 100%);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
   border-radius: 1.5rem 1.5rem 0 0;
   box-shadow: 
     inset 0 4px 12px rgba(0, 0, 0, 0.5),
@@ -1113,7 +1113,7 @@
   height: 100%;
   display: grid;
   gap: 4px;
-  background: linear-gradient(180deg, #080c14 0%, #0f1520 100%);
+  background: linear-gradient(180deg, #f8fafc 0%, #f8fafc 100%);
   padding: 4px;
   border-radius: 1.25rem 1.25rem 0 0;
   margin: 3px;
@@ -1172,7 +1172,7 @@
   overflow: hidden;
   position: relative;
   border-radius: 1rem;
-  background: #0a0e1a;
+  background: #f8fafc;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
     0 4px 8px rgba(0, 0, 0, 0.5),
@@ -1191,7 +1191,7 @@
   left: 0;
   right: 0;
   height: 30%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+  background: linear-gradient(180deg, #f1f5f9 0%, transparent 100%);
   border-radius: 1rem 1rem 0 0;
   pointer-events: none;
   z-index: 1;
@@ -1225,10 +1225,10 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  background: #0a0e1a;
+  background: #f8fafc;
   border-radius: 1rem;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  outline: 2px solid rgba(255, 255, 255, 0.15);
+  outline: 2px solid #e2e8f0;
   outline-offset: -2px;
 }
 
@@ -1243,7 +1243,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #7dd3fc;
+  color: #0284c7;
 }
 
 .diagnostico-overlay {
@@ -1328,7 +1328,7 @@ button.view-btn {
 .diagnostico-info h4 {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
@@ -1340,7 +1340,7 @@ button.view-btn {
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   margin-bottom: 0.75rem;
 }
 
@@ -1351,7 +1351,7 @@ button.view-btn {
 
 .diagnostico-date {
   font-size: 0.875rem;
-  color: #9ca3af;
+  color: #64748b;
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -1360,7 +1360,7 @@ button.view-btn {
 
 .diagnostico-desc {
   font-size: 0.9375rem;
-  color: #d1d5db;
+  color: #475569;
   line-height: 1.6;
   margin-bottom: 1rem;
   display: -webkit-box;
@@ -1378,7 +1378,7 @@ button.view-btn {
 .tag {
   padding: 0.375rem 0.75rem;
   background: rgba(14, 165, 233, 0.2);
-  color: #7dd3fc;
+  color: #0284c7;
   border-radius: 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
@@ -1389,7 +1389,7 @@ button.view-btn {
   grid-column: 1 / -1;
   padding: 4rem 2rem;
   text-align: center;
-  color: #9ca3af;
+  color: #64748b;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1400,13 +1400,13 @@ button.view-btn {
 .empty-state-diagnosticos svg {
   opacity: 0.3;
   margin-bottom: 1rem;
-  color: #7dd3fc;
+  color: #0284c7;
 }
 
 .empty-state-diagnosticos h3 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 0.5rem;
 }
 
@@ -1416,7 +1416,7 @@ button.view-btn {
   align-items: center;
   justify-content: center;
   padding: 4rem;
-  color: #9ca3af;
+  color: #64748b;
 }
 
 .loading-spinner {
@@ -1715,7 +1715,7 @@ button.view-btn {
 
 /* Modal de Confirmação de Exclusão */
 .diagnosticos-modern .modal-confirm-delete {
-  background: rgba(15, 23, 42, 0.95) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
   backdrop-filter: blur(20px) !important;
   border: 1px solid rgba(14, 165, 233, 0.3) !important;
   border-radius: 1.5rem;
@@ -1765,14 +1765,14 @@ button.view-btn {
 }
 
 .modal-confirm-delete h3 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
 }
 
 .modal-confirm-delete p {
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 1rem;
   line-height: 1.6;
   margin-bottom: 0.75rem;
@@ -1812,14 +1812,14 @@ button.view-btn {
 }
 
 .btn-modal-cancel {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
 }
 
 .btn-modal-cancel:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #f1f5f9;
+  border-color: #cbd5e1;
   transform: translateY(-2px);
 }
 
@@ -1904,7 +1904,7 @@ button.view-btn {
 
 /* Modal de Seleção de Responsável */
 .modal-responsavel {
-  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  background: linear-gradient(145deg, #ffffff 0%, #ffffff 100%);
   border-radius: 1.5rem;
   padding: 0;
   max-width: 500px;
@@ -1913,14 +1913,14 @@ button.view-btn {
   display: flex;
   flex-direction: column;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   overflow: hidden;
 }
 
 .modal-responsavel-header {
   padding: 2rem;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
   position: relative;
 }
 
@@ -1941,13 +1941,13 @@ button.view-btn {
 .modal-responsavel-header h3 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 0.5rem;
 }
 
 .modal-responsavel-header p {
   font-size: 0.9375rem;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .modal-close-btn {
@@ -1956,10 +1956,10 @@ button.view-btn {
   right: 1rem;
   width: 36px;
   height: 36px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f5f9;
   border: none;
   border-radius: 50%;
-  color: #94a3b8;
+  color: #64748b;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1968,8 +1968,8 @@ button.view-btn {
 }
 
 .modal-close-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .modal-responsavel-content {
@@ -1986,7 +1986,7 @@ button.view-btn {
   align-items: center;
   justify-content: center;
   padding: 3rem;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .loading-responsaveis .loading-spinner,
@@ -2007,8 +2007,8 @@ button.view-btn {
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -2028,12 +2028,12 @@ button.view-btn {
 .responsavel-avatar {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 1.25rem;
   flex-shrink: 0;
 }
@@ -2054,7 +2054,7 @@ button.view-btn {
 .responsavel-nome {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #0f172a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2062,7 +2062,7 @@ button.view-btn {
 
 .responsavel-email {
   font-size: 0.8125rem;
-  color: #94a3b8;
+  color: #64748b;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2100,7 +2100,7 @@ button.view-btn {
 
 .modal-responsavel-actions {
   padding: 1.5rem 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
   display: flex;
   gap: 1rem;
   justify-content: flex-end;
@@ -2139,7 +2139,7 @@ button.view-btn {
 .loading-spinner-small {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid #cbd5e1;
   border-top-color: #ffffff;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -2276,12 +2276,12 @@ button.view-btn {
 }
 
 .analises-usage-minimal {
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
   backdrop-filter: blur(10px);
   border-radius: 0.5rem;
   flex: 1;
   padding: 0.5rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 0.375rem;
@@ -2300,14 +2300,14 @@ button.view-btn {
 }
 
 .analises-minimal-text {
-  color: #9ca3af;
+  color: #64748b;
   font-size: 0.75rem;
   font-weight: 500;
   flex: 1;
 }
 
 .analises-minimal-percent {
-  color: #7dd3fc;
+  color: #0284c7;
   font-size: 0.75rem;
   font-weight: 600;
   transition: color 0.3s ease;
@@ -2332,7 +2332,7 @@ button.view-btn {
 .analises-minimal-bar {
   width: 100%;
   height: 3px;
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   border-radius: 2px;
   overflow: hidden;
 }
@@ -2432,7 +2432,7 @@ button.view-btn {
   background: #238f4c;
   border: none;
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
@@ -2496,7 +2496,7 @@ button.view-btn {
 .search-icon-diagnosticos {
   position: absolute;
   left: 0.875rem;
-  color: #9ca3af;
+  color: #64748b;
   font-size: 0.875rem;
   z-index: 1;
 }
@@ -2504,10 +2504,10 @@ button.view-btn {
 .search-input-diagnosticos {
   width: 100%;
   padding: 0.625rem 2.5rem 0.625rem 2.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   transition: all 0.3s ease;
 }
@@ -2519,7 +2519,7 @@ button.view-btn {
 .search-input-diagnosticos:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
 }
 
@@ -2528,7 +2528,7 @@ button.view-btn {
   right: 0.625rem;
   background: transparent;
   border: none;
-  color: #9ca3af;
+  color: #64748b;
   cursor: pointer;
   padding: 0.25rem;
   display: flex;
@@ -2539,7 +2539,7 @@ button.view-btn {
 }
 
 .search-clear-diagnosticos:hover {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .search-clear-diagnosticos svg {

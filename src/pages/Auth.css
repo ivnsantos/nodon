@@ -1501,3 +1501,238 @@
     padding: 2.5rem;
   }
 }
+
+/* ==========================================================================
+   Tema claro NODON (mesmo estilo da home-chat) — telas de login e conta
+   ========================================================================== */
+.auth-container-modern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(1200px 500px at 50% -10%, #e0f2fe 0%, rgba(224, 242, 254, 0) 60%), #f8fafc;
+  color: #0f172a;
+}
+
+.auth-container-modern::before,
+.auth-container-modern .auth-left-panel {
+  display: none;
+}
+
+.auth-container-modern .auth-right-panel {
+  flex: 0 1 auto;
+  width: 100%;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  background: transparent;
+}
+
+.auth-container-modern .auth-form-container {
+  max-width: 420px;
+  padding: 2rem 1.75rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  animation: auth-light-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.auth-container-modern .auth-logo-right {
+  margin-bottom: 0.75rem;
+}
+
+.auth-container-modern .auth-logo-animated,
+.auth-container-modern .auth-logo-large {
+  width: 56px;
+  height: 56px;
+  filter: none;
+  animation: none;
+}
+
+.auth-container-modern .auth-header-modern h2,
+.auth-container-modern .success-message-container h2,
+.auth-container-modern .error-message-container h2 {
+  color: #0f172a;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font-size: 1.45rem;
+}
+
+.auth-container-modern .auth-header-modern p,
+.auth-container-modern .success-message-container p,
+.auth-container-modern .error-message-container p,
+.auth-container-modern .form-hint,
+.auth-container-modern .success-subtitle,
+.auth-container-modern .success-note,
+.auth-container-modern .loading-state p,
+.auth-container-modern .countdown-timer {
+  color: #64748b;
+}
+
+.auth-container-modern .success-message-container p strong {
+  color: #0c4a6e;
+}
+
+.auth-container-modern .form-group-modern label {
+  color: #475569;
+  font-weight: 600;
+}
+
+.auth-container-modern .form-group-modern label svg {
+  color: #0ea5e9;
+}
+
+.auth-container-modern .form-group-modern input,
+.auth-container-modern .form-group-modern select,
+.auth-container-modern .code-input {
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.auth-container-modern .form-group-modern select option {
+  background: #fff;
+  color: #0f172a;
+}
+
+.auth-container-modern .form-group-modern input::placeholder {
+  color: #94a3b8;
+}
+
+.auth-container-modern .form-group-modern input:focus,
+.auth-container-modern .form-group-modern select:focus,
+.auth-container-modern .code-input:focus {
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  outline: none;
+}
+
+.auth-container-modern .password-toggle-btn {
+  color: #94a3b8;
+  background: transparent;
+}
+
+.auth-container-modern .password-toggle-btn:hover {
+  color: #0c4a6e;
+}
+
+.auth-container-modern .forgot-password-link,
+.auth-container-modern .auth-link,
+.auth-container-modern .auth-footer-modern a,
+.auth-container-modern .resend-code-btn {
+  color: #0369a1;
+}
+
+.auth-container-modern .auth-footer-modern {
+  color: #64748b;
+}
+
+.auth-container-modern .auth-button-modern,
+.auth-container-modern .btn-primary-modern {
+  background: #0c4a6e;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.auth-container-modern .auth-button-modern:hover:not(:disabled),
+.auth-container-modern .btn-primary-modern:hover:not(:disabled) {
+  background: #075985;
+  transform: none;
+  box-shadow: 0 8px 20px rgba(12, 74, 110, 0.18);
+}
+
+.auth-container-modern .auth-button-modern.secondary,
+.auth-container-modern .btn-secondary-modern {
+  background: #fff;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.auth-container-modern .social-btn,
+.auth-container-modern .google-btn,
+.auth-container-modern .facebook-btn {
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.auth-container-modern .social-btn:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+  transform: none;
+}
+
+.auth-container-modern .google-btn svg {
+  color: #ea4335;
+}
+
+.auth-container-modern .facebook-btn svg {
+  color: #1877f2;
+}
+
+.auth-container-modern .social-divider span {
+  color: #94a3b8;
+  background: #fff;
+}
+
+.auth-container-modern .social-divider::before,
+.auth-container-modern .social-divider::after {
+  background: #e2e8f0;
+}
+
+.auth-container-modern .error-message-modern {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.auth-container-modern .success-message-modern {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+
+.auth-container-modern .step-number {
+  background: #f1f5f9;
+  color: #64748b;
+  border-color: #e2e8f0;
+}
+
+.auth-container-modern .step-item span {
+  color: #64748b;
+}
+
+.auth-container-modern .step-item.active .step-number,
+.auth-container-modern .step-item.completed .step-number {
+  background: #0c4a6e;
+  color: #fff;
+  border-color: #0c4a6e;
+}
+
+.auth-container-modern .step-item.active span {
+  color: #0c4a6e;
+}
+
+.auth-container-modern .steps-indicator::before {
+  background: #e2e8f0;
+}
+
+@keyframes auth-light-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 480px) {
+  .auth-container-modern .auth-form-container {
+    padding: 1.5rem 1.15rem;
+    border-radius: 18px;
+  }
+}

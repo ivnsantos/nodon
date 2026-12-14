@@ -2,7 +2,7 @@
 
 .confirmar-agendamento-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--cor-empresa) 45%, #0a0a0f) 0%, color-mix(in srgb, var(--cor-empresa) 25%, #050508) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cor-empresa) 45%, #f8fafc) 0%, color-mix(in srgb, var(--cor-empresa) 25%, #f8fafc) 100%);
   padding: 0;
   color: var(--cor-empresa-secundaria);
   display: flex;
@@ -49,7 +49,7 @@
 }
 
 .confirmar-agendamento-page .nodon-footer {
-  background: color-mix(in srgb, var(--cor-empresa) 25%, #0f172a);
+  background: color-mix(in srgb, var(--cor-empresa) 25%, #ffffff);
   border-top: 1px solid color-mix(in srgb, var(--cor-empresa) 50%, transparent);
   padding: 1.5rem 1.5rem;
   margin-top: auto;
@@ -101,7 +101,7 @@
   border-radius: 1rem;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.507);
+  border: 1px solid #cbd5e1;
 }
 
 .confirmar-agendamento-page .info-row {
@@ -109,7 +109,7 @@
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .confirmar-agendamento-page .info-row:last-child {
@@ -301,7 +301,7 @@
 
 .confirmar-agendamento-page .confirmar-info-grid .info-row {
   padding: 0.5rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.37);
+  border-bottom: 1px solid #cbd5e1;
   gap: 0.25rem;
   min-width: 0;
   text-align: center;

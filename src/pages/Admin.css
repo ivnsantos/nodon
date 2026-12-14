@@ -1,8 +1,8 @@
 /* Estilos para o AdminDashboard */
 .admin-dashboard {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-  color: #e2e8f0;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  color: #0f172a;
   padding: 20px;
 }
 
@@ -12,7 +12,7 @@
   align-items: center;
   margin-bottom: 30px;
   padding: 20px;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 12px;
   backdrop-filter: blur(10px);
   color: #047857;
@@ -22,7 +22,7 @@
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .logout-btn {
@@ -52,20 +52,20 @@
 }
 
 .summary-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 12px;
   padding: 20px;
   display: flex;
   align-items: center;
   gap: 15px;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   transition: all 0.3s ease;
 }
 
 .summary-card:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
 }
 
 .summary-card svg {
@@ -77,21 +77,21 @@
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .summary-card p {
   margin: 0;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.9rem;
 }
 
 .admin-content {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 12px;
   padding: 20px;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .users-section h2 {
@@ -100,7 +100,7 @@
   gap: 10px;
   margin-bottom: 20px;
   font-size: 1.5rem;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .users-list {
@@ -110,15 +110,15 @@
 }
 
 .user-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   overflow: hidden;
   transition: all 0.3s ease;
 }
 
 .user-card:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
 }
 
 .user-header {
@@ -131,18 +131,18 @@
 }
 
 .user-header:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
 }
 
 .user-info h3 {
   margin: 0 0 5px 0;
   font-size: 1.2rem;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .user-info p {
   margin: 0;
-  color: #94a3b8;
+  color: #64748b;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -155,17 +155,17 @@
 
 .user-details {
   padding: 0 20px 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2e8f0;
 }
 
 .detail-item {
   padding: 8px 0;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.9rem;
 }
 
 .detail-item strong {
-  color: #e2e8f0;
+  color: #0f172a;
 }
 
 .user-subscriptions {
@@ -185,26 +185,26 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 15px 0;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.1rem;
 }
 
 .client-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 8px;
   padding: 15px;
   margin-bottom: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .client-card p {
   margin: 5px 0;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.9rem;
 }
 
 .client-card strong {
-  color: #e2e8f0;
+  color: #0f172a;
 }
 
 .user-subscriptions h4 {
@@ -212,16 +212,16 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 15px 0;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.1rem;
 }
 
 .subscription-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 8px;
   padding: 15px;
   margin-bottom: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .subscription-header {
@@ -233,7 +233,7 @@
 
 .subscription-header h5 {
   margin: 0;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
 }
 
@@ -275,7 +275,7 @@
 
 .subscription-details p {
   margin: 5px 0;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.9rem;
   display: flex;
   align-items: center;
@@ -287,31 +287,31 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 10px 0;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9rem;
 }
 
 .recurrence-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 6px;
   padding: 10px;
   margin-bottom: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .recurrence-card p {
   margin: 3px 0;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.8rem;
 }
 
 .recurrence-card strong {
-  color: #e2e8f0;
+  color: #0f172a;
 }
 
 .empty-message {
   text-align: center;
-  color: #94a3b8;
+  color: #64748b;
   font-style: italic;
   padding: 20px;
 }
@@ -470,13 +470,13 @@
 }
 
 .admin-login-container {
-  background: linear-gradient(145deg, #2d3748, #1a202c);
+  background: linear-gradient(145deg, #ffffff, #ffffff);
   border-radius: 16px;
   padding: 40px;
   max-width: 400px;
   width: 100%;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .admin-login-header {
@@ -488,11 +488,11 @@
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 8px;
-  color: #fff;
+  color: #0f172a;
 }
 
 .admin-login-header p {
-  color: #a0aec0;
+  color: #64748b;
   font-size: 14px;
   margin: 0;
 }
@@ -512,15 +512,15 @@
 .admin-login-form label {
   font-weight: 600;
   font-size: 14px;
-  color: #e2e8f0;
+  color: #0f172a;
 }
 
 .admin-login-form input {
   padding: 12px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  background: #ffffff;
+  color: #0f172a;
   font-size: 14px;
   transition: all 0.2s ease;
 }
@@ -564,8 +564,8 @@
 
 /* Header do Painel */
 .admin-header {
-  background: linear-gradient(145deg, #2d3748, #1a202c);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(145deg, #ffffff, #ffffff);
+  border-bottom: 1px solid #e2e8f0;
   padding: 20px 0;
   position: sticky;
   top: 0;
@@ -585,7 +585,7 @@
   font-size: 24px;
   font-weight: 700;
   margin: 0;
-  color: #fff;
+  color: #0f172a;
 }
 
 .admin-actions {
@@ -630,8 +630,8 @@
 
 /* Abas */
 .admin-tabs {
-  background: rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
   padding: 0 20px;
   max-width: 1400px;
   margin: 0 auto;
@@ -643,7 +643,7 @@
   background: transparent;
   border: none;
   padding: 16px 24px;
-  color: #a0aec0;
+  color: #64748b;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -655,8 +655,8 @@
 }
 
 .tab-btn:hover {
-  color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.05);
+  color: #0f172a;
+  background: #ffffff;
 }
 
 .tab-btn.active {
@@ -673,17 +673,17 @@
 }
 
 .admin-section {
-  background: linear-gradient(145deg, #2d3748, #1a202c);
+  background: linear-gradient(145deg, #ffffff, #ffffff);
   border-radius: 16px;
   padding: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .admin-section h2 {
   font-size: 20px;
   font-weight: 700;
   margin-bottom: 24px;
-  color: #fff;
+  color: #0f172a;
 }
 
 /* Loading */
@@ -693,7 +693,7 @@
   justify-content: center;
   gap: 12px;
   padding: 40px;
-  color: #a0aec0;
+  color: #64748b;
   font-size: 16px;
 }
 
@@ -705,31 +705,31 @@
 .data-table table {
   width: 100%;
   border-collapse: collapse;
-  background: rgba(255, 255, 255, 0.02);
+  background: #ffffff;
   border-radius: 12px;
   overflow: hidden;
 }
 
 .data-table th {
   background: rgba(59, 130, 246, 0.1);
-  color: #e2e8f0;
+  color: #0f172a;
   font-weight: 600;
   text-align: left;
   padding: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
   font-size: 14px;
   white-space: nowrap;
 }
 
 .data-table td {
   padding: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  color: #a0aec0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
   font-size: 14px;
 }
 
 .data-table tr:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
 }
 
 .data-table tr:last-child td {
@@ -772,7 +772,7 @@
 .empty-state {
   text-align: center;
   padding: 60px 20px;
-  color: #a0aec0;
+  color: #64748b;
 }
 
 .empty-state p {

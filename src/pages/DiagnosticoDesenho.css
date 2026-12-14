@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: #0a0e27;
+  background: #f8fafc;
   width: 100%;
   box-sizing: border-box;
 }
@@ -25,7 +25,7 @@
   left: 280px;
   transform: translateY(-50%);
   z-index: 100;
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border: 2px solid rgba(14, 165, 233, 0.3);
   border-radius: 50%;
   color: #0ea5e9;
@@ -54,9 +54,9 @@
 }
 
 .tools-panel-toggle:hover {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-color: #0ea5e9;
-  color: #38bdf8;
+  color: #0284c7;
   box-shadow: 
     0 6px 25px rgba(0, 0, 0, 0.5),
     0 0 30px rgba(14, 165, 233, 0.25);
@@ -105,8 +105,8 @@
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
-  background: rgba(15, 23, 42, 0.95);
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-right: 1px solid #e2e8f0;
   transition: all 0.3s ease;
   position: relative;
 }
@@ -135,7 +135,7 @@
   justify-content: center;
   min-height: 100vh;
   gap: 1.5rem;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .desenho-header {
@@ -143,8 +143,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 2rem;
-  background: rgba(15, 23, 42, 0.95);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #e2e8f0;
   backdrop-filter: blur(10px);
   flex-shrink: 0;
   width: 100%;
@@ -160,7 +160,7 @@
 }
 
 .desenho-title {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.5rem;
   font-weight: 700;
   margin: 0;
@@ -184,10 +184,10 @@
 
 .btn-back-desenho {
   padding: 0.75rem 1.25rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -198,8 +198,8 @@
 }
 
 .btn-back-desenho:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .paciente-name-wrapper {
@@ -210,10 +210,10 @@
 
 .paciente-name {
   padding: 0.75rem 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border: 1px solid rgba(14, 165, 233, 0.3);
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   font-weight: 600;
 }
@@ -226,10 +226,10 @@
 
 .paciente-name-input {
   padding: 0.75rem 1.25rem;
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f5f9;
   border: 1px solid rgba(14, 165, 233, 0.5);
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   font-weight: 600;
   min-width: 200px;
@@ -240,12 +240,12 @@
 .paciente-name-input:focus {
   outline: none;
   border-color: #0ea5e9;
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
 }
 
 .paciente-name-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .paciente-name-input.input-error {
@@ -273,10 +273,10 @@
 .btn-save-titulo-desenho,
 .btn-cancel-titulo-desenho {
   padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
@@ -287,9 +287,9 @@
 }
 
 .btn-edit-titulo-desenho:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: #f1f5f9;
   border-color: rgba(14, 165, 233, 0.5);
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .btn-save-titulo-desenho {
@@ -380,7 +380,7 @@
   gap: 0.75rem;
   width: 100%;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2e8f0;
   flex-wrap: wrap;
 }
 
@@ -392,10 +392,10 @@
   width: 48px;
   height: 48px;
   padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
@@ -404,15 +404,15 @@
 }
 
 .tool-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f5f9;
   border-color: rgba(14, 165, 233, 0.5);
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .tool-btn.active {
   background: rgba(14, 165, 233, 0.2);
   border-color: rgba(14, 165, 233, 0.5);
-  color: #7dd3fc;
+  color: #0284c7;
 }
 
 .tool-btn:disabled {
@@ -436,15 +436,15 @@
   width: 12px;
   height: 12px;
   border-radius: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid #cbd5e1;
 }
 
 .color-picker-dropdown {
   position: absolute;
   top: calc(100% + 0.5rem);
   left: 0;
-  background: rgba(15, 23, 42, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
   padding: 1rem;
   z-index: 1000;
@@ -454,7 +454,7 @@
 }
 
 .color-picker-header {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
@@ -471,14 +471,14 @@
   width: 32px;
   height: 32px;
   border-radius: 0.375rem;
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  border: 2px solid #e2e8f0;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .color-btn:hover {
   transform: scale(1.1);
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: #cbd5e1;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -491,7 +491,7 @@
 .color-input {
   width: 50px;
   height: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   border-radius: 0.375rem;
   cursor: pointer;
   background: transparent;
@@ -500,10 +500,10 @@
 .color-hex-input {
   flex: 1;
   padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.375rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   font-family: monospace;
   outline: none;
@@ -511,13 +511,13 @@
 }
 
 .color-hex-input:hover {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: #cbd5e1;
+  background: #f1f5f9;
 }
 
 .color-hex-input:focus {
   border-color: rgba(14, 165, 233, 0.6);
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f5f9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
 }
 
@@ -526,7 +526,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -534,7 +534,7 @@
 .line-width-slider {
   width: 100px;
   height: 4px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #f1f5f9;
   border-radius: 2px;
   outline: none;
   -webkit-appearance: none;
@@ -563,13 +563,13 @@
 
 .line-width-label span {
   min-width: 35px;
-  color: #ffffff;
+  color: #0f172a;
   font-weight: 600;
 }
 
 /* Zoom */
 .zoom-level {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   font-weight: 600;
   min-width: 50px;
@@ -592,7 +592,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #1a1f3a;
+  background: #ffffff;
   overflow: hidden;
   padding: 0;
   margin: 0;
@@ -627,14 +627,14 @@
 }
 
 .canvas-content-wrapper::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border-radius: 6px;
 }
 
 .canvas-content-wrapper::-webkit-scrollbar-thumb {
   background: rgba(14, 165, 233, 0.5);
   border-radius: 6px;
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  border: 2px solid #e2e8f0;
 }
 
 .canvas-content-wrapper::-webkit-scrollbar-thumb:hover {
@@ -659,7 +659,7 @@
   height: 100%;
   min-width: 1200px;
   min-height: 900px;
-  background: #282C34;
+  background: #ffffff;
   border-radius: 0.5rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   /* Remover overflow hidden para permitir scroll quando zoom aumenta */
@@ -862,7 +862,7 @@
 
 .rotate-handle::before {
   content: '⟳';
-  color: #ffffff;
+  color: #0f172a;
   font-size: 14px;
   font-weight: bold;
 }
@@ -889,7 +889,7 @@
 }
 
 .board-instruction-overlay p {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   font-weight: 600;
   margin: 0;
@@ -912,8 +912,8 @@
 .dentes-image-section {
   width: 100%;
   padding: 1rem 2rem;
-  background: rgba(15, 23, 42, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid #e2e8f0;
   flex-shrink: 0;
   box-sizing: border-box;
   display: flex;
@@ -969,8 +969,8 @@
 .dentes-list-section {
   width: 100%;
   padding: 1.5rem 2rem;
-  background: rgba(15, 23, 42, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid #e2e8f0;
   flex-shrink: 0;
   box-sizing: border-box;
 }
@@ -980,7 +980,7 @@
 }
 
 .dentes-list-header h3 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.1rem;
   font-weight: 600;
   margin: 0;
@@ -1022,9 +1022,9 @@
 /* Arcos superior e inferior já estilizados acima */
 
   .dente-item-btn {
-    background: rgba(255, 255, 255, 0.05);
+    background: #ffffff;
     border-radius: 6px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    border: 2px solid #e2e8f0;
 
     cursor: pointer;
     transition: all 0.3s 
@@ -1039,8 +1039,8 @@ ease;
 }
 
 .dente-item-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #f1f5f9;
+  border-color: #cbd5e1;
   transform: translateY(-2px);
   padding: 10px;
 }
@@ -1078,8 +1078,8 @@ ease;
 .dentes-selected-section {
   width: 100%;
   padding: 1.5rem 2rem;
-  background: rgba(15, 23, 42, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid #e2e8f0;
   flex-shrink: 0;
   box-sizing: border-box;
 }
@@ -1092,7 +1092,7 @@ ease;
 }
 
 .dentes-selected-header h3 {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1.1rem;
   font-weight: 600;
   margin: 0;
@@ -1117,16 +1117,16 @@ ease;
 }
 
 .dente-selected-item {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
   padding: 1rem;
   transition: all 0.3s ease;
 }
 
 .dente-selected-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border-color: #e2e8f0;
 }
 
 .dente-selected-info {
@@ -1151,7 +1151,7 @@ ease;
 }
 
 .dente-selected-label {
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   font-weight: 500;
   flex: 1;
@@ -1180,11 +1180,11 @@ ease;
 
 .dente-descricao-input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 6px;
   padding: 0.75rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9rem;
   font-family: inherit;
   resize: vertical;
@@ -1195,16 +1195,16 @@ ease;
 .dente-descricao-input:focus {
   outline: none;
   border-color: #10b981;
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
 }
 
 .dente-descricao-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
 }
 
 .necessidades-section {
-  background: rgba(15, 23, 42, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid #e2e8f0;
   padding: 1.5rem 2rem;
   flex-shrink: 0;
   width: 100%;
@@ -1219,7 +1219,7 @@ ease;
   justify-content: space-between;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   font-weight: 600;
 }
@@ -1237,7 +1237,7 @@ ease;
   background: rgba(14, 165, 233, 0.2);
   border: 1px solid rgba(14, 165, 233, 0.3);
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -1266,13 +1266,13 @@ ease;
 }
 
 .btn-cancel-necessidades {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
 }
 
 .btn-cancel-necessidades:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: #f1f5f9;
+  border-color: #cbd5e1;
 }
 
 .necessidades-table-container {
@@ -1287,7 +1287,7 @@ ease;
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
   border-radius: 0.5rem;
   overflow: hidden;
   table-layout: fixed;
@@ -1306,7 +1306,7 @@ ease;
 }
 
 .necessidades-table thead {
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(255, 255, 255, 0.95);
   position: relative;
   z-index: 1;
 }
@@ -1318,10 +1318,10 @@ ease;
 .necessidades-table th {
   padding: 0.75rem 1rem;
   text-align: left;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   font-weight: 600;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid #e2e8f0;
   display: table-cell;
   vertical-align: middle;
 }
@@ -1333,9 +1333,9 @@ ease;
 
 .necessidades-table td {
   padding: 0.75rem 1rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .necessidades-table td.td-actions {
@@ -1344,7 +1344,7 @@ ease;
 }
 
 .necessidades-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
 }
 
 .necessidades-table tbody tr:last-child td {
@@ -1354,10 +1354,10 @@ ease;
 .necessidade-input-table {
   width: 100%;
   padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.375rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   font-family: inherit;
   box-sizing: border-box;
@@ -1366,16 +1366,16 @@ ease;
 .necessidade-input-table:focus {
   outline: none;
   border-color: rgba(14, 165, 233, 0.5);
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
 }
 
 .necessidade-input-table::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
 }
 
 .empty-message-cell {
   text-align: center;
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   font-style: italic;
   padding: 2rem !important;
 }
@@ -1385,7 +1385,7 @@ ease;
   background: rgba(239, 68, 68, 0.2);
   border: 1px solid rgba(239, 68, 68, 0.3);
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
@@ -1400,7 +1400,7 @@ ease;
 
 
 .necessidades-empty-message {
-  color: rgba(255, 255, 255, 0.5);
+  color: #64748b;
   font-size: 0.875rem;
   text-align: center;
   padding: 1rem;
@@ -1408,8 +1408,8 @@ ease;
 }
 
 .observacoes-section {
-  background: rgba(15, 23, 42, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid #e2e8f0;
   padding: 1.5rem 2rem;
   flex-shrink: 0;
   width: 100%;
@@ -1427,7 +1427,7 @@ ease;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   font-weight: 600;
 }
@@ -1437,10 +1437,10 @@ ease;
   height: 100px;
   max-height: 100px;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.875rem;
   font-family: inherit;
   resize: none;
@@ -1453,7 +1453,7 @@ ease;
 .observacoes-textarea:focus {
   outline: none;
   border-color: rgba(14, 165, 233, 0.5);
-  background: rgba(255, 255, 255, 0.08);
+  background: #f1f5f9;
 }
 
 .observacoes-section-footer {
@@ -1520,7 +1520,7 @@ ease;
 .loading-spinner-small {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid #cbd5e1;
   border-top-color: #ffffff;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -1571,7 +1571,7 @@ ease;
   .desenho-title-input {
     width: 100%;
     gap: 0.5rem;
-    background: rgba(255, 255, 255, 0.05);
+    background: #ffffff;
     padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
     border: 1px solid rgba(14, 165, 233, 0.3);
@@ -1665,7 +1665,7 @@ ease;
     max-height: none;
     overflow: visible;
     border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid #e2e8f0;
     transition: all 0.3s ease;
     position: relative;
     display: block !important;
@@ -1729,7 +1729,7 @@ ease;
     flex: 0 0 100% !important;
     display: flex !important;
     justify-content: space-between !important;
-    background: rgba(255, 255, 255, 0.03);
+    background: #ffffff;
     padding: 0.375rem 0.5rem;
     border-radius: 0.375rem;
   }
@@ -1747,7 +1747,7 @@ ease;
     flex-direction: row !important;
     align-items: center !important;
     gap: 0.5rem !important;
-    background: rgba(255, 255, 255, 0.03);
+    background: #ffffff;
     padding: 0.375rem 0.5rem;
     border-radius: 0.375rem;
   }
@@ -1761,7 +1761,7 @@ ease;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 0.25rem !important;
-    background: rgba(255, 255, 255, 0.03);
+    background: #ffffff;
     padding: 0.375rem 0.5rem;
     border-radius: 0.375rem;
   }
@@ -1775,10 +1775,10 @@ ease;
     font-size: 0.8rem;
     min-width: 50px;
     text-align: center;
-    background: rgba(255, 255, 255, 0.1);
+    background: #f1f5f9;
     padding: 0.5rem 0.625rem;
     border-radius: 0.5rem;
-    color: #fff;
+    color: #0f172a;
     height: 44px;
     display: flex;
     align-items: center;
@@ -1790,7 +1790,7 @@ ease;
   .toolbar-section:nth-child(4) {
     width: 100% !important;
     flex: 0 0 100% !important;
-    background: rgba(255, 255, 255, 0.03);
+    background: #ffffff;
     padding: 0.375rem 0.5rem;
     border-radius: 0.375rem;
     display: flex !important;
@@ -1867,9 +1867,9 @@ ease;
     align-items: center !important;
     gap: 0.5rem !important;
     font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: #475569;
     min-width: 0 !important;
-    background: rgba(255, 255, 255, 0.05);
+    background: #ffffff;
     padding: 0 0.75rem;
     border-radius: 0.5rem;
     height: 44px;
@@ -1892,10 +1892,10 @@ ease;
     font-size: 0.75rem;
     min-width: 36px;
     text-align: center;
-    background: rgba(255, 255, 255, 0.1);
+    background: #f1f5f9;
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
-    color: #fff;
+    color: #0f172a;
   }
 
   .toolbar-section > button:not(.tool-btn) {
@@ -1910,7 +1910,7 @@ ease;
     font-size: 0.7rem !important;
     min-width: 36px;
     padding: 0.2rem 0.25rem !important;
-    background: rgba(255, 255, 255, 0.1);
+    background: #f1f5f9;
     border-radius: 0.25rem;
   }
 
@@ -1933,7 +1933,7 @@ ease;
     justify-content: center;
     overflow: visible;
     visibility: visible !important;
-    background: #1a1f36;
+    background: #ffffff;
   }
 
   .canvas-content-wrapper {
@@ -1961,7 +1961,7 @@ ease;
     height: 400px !important;
     position: relative;
     display: block !important;
-    background: #282C34;
+    background: #ffffff;
     visibility: visible !important;
     touch-action: none;
   }
@@ -1987,8 +1987,8 @@ ease;
     padding: 0.75rem;
     display: block !important;
     visibility: visible !important;
-    background: rgba(15, 23, 42, 0.95);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid #e2e8f0;
   }
 
   .dentes-list-header {
@@ -2053,10 +2053,10 @@ ease;
     flex-shrink: 0;
     width: 32px;
     height: 32px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
     border-radius: 50%;
-    color: #fff;
+    color: #0f172a;
     align-items: center;
     justify-content: center;
     cursor: pointer;
@@ -2083,7 +2083,7 @@ ease;
     padding: 0.75rem;
     display: block !important;
     visibility: visible !important;
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(255, 255, 255, 0.95);
   }
 
   .dentes-selected-header {
@@ -2140,7 +2140,7 @@ ease;
     overflow: hidden;
     display: block !important;
     visibility: visible !important;
-    background: rgba(255, 255, 255, 0.02);
+    background: #ffffff;
   }
 
   .dentes-image {
@@ -2198,7 +2198,7 @@ ease;
   .necessidades-section {
     padding: 0.75rem !important;
     order: 5;
-    background: rgba(15, 23, 42, 0.95) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
   }
 
   .necessidades-section-header {
@@ -2250,8 +2250,8 @@ ease;
   }
 
   .necessidades-section .btn-cancel-necessidades {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
   }
 
   /* Tabela de Necessidades em Mobile - Layout de Cards */
@@ -2280,15 +2280,15 @@ ease;
   .necessidades-table tbody tr {
     display: flex !important;
     flex-direction: column !important;
-    background: rgba(255, 255, 255, 0.03) !important;
+    background: #ffffff !important;
     border-radius: 0.5rem !important;
     padding: 0.75rem !important;
     gap: 0.5rem !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid #e2e8f0 !important;
   }
 
   .necessidades-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: #ffffff !important;
   }
 
   .necessidades-table td {
@@ -2342,7 +2342,7 @@ ease;
   .necessidades-empty-message {
     padding: 1.5rem 1rem !important;
     text-align: center !important;
-    color: rgba(255, 255, 255, 0.5) !important;
+    color: #64748b !important;
     font-size: 0.85rem !important;
     font-style: italic !important;
     font-style: italic;
@@ -2415,7 +2415,7 @@ ease;
   border-radius: 0.75rem;
   backdrop-filter: blur(20px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .custom-alert.error .alert-content {
@@ -2451,7 +2451,7 @@ ease;
 
 .alert-message {
   flex: 1;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.4;
@@ -2460,7 +2460,7 @@ ease;
 .alert-close {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   cursor: pointer;
   padding: 0.25rem;
   display: flex;
@@ -2471,7 +2471,7 @@ ease;
 }
 
 .alert-close:hover {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 @media (max-width: 768px) {
