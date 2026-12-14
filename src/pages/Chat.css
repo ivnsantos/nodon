@@ -852,10 +852,9 @@
   color: #0f172a;
   margin-bottom: 0.125rem;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #0c4a6e 0%, rgba(255, 255, 255, 0.8) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #0c4a6e;
+  -webkit-text-fill-color: #0c4a6e;
+  background: none;
 }
 
 .chat-header-content p {
