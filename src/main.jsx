@@ -4,7 +4,11 @@ import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
 import { initAnalytics } from './utils/analytics'
 import { initInstallApp } from './utils/installApp'
+import { capturarCodigoWhatsApp } from './utils/whatsapp'
 import './index.css'
+
+// Tira o código do WhatsApp da URL antes do analytics carregar
+capturarCodigoWhatsApp()
 
 // GTM e Meta Pixel só em produção
 initAnalytics()

@@ -14,6 +14,7 @@ import useAlert from '../hooks/useAlert'
 import AlertModal from '../components/AlertModal'
 import './Perfil.css'
 import ChatInlineCheckout from '../components/GuestHomeChat/ChatInlineCheckout'
+import WhatsAppCard from '../components/WhatsApp/WhatsAppCard'
 import { isFreeTrialUser, FREE_INTERACTION_LIMIT, readFreeUses } from '../components/GuestHomeChat/guestHomeChatConfig'
 import '../components/GuestHomeChat/GuestHomeChat.css'
 
@@ -464,6 +465,7 @@ const Perfil = () => {
             <ChatInlineCheckout context="perfil" onSuccess={handlePlanoComprado} />
           </div>
         )}
+        <WhatsAppCard />
         {/* Uso de Tokens - Apenas para ClienteMaster */}
         {isMaster && (
         <div className="perfil-card token-card">

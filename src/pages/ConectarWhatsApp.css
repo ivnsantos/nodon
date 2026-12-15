@@ -1,0 +1,169 @@
+.conectar-wa {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1rem 2rem;
+  background: radial-gradient(1200px 500px at 50% -10%, #e0f2fe 0%, rgba(224, 242, 254, 0) 60%), #f8fafc;
+  color: #0f172a;
+}
+
+.conectar-wa__main {
+  width: 100%;
+  max-width: 460px;
+}
+
+.conectar-wa__marcas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 2.4rem;
+  color: #128c4b;
+}
+
+.conectar-wa__marcas img {
+  height: 42px;
+}
+
+.conectar-wa__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  text-align: center;
+}
+
+.conectar-wa__card h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #0c4a6e;
+}
+
+.conectar-wa__card p {
+  margin: 0;
+  line-height: 1.55;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.conectar-wa__card .conectar-wa__alerta {
+  margin-bottom: 0.25rem;
+  font-size: 0.87rem;
+  color: #64748b;
+}
+
+.conectar-wa__contexto {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: #334155;
+}
+
+.conectar-wa__card .conectar-wa__erro,
+.conectar-wa__erro {
+  margin: 0;
+  text-align: center;
+  color: #b91c1c;
+}
+
+.conectar-wa__espera {
+  text-align: center;
+  color: #475569;
+}
+
+.conectar-wa__btn {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid #0c4a6e;
+  border-radius: 999px;
+  background: #0c4a6e;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.conectar-wa__btn:hover:not(:disabled) {
+  background: #075985;
+}
+
+.conectar-wa__btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.conectar-wa__btn--sec {
+  border-color: #e2e8f0;
+  background: #fff;
+  color: #0c4a6e;
+}
+
+.conectar-wa__btn--sec:hover:not(:disabled) {
+  background: #f0f9ff;
+}
+
+.conectar-wa__link {
+  border: 0;
+  background: none;
+  color: #0369a1;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+/* Cartão do Perfil */
+.perfil-card.perfil-wa {
+  display: flex;
+  padding: 1.25rem;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.perfil-wa__icone {
+  font-size: 2rem;
+  color: #128c4b;
+}
+
+.perfil-wa__texto {
+  flex: 1;
+  min-width: 200px;
+}
+
+.perfil-wa__texto h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  color: #0c4a6e;
+}
+
+.perfil-wa__texto p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.perfil-wa__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.perfil-wa__acoes .conectar-wa__btn {
+  width: auto;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.conectar-wa__main > .conectar-wa__erro {
+  margin-bottom: 1rem;
+}

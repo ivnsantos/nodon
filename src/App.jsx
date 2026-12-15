@@ -59,6 +59,8 @@ import ConfirmarAgendamento from './pages/ConfirmarAgendamento'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { ChatHeaderProvider } from './context/ChatHeaderContext'
 import LoginShortcut from './components/LoginShortcut/LoginShortcut'
+import RetomarWhatsApp from './components/WhatsApp/RetomarWhatsApp'
+import ConectarWhatsApp from './pages/ConectarWhatsApp'
 
 function App() {
   return (
@@ -73,6 +75,7 @@ function App() {
           <AuthProvider>
             <ChatHeaderProvider>
               <LoginShortcut />
+              <RetomarWhatsApp />
               <Routes>
                 <Route path="/" element={
                   <PublicRoute>
@@ -80,6 +83,7 @@ function App() {
                   </PublicRoute>
                 } />
                 <Route path="/gestao" element={<Home />} />
+                <Route path="/conectar-whatsapp" element={<ConectarWhatsApp />} />
                 <Route path="/login" element={
                   <PublicRoute>
                     <Login />
