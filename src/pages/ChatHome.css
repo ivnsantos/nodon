@@ -1412,6 +1412,18 @@
   border-color: #7dd3fc;
 }
 
+/* Telas menores: "Baixar app" fica só com o ícone */
+@media (max-width: 720px) {
+  .chat-home-only__install span {
+    display: none;
+  }
+
+  /* Logado, o botão já está na barra lateral: sobra espaço para os outros dois */
+  .chat-home-only__login.chat-home-only__install.is-logged {
+    display: none;
+  }
+}
+
 @media (max-width: 420px) {
   .chat-home-only__login {
     padding: 0.5rem 0.85rem;

@@ -3,10 +3,14 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
 import { initAnalytics } from './utils/analytics'
+import { initInstallApp } from './utils/installApp'
 import './index.css'
 
 // GTM e Meta Pixel só em produção
 initAnalytics()
+
+// App instalável (opcional): precisa ouvir o navegador antes do React montar
+initInstallApp()
 
 // Ignorar erros de scripts externos (extensões do navegador)
 window.addEventListener('error', (event) => {

@@ -228,6 +228,12 @@
   color: #94a3b8;
 }
 
+/* Baixar app: acima do perfil */
+.gpt-sb__install {
+  flex-shrink: 0;
+  margin: 0.35rem 0;
+}
+
 /* Rodapé: perfil */
 .gpt-sb__footer {
   display: flex;

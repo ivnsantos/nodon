@@ -9,6 +9,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import api from '../../utils/api'
 import { isFreeTrialUser } from '../GuestHomeChat/guestHomeChatConfig'
+import InstallAppButton from '../InstallApp/InstallAppButton'
 import './SidebarGpt.css'
 import { useAuth } from '../../context/useAuth'
 import { useChatHeader } from '../../context/ChatHeaderContext'
@@ -432,6 +433,8 @@ const Layout = () => {
           </div>
         )}
         {(sidebarMinimized || freeTrial) && <div className="gpt-sb__spacer" />}
+
+        <InstallAppButton className="gpt-sb__item gpt-sb__install" iconClassName="gpt-sb__ico" iconOnly={sidebarMinimized} />
 
         <div className="gpt-sb__footer">
           <button
