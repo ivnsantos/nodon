@@ -16,6 +16,7 @@ import { useChatHeader } from '../../context/ChatHeaderContext'
 import ChatHeader from '../ChatHeader'
 import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../../utils/nodonLogos'
 import './Layout.css'
+import { temPlanoDeChat } from '../../utils/planosSaude'
 
 // Agrupa conversas como o ChatGPT: Hoje, Ontem, 7 dias, 30 dias, Mais antigas
 const agruparConversas = (lista) => {
@@ -91,13 +92,7 @@ const Layout = () => {
     
     const loadClinicData = async () => {
       // Verificar se é plano estudante - se for, não precisa carregar dados de consultório
-      const PLANOS_ESTUDANTE = [
-        '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7', // Plano Estudante
-        '1503826a-ee30-4fa9-9955-c77d11fe44ed'  // Plano Estudante PRO
-      ]
-      const isPlanoEstudante = PLANOS_ESTUDANTE.includes(user?.assinatura?.planoId) || 
-                               PLANOS_ESTUDANTE.includes(user?.planoId) ||
-                               PLANOS_ESTUDANTE.includes(user?.assinatura?.plano?.id)
+      const isPlanoEstudante = temPlanoDeChat(user)
       
       // Se for plano estudante, não carregar dados de consultório
       if (isPlanoEstudante) {

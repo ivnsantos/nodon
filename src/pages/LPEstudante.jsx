@@ -14,6 +14,7 @@ import {
 import { faInstagram, faYoutube, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import FloatingWhatsApp from '../components/FloatingWhatsApp'
 import NodonLoading from '../components/NodonLoading'
+import { CUPOM_PADRAO } from '../utils/cupomPadrao'
 import ChatPromptStarter from '../components/ChatPromptStarter'
 import api from '../utils/api'
 import { trackButtonClick, trackFormSubmission, trackEvent } from '../utils/gtag'
@@ -52,14 +53,9 @@ const LPEstudante = () => {
 
   useEffect(() => {
     // Verificar se há cupom na URL
-    const cupom = searchParams.get('cupom')
-    if (cupom) {
-      setCupomCode(cupom.toUpperCase())
-      validarCupom(cupom.toUpperCase())
-    } else {
-      // Se não há cupom, marca como não validando
-      setValidandoCupom(false)
-    }
+    const cupom = (searchParams.get('cupom') || CUPOM_PADRAO).toUpperCase()
+    setCupomCode(cupom)
+    validarCupom(cupom)
     
     loadPlanos()
     
@@ -171,9 +167,11 @@ const LPEstudante = () => {
       } else {
         setCupomValido(false)
         setCupomData(null)
+        if (codigo === CUPOM_PADRAO) setCupomCode(null)
       }
     } catch (error) {
       console.error('Erro ao validar cupom:', error)
+      if (codigo === CUPOM_PADRAO) setCupomCode(null)
       setCupomValido(false)
       setCupomData(null)
     } finally {

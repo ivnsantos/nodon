@@ -102,12 +102,6 @@ const PlanoSaudeCard = ({
               {cicloInfo.periodoCurto}
             </span>
           )}
-          {temDescontoCupom && !temPromocao && valorOriginal > 0 && (
-            <span className="chat-home-price-old">
-              {formatarValor(valorOriginal)}
-              {cicloInfo.periodoCurto}
-            </span>
-          )}
           <span className="chat-home-price-current">
             {formatarValor(valorExibir)}
             {cicloInfo.periodoCurto}

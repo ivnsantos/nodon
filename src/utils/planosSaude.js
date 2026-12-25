@@ -1,10 +1,23 @@
 import { parseCiclo } from './planoCiclo'
 
-/** IDs legados dos planos de chat/saúde */
-export const PLANOS_SAUDE_IDS = [
-  '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7',
-  '1503826a-ee30-4fa9-9955-c77d11fe44ed'
+/** Planos à venda (mesmos ids em nodon-back/src/planos/planos-chat.ts) */
+const PLANOS_ATUAIS_IDS = [
+  '7b0f5c1e-2a64-4d0b-9c1d-4a5e0f3c2701', // Mensal
+  '7b0f5c1e-2a64-4d0b-9c1d-4a5e0f3c2703' // Trimestral
 ]
+
+/** IDs dos planos de chat/saúde: entram direto no chat, sem escolher consultório */
+export const PLANOS_SAUDE_IDS = [
+  '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7', // Plano Starter (fora de venda)
+  '1503826a-ee30-4fa9-9955-c77d11fe44ed', // Plano Master (fora de venda)
+  ...PLANOS_ATUAIS_IDS
+]
+
+export const isPlanoAtual = (plano) => PLANOS_ATUAIS_IDS.includes(plano?.id)
+
+/** A pessoa logada assina um plano de chat? */
+export const temPlanoDeChat = (user) =>
+  [user?.assinatura?.planoId, user?.planoId, user?.assinatura?.plano?.id].some((id) => PLANOS_SAUDE_IDS.includes(id))
 
 const SAUDE_KEYWORDS = [
   'estudante',
@@ -45,11 +58,11 @@ export function sanitizeBadge(badge) {
   return badge
 }
 
-/** Badge exibida: "Mais vendido" apenas no plano trimestral */
+/** Badge exibida: "Melhor preço" apenas no plano trimestral */
 export function resolvePlanoBadge(plano) {
   const fromApi = sanitizeBadge(plano?.badge || plano?.label)
   if (fromApi && !/mais\s*vendido/i.test(fromApi)) return fromApi
-  if (isPlanoTrimestral(plano)) return 'Mais vendido'
+  if (isPlanoTrimestral(plano)) return 'Melhor preço'
   return null
 }
 

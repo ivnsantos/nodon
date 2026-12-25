@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import api from '../utils/api'
 import { AuthContext } from './AuthContextRef'
+import { temPlanoDeChat } from '../utils/planosSaude'
 
 // Tela de loading com botão "Continuar" após 3s caso trave no F5
 function LoadingFallback({ onContinue }) {
@@ -74,13 +75,7 @@ export const AuthProvider = ({ children }) => {
           setUser(userData)
           
           // Verificar se é plano estudante e definir acesso como 'chat'
-          const PLANOS_ESTUDANTE = [
-            '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7', // Plano Estudante
-            '1503826a-ee30-4fa9-9955-c77d11fe44ed'  // Plano Estudante PRO
-          ]
-          const isPlanoEstudante = PLANOS_ESTUDANTE.includes(userData?.assinatura?.planoId) || 
-                                   PLANOS_ESTUDANTE.includes(userData?.planoId) ||
-                                   PLANOS_ESTUDANTE.includes(userData?.assinatura?.plano?.id)
+          const isPlanoEstudante = temPlanoDeChat(userData)
           
           if (isPlanoEstudante) {
             setPlanoAcesso('chat')
@@ -202,13 +197,7 @@ export const AuthProvider = ({ children }) => {
       setUser(normalizedUser)
 
       // Verificar se é plano estudante e definir acesso como 'chat'
-      const PLANOS_ESTUDANTE = [
-        '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7', // Plano Estudante
-        '1503826a-ee30-4fa9-9955-c77d11fe44ed'  // Plano Estudante PRO
-      ]
-      const isPlanoEstudante = PLANOS_ESTUDANTE.includes(normalizedUser?.assinatura?.planoId) || 
-                               PLANOS_ESTUDANTE.includes(normalizedUser?.planoId) ||
-                               PLANOS_ESTUDANTE.includes(normalizedUser?.assinatura?.plano?.id)
+      const isPlanoEstudante = temPlanoDeChat(normalizedUser)
       
       if (isPlanoEstudante) {
         setPlanoAcesso('chat')

@@ -8,6 +8,7 @@ import api from '../utils/api'
 import useAlert from '../hooks/useAlert'
 import AlertModal from '../components/AlertModal'
 import './Auth.css'
+import { temPlanoDeChat } from '../utils/planosSaude'
 
 const VerifyEmail = () => {
   const [code, setCode] = useState(['', '', '', '', '', ''])
@@ -148,11 +149,8 @@ const VerifyEmail = () => {
             const clinics = clinicsResult.data?.data?.clientesMaster || []
             
             // Verificar se é plano estudante
-            const PLANO_ESTUDANTE_ID = '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7'
             const userData = clinicsResult.data?.data?.user
-            const isPlanoEstudante = userData?.assinatura?.planoId === PLANO_ESTUDANTE_ID || 
-                                     userData?.planoId === PLANO_ESTUDANTE_ID ||
-                                     userData?.assinatura?.plano?.id === PLANO_ESTUDANTE_ID
+            const isPlanoEstudante = temPlanoDeChat(userData)
             
             // Se for plano estudante, ir direto para /app/chat
             if (isPlanoEstudante) {

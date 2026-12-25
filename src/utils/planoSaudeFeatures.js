@@ -1,4 +1,4 @@
-import { isPlanoMaster, isPlanoStarter, isPlanoTrimestral } from './planosSaude'
+import { isPlanoAtual, isPlanoMaster, isPlanoStarter, isPlanoTrimestral } from './planosSaude'
 
 export const PLANO_SAUDE_STARTER_TAGLINE = 'Tire suas duvidas'
 
@@ -30,6 +30,15 @@ export const PLANO_SAUDE_MASTER_FEATURES = [
   'Até 1 MILHÃO de tokens'
 ]
 
+/** Mensal e Trimestral: mesmos recursos, só muda de quanto em quanto tempo cobra */
+export const PLANO_ATUAL_FEATURES = [
+  'Chat liberado por texto, voz e foto',
+  'Interpretação de exames, sintomas e casos clínicos',
+  'Anotações, galeria de fotos e histórico de conversas',
+  'Acesso no celular e no computador',
+  'Sem fidelidade: cancele quando quiser'
+]
+
 export function isPlanoMasterOuTrimestral(plano) {
   if (!plano) return false
   if (isPlanoMaster(plano)) return true
@@ -38,12 +47,14 @@ export function isPlanoMasterOuTrimestral(plano) {
 }
 
 export function getPlanoSaudeTagline(plano) {
+  if (isPlanoAtual(plano)) return plano.descricao || null
   if (isPlanoMasterOuTrimestral(plano)) return PLANO_SAUDE_MASTER_TAGLINE
   if (isPlanoStarter(plano)) return PLANO_SAUDE_STARTER_TAGLINE
   return null
 }
 
 export function buildPlanoSaudeFeatures(plano) {
+  if (isPlanoAtual(plano)) return [...PLANO_ATUAL_FEATURES]
   if (isPlanoMasterOuTrimestral(plano)) return [...PLANO_SAUDE_MASTER_FEATURES]
   if (isPlanoStarter(plano)) return [...PLANO_SAUDE_STARTER_FEATURES]
   return null

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -19,6 +19,7 @@ import PlanosSaudeCarousel from '../components/PlanoSaudeCard/PlanosSaudeCarouse
 import axios from 'axios'
 import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import api from '../utils/api'
+import { CUPOM_PADRAO } from '../utils/cupomPadrao'
 import { mapPlanosCheckout } from '../utils/checkoutPlans'
 import { getCicloFromPlano } from '../utils/planoCiclo'
 import { trackPlanSelection, trackConversion, trackEvent } from '../utils/gtag'
@@ -143,6 +144,7 @@ const Checkout = () => {
   const [couponApplied, setCouponApplied] = useState(false)
   const [appliedCoupon, setAppliedCoupon] = useState(null)
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false)
+  const cupomInicialAplicado = useRef(false)
   
   const [formData, setFormData] = useState({
     nome: '',
@@ -198,7 +200,7 @@ const Checkout = () => {
     loadPlans()
   }, [origemSaude])
 
-  const applyCoupon = async (code) => {
+  const applyCoupon = async (code, { silencioso = false } = {}) => {
     const codigo = code?.toString().toUpperCase().trim()
     if (!codigo) return false
     setIsApplyingCoupon(true)
@@ -206,7 +208,7 @@ const Checkout = () => {
       const response = await api.get(`/cupons/name/${codigo}`)
       const cupom = response.data?.data || response.data
       if (!cupom?.active) {
-        showAlert('Cupom inválido ou inativo', 'error')
+        if (!silencioso) showAlert('Cupom inválido ou inativo', 'error')
         setCouponApplied(false)
         setAppliedCoupon(null)
         setDiscount(0)
@@ -219,7 +221,7 @@ const Checkout = () => {
       setCouponApplied(true)
       return true
     } catch (err) {
-      showAlert(err.response?.status === 404 ? 'Cupom não encontrado' : 'Erro ao validar cupom', 'error')
+      if (!silencioso) showAlert(err.response?.status === 404 ? 'Cupom não encontrado' : 'Erro ao validar cupom', 'error')
       setCouponApplied(false)
       setAppliedCoupon(null)
       setDiscount(0)
@@ -231,11 +233,19 @@ const Checkout = () => {
   }
 
   useEffect(() => {
-    const cupom = searchParams.get('cupom')
-    if (cupom && !couponApplied && !isApplyingCoupon) {
-      setCouponCode(cupom.toUpperCase())
-      applyCoupon(cupom.toUpperCase())
+    // Uma vez só: quem remover o cupom não o vê voltar ao trocar de plano
+    if (cupomInicialAplicado.current) return
+    cupomInicialAplicado.current = true
+    const doLink = (searchParams.get('cupom') || searchParams.get('coupon') || '').trim().toUpperCase()
+    const aplicar = async () => {
+      if (doLink) {
+        setCouponCode(doLink)
+        if (await applyCoupon(doLink)) return
+        setCouponCode('')
+      }
+      await applyCoupon(CUPOM_PADRAO, { silencioso: true })
     }
+    aplicar()
   }, [searchParams])
 
   useEffect(() => {

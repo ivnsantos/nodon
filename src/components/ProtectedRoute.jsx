@@ -2,6 +2,7 @@ import { Navigate, useLocation } from 'react-router-dom'
 import { useContext } from 'react'
 import { AuthContext } from '../context/AuthContextRef'
 import { isFreeTrialUser } from './GuestHomeChat/guestHomeChatConfig'
+import { temPlanoDeChat } from '../utils/planosSaude'
 
 const ProtectedRoute = ({ children }) => {
   const location = useLocation()
@@ -60,13 +61,7 @@ const ProtectedRoute = ({ children }) => {
 
   // 3. TERCEIRO: Verificar se precisa selecionar consultório
   // EXCEÇÃO: Usuários com plano estudante vão direto para /app/chat
-  const PLANOS_ESTUDANTE = [
-    '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7', // Plano Estudante
-    '1503826a-ee30-4fa9-9955-c77d11fe44ed'  // Plano Estudante PRO
-  ]
-  const isPlanoEstudante = PLANOS_ESTUDANTE.includes(user?.assinatura?.planoId) || 
-                           PLANOS_ESTUDANTE.includes(user?.planoId) ||
-                           PLANOS_ESTUDANTE.includes(user?.assinatura?.plano?.id)
+  const isPlanoEstudante = temPlanoDeChat(user)
   
   // Se for plano estudante e estiver em /select-clinic, redirecionar para /app/chat
   if (isPlanoEstudante && phoneVerified && pathname === '/select-clinic') {

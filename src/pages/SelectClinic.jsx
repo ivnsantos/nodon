@@ -29,6 +29,7 @@ import {
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import api from '../utils/api'
 import './SelectClinic.css'
+import { PLANOS_SAUDE_IDS } from '../utils/planosSaude'
 
 const SelectClinic = () => {
   const [clinics, setClinics] = useState([])
@@ -191,9 +192,6 @@ const SelectClinic = () => {
     setSelectedClinic(clinic)
   }
 
-  // ID do Plano Estudante (double check além do nome)
-  const PLANO_ESTUDANTE_ID = '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7'
-
   // Cores: só aceitamos hexadecimal (#RGB ou #RRGGBB). Retorna 6 dígitos ou null.
   const normalizeHex = (val) => {
     if (!val || typeof val !== 'string') return null
@@ -230,7 +228,7 @@ const SelectClinic = () => {
     const plano = clinic.assinatura?.plano
     const planId = (plano?.id || '').trim().toLowerCase()
     const planName = (plano?.nome || '').trim()
-    const isPlanoEstudante = planId === PLANO_ESTUDANTE_ID.toLowerCase() || planName === 'Plano Estudante'
+    const isPlanoEstudante = PLANOS_SAUDE_IDS.includes(planId) || planName === 'Plano Estudante'
     const nome = (clinic.nomeEmpresa || clinic.nome || '').trim()
     return !isPlanoEstudante && nome === 'Empresa'
   }

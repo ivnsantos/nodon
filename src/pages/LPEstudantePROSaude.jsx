@@ -44,7 +44,7 @@ import chatMilaVideo from '../video/cht-mila.mp4'
 import chatExplicaVideo from '../video/chat-explica.mp4'
 import chatNodonVideo from '../video/chat-nodon.MP4?url'
 import { getCicloFromPlano } from '../utils/planoCiclo'
-import { filterPlanosSaude, resolvePlanoFeatured } from '../utils/planosSaude'
+import { filterPlanosSaude, getPlanoPrecoExibicao as precoCheio, resolvePlanoFeatured } from '../utils/planosSaude'
 import { buildPlanoSaudeFeatures, getPlanoSaudeTagline } from '../utils/planoSaudeFeatures'
 import './LPEstudantePRO.css'
 import './LPDentistaPRO_plans.css'
@@ -620,11 +620,11 @@ const LPEstudantePROSaude = () => {
                   <>
                     <div className="preco-riscado">
                       <span className="de">De R$</span>
-                      <span className="valor-antigo">{planoEstudante.valorPromocional || '49,89'}</span>
+                      <span className="valor-antigo">{precoCheio(planoEstudante).toFixed(2).replace('.', ',')}</span>
                     </div>
                     <div className="preco-principal">
                       <span className="cifrao">R$</span>
-                      <span className="valor-grande">{calcularValorComDesconto(planoEstudante.valorPromocional || '49.89')}</span>
+                      <span className="valor-grande">{calcularValorComDesconto(precoCheio(planoEstudante))}</span>
                       <span className="por-mes">{cicloPlano.periodoCurto}</span>
                     </div>
                     <div className="economia-badge">
@@ -634,13 +634,15 @@ const LPEstudantePROSaude = () => {
                   </>
                 ) : (
                   <>
-                    <div className="preco-riscado">
-                      <span className="de">De R$</span>
-                      <span className="valor-antigo">{planoEstudante.valorOriginal || '70,00'}</span>
-                    </div>
+                    {planoEstudante.valorPromocional > 0 && (
+                      <div className="preco-riscado">
+                        <span className="de">De R$</span>
+                        <span className="valor-antigo">{planoEstudante.valorOriginal}</span>
+                      </div>
+                    )}
                     <div className="preco-principal">
                       <span className="cifrao">R$</span>
-                      <span className="valor-grande">{planoEstudante.valorPromocional || '49,89'}</span>
+                      <span className="valor-grande">{precoCheio(planoEstudante).toFixed(2).replace('.', ',')}</span>
                       <span className="por-mes">{cicloPlano.periodoCurto}</span>
                     </div>
                     <div className="cupom-info">

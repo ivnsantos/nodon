@@ -3,6 +3,7 @@ import axios from 'axios'
 import api from '../../utils/api'
 import { mapPlanosCheckout } from '../../utils/checkoutPlans'
 import { getCicloFromPlano } from '../../utils/planoCiclo'
+import { CUPOM_PADRAO } from '../../utils/cupomPadrao'
 import { useAuth } from '../../context/useAuth'
 import { clearFreeFunnel } from './guestHomeChatConfig'
 
@@ -153,7 +154,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
     let cancelled = false
     const apply = async () => {
       try {
-        const response = await api.get('/cupons/name/SAUDE')
+        const response = await api.get(`/cupons/name/${CUPOM_PADRAO}`)
         const cupom = response.data?.data || response.data
         if (!cancelled && cupom?.active) setAppliedCoupon(cupom)
       } catch {
@@ -498,7 +499,11 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
                       {plan.name}
                       {plan.badge ? <em>{plan.badge}</em> : null}
                     </strong>
-                    {plan.patients ? <small>{plan.patients}</small> : null}
+                    {plan.ciclo > 1 ? (
+                      <small>Sai por {formatMoney(applyDiscount(plan.price, discount) / plan.ciclo)} por mês</small>
+                    ) : plan.patients ? (
+                      <small>{plan.patients}</small>
+                    ) : null}
                   </span>
                   <span className="gc-co__price">{priceLine(plan)}</span>
                 </button>
@@ -507,7 +512,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
           </div>
 
           {appliedCoupon && discount > 0 ? (
-            <p className="gc-co__note">Cupom {appliedCoupon.name} aplicado: {discount}% de desconto.</p>
+            <p className="gc-co__note">Cupom {appliedCoupon.name} aplicado: {discount}% de desconto. Os preços acima já têm o desconto.</p>
           ) : null}
           {couponOpen ? (
             <div className="guest-home-chat__coupon">

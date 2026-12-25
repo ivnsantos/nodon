@@ -7,6 +7,7 @@ import { faGoogle, faFacebook } from '@fortawesome/free-brands-svg-icons'
 import api from '../utils/api'
 import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import './Auth.css'
+import { temPlanoDeChat } from '../utils/planosSaude'
 
 // URL base da API
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
@@ -47,13 +48,7 @@ const Login = () => {
       
       if (result.success) {
         // Verificar se é plano estudante para redirecionar direto ao chat
-        const PLANOS_ESTUDANTE = [
-          '3aa6ec3e-be03-41f4-a0e6-46b52e4f1da7', // Plano Estudante
-          '1503826a-ee30-4fa9-9955-c77d11fe44ed'  // Plano Estudante PRO
-        ]
-        const isPlanoEstudante = PLANOS_ESTUDANTE.includes(result.user?.assinatura?.planoId) || 
-                                 PLANOS_ESTUDANTE.includes(result.user?.planoId) ||
-                                 PLANOS_ESTUDANTE.includes(result.user?.assinatura?.plano?.id)
+        const isPlanoEstudante = temPlanoDeChat(result.user)
         
         if (isPlanoEstudante) {
           // Plano estudante vai direto para o chat
