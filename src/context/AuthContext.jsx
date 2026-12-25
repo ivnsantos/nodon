@@ -316,7 +316,7 @@ export const AuthProvider = ({ children }) => {
     try {
       // Buscar assinatura atualizada
       const response = await api.get('/assinaturas/minha')
-      const assinatura = response.data
+      const assinatura = response.data?.data?.data ?? response.data?.data
       
       // Atualizar usuário com nova assinatura
       const savedUser = JSON.parse(localStorage.getItem('user') || '{}')
@@ -324,6 +324,10 @@ export const AuthProvider = ({ children }) => {
         savedUser.assinatura = assinatura
         localStorage.setItem('user', JSON.stringify(savedUser))
         setUser({ ...savedUser })
+        if (temPlanoDeChat(savedUser)) {
+          setPlanoAcesso('chat')
+          localStorage.setItem('planoAcesso', 'chat')
+        }
       }
     } catch (error) {
       console.error('Erro ao atualizar usuário:', error)

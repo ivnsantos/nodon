@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import axios from 'axios'
+import { Link } from 'react-router-dom'
 import api from '../../utils/api'
 import { mapPlanosCheckout } from '../../utils/checkoutPlans'
 import { getCicloFromPlano } from '../../utils/planoCiclo'
+import { trackConversion, trackEvent, trackPlanSelection } from '../../utils/gtag'
 import { CUPOM_PADRAO } from '../../utils/cupomPadrao'
 import { useAuth } from '../../context/useAuth'
 import { clearFreeFunnel } from './guestHomeChatConfig'
@@ -79,10 +81,10 @@ async function tokenizeCardPagarMe({ number, holder_name, holder_document, exp_m
   }
 }
 
-const emptyForm = (user) => ({
-  nome: user?.nome || user?.name || '',
-  email: user?.email || '',
-  telefone: user?.telefone || user?.phone || '',
+const emptyForm = (user, inicial) => ({
+  nome: user?.nome || user?.name || inicial?.nome || '',
+  email: user?.email || inicial?.email || '',
+  telefone: user?.telefone || user?.phone || formatPhone(inicial?.telefone || ''),
   cpf: '',
   password: '',
   cep: '',
@@ -108,12 +110,16 @@ const STEPS = [
 const applyDiscount = (value, discount) =>
   discount > 0 ? Math.max(0, value - (value * discount) / 100) : value
 
-export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
+/**
+ * Única forma de assinar: dentro do chat (home e plataforma) e no Perfil.
+ * `inicial`: plano, cupom e dados que vieram de uma página de venda.
+ */
+export default function ChatInlineCheckout({ onSuccess, context = 'chat', inicial = null, onConversar }) {
   const { user, login } = useAuth()
   const [plans, setPlans] = useState([])
   const [loadingPlans, setLoadingPlans] = useState(true)
   const [selectedPlan, setSelectedPlan] = useState(null)
-  const [form, setForm] = useState(() => emptyForm(user))
+  const [form, setForm] = useState(() => emptyForm(user, inicial))
   const [couponOpen, setCouponOpen] = useState(false)
   const [couponCode, setCouponCode] = useState('')
   const [appliedCoupon, setAppliedCoupon] = useState(null)
@@ -121,7 +127,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState('')
   // intro → plan → you → address → payment
-  const [step, setStep] = useState('intro')
+  const [step, setStep] = useState(inicial ? 'plan' : 'intro')
   const [cepLoading, setCepLoading] = useState(false)
   const [addressFound, setAddressFound] = useState(false)
   const firstFieldRef = useRef(null)
@@ -136,7 +142,8 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
         const mapped = mapPlanosCheckout(Array.isArray(lista) ? lista : [], { origemSaude: true })
         if (!cancelled) {
           setPlans(mapped)
-          setSelectedPlan(mapped.find((p) => p.featured) || mapped[0] || null)
+          const escolhido = inicial && mapped.find((p) => p.id === inicial.planoId || p.id === inicial.plano || p.name === inicial.plano)
+          setSelectedPlan(escolhido || mapped.find((p) => p.featured) || mapped[0] || null)
         }
       } catch {
         if (!cancelled) setPlans([])
@@ -153,12 +160,19 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
   useEffect(() => {
     let cancelled = false
     const apply = async () => {
-      try {
-        const response = await api.get(`/cupons/name/${CUPOM_PADRAO}`)
-        const cupom = response.data?.data || response.data
-        if (!cancelled && cupom?.active) setAppliedCoupon(cupom)
-      } catch {
-        /* cupom opcional */
+      // Cupom do link (parceiros) primeiro; se não valer, o padrão
+      for (const nome of [inicial?.cupom, CUPOM_PADRAO].filter(Boolean)) {
+        try {
+          const response = await api.get(`/cupons/name/${encodeURIComponent(nome)}`)
+          const cupom = response.data?.data || response.data
+          if (cancelled) return
+          if (cupom?.active) {
+            setAppliedCoupon(cupom)
+            return
+          }
+        } catch {
+          /* cupom opcional */
+        }
       }
     }
     apply()
@@ -319,29 +333,32 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
     setLoading(true)
     setStatus('Preparando sua assinatura...')
     try {
-      let userId = user?.id
-      if (!userId) {
-        setStatus('Criando sua conta...')
-        const customer = await api.post('/assinaturas/customer', {
+      if (!user) setStatus('Criando sua conta...')
+      const cobranca = {
+        cpf: form.cpf.replace(/\D/g, ''),
+        phone: (() => {
+          let phone = form.telefone.replace(/\D/g, '')
+          if (!phone.startsWith('55')) phone = `55${phone}`
+          return phone
+        })(),
+        postalCode: form.cep.replace(/\D/g, ''),
+        address: form.rua,
+        addressNumber: form.numero,
+        complement: form.complemento || '',
+        province: form.bairro,
+        city: form.cidade,
+        state: form.estado
+      }
+      // Com conta, o servidor usa a da sessão. Sem conta, a compra cria uma.
+      const cadastro = user
+        ? await api.post('/assinaturas/meu-cadastro', cobranca)
+        : await api.post('/assinaturas/customer', {
           name: form.nome.trim(),
           email: form.email.trim(),
-          password: form.password || form.cvv + 'Aa1',
-          cpf: form.cpf.replace(/\D/g, ''),
-          phone: (() => {
-            let phone = form.telefone.replace(/\D/g, '')
-            if (!phone.startsWith('55')) phone = `55${phone}`
-            return phone
-          })(),
-          postalCode: form.cep.replace(/\D/g, ''),
-          address: form.rua,
-          addressNumber: form.numero,
-          complement: form.complemento || '',
-          province: form.bairro,
-          city: form.cidade,
-          state: form.estado
+          password: form.password,
+          ...cobranca
         })
-        userId = customer.data?.data?.userId || customer.data?.data?.data?.userId || customer.data?.userId
-      }
+      const userId = cadastro.data?.data?.userId || cadastro.data?.data?.data?.userId || cadastro.data?.userId
 
       if (!userId) throw new Error('Não foi possível identificar o usuário para o pagamento.')
 
@@ -387,11 +404,17 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
         throw new Error(response.data?.message || 'Pagamento ainda não confirmado. Tente novamente.')
       }
 
-      if (!user && form.password) {
-        await login(form.email.trim(), form.password)
-      }
+      trackConversion('purchase', price, 'BRL')
+      trackEvent('purchase', {
+        transaction_id: assinatura?.id,
+        value: price,
+        currency: 'BRL',
+        items: [{ item_name: selectedPlan.name, item_id: selectedPlan.id, price: selectedPlan.price, quantity: 1 }]
+      })
+
+      const entrou = user ? true : (await login(form.email.trim(), form.password)).success
       clearFreeFunnel()
-      onSuccess?.(selectedPlan)
+      onSuccess?.(selectedPlan, { precisaEntrar: !entrou })
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Não deu certo desta vez. Confira os dados e tente de novo.')
     } finally {
@@ -419,16 +442,16 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
             <span className="guest-home-chat__pill">Plano grátis</span>
             <h3>{firstName ? `${firstName}, libere a NODON completa` : 'Libere a NODON completa'}</h3>
             <p className="gc-co__lead">
-              Você está no plano grátis, com interações limitadas no chat. Escolha um plano para
+              Você está no plano grátis, com um limite de perguntas por dia. Escolha um plano para
               estudar sem limite. Leva uns 2 minutos.
             </p>
           </>
         ) : (
           <>
-            <span className="guest-home-chat__pill">Seu teste grátis terminou</span>
+            <span className="guest-home-chat__pill">Planos da NODON</span>
             <h3>{firstName ? `${firstName}, que bom que você gostou!` : 'Que bom que você gostou!'}</h3>
             <p className="gc-co__lead">
-              Você usou suas 5 conversas grátis. Para continuar estudando com a NODON sem limite,
+              Para continuar estudando com a NODON sem limite,
               é só escolher um plano. Leva uns 2 minutos.
             </p>
           </>
@@ -480,6 +503,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
       {step === 'plan' ? (
         <>
           <h3>Qual plano combina com você?</h3>
+          {loadingPlans ? <p className="guest-home-chat__muted">Buscando os planos...</p> : null}
           <div className="gc-co__plan-list" role="radiogroup">
             {plans.map((plan, index) => {
               const selected = selectedPlan?.id === plan.id
@@ -491,7 +515,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
                   role="radio"
                   aria-checked={selected}
                   className={`gc-co__plan ${selected ? 'is-selected' : ''}`}
-                  onClick={() => setSelectedPlan(plan)}
+                  onClick={() => { setSelectedPlan(plan); trackPlanSelection(plan.name, plan.id, plan.price) }}
                 >
                   <span className="gc-co__radio" aria-hidden="true" />
                   <span className="gc-co__plan-info">
@@ -535,7 +559,10 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
       {step === 'you' ? (
         <>
           <h3>Agora, alguns dados seus</h3>
-          <p className="gc-co__lead">Usamos para emitir a cobrança no seu nome.</p>
+          <p className="gc-co__lead">
+            Usamos para criar sua conta e emitir a cobrança no seu nome.
+            {!user ? <> Já tem conta? <Link to="/login">Entre aqui</Link>.</> : null}
+          </p>
           <div className="guest-home-chat__fields">
             {!user?.nome && !user?.name ? (
               <label className="full"><span>Nome completo</span><input ref={firstFieldRef} name="nome" value={form.nome} onChange={onChange} autoComplete="name" /></label>
@@ -633,9 +660,17 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat' }) {
       {error ? <p className="guest-home-chat__error">{error}</p> : null}
 
       <div className="gc-co__actions">
-        <button type="button" className="gc-co__back" onClick={goBack} disabled={loading}>
-          Voltar
-        </button>
+        {step === 'plan' && inicial ? (
+          onConversar ? (
+            <button type="button" className="gc-co__back" onClick={onConversar}>
+              Conversar antes
+            </button>
+          ) : null
+        ) : (
+          <button type="button" className="gc-co__back" onClick={goBack} disabled={loading}>
+            Voltar
+          </button>
+        )}
         <button type="submit" className="guest-home-chat__submit" disabled={loading || cepLoading}>
           {isLast
             ? loading

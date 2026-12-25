@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { 
@@ -10,6 +10,7 @@ import {
 import api from '../../utils/api'
 import { isFreeTrialUser } from '../GuestHomeChat/guestHomeChatConfig'
 import InstallAppButton from '../InstallApp/InstallAppButton'
+import HistoricoConversas from '../Historico/HistoricoConversas'
 import './SidebarGpt.css'
 import { useAuth } from '../../context/useAuth'
 import { useChatHeader } from '../../context/ChatHeaderContext'
@@ -17,22 +18,6 @@ import ChatHeader from '../ChatHeader'
 import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../../utils/nodonLogos'
 import './Layout.css'
 import { temPlanoDeChat } from '../../utils/planosSaude'
-
-// Agrupa conversas como o ChatGPT: Hoje, Ontem, 7 dias, 30 dias, Mais antigas
-const agruparConversas = (lista) => {
-  const hoje = new Date()
-  hoje.setHours(0, 0, 0, 0)
-  const dia = 24 * 60 * 60 * 1000
-  const grupos = new Map()
-  lista.forEach((conv) => {
-    const d = conv.data ? new Date(conv.data) : null
-    const diff = d ? Math.floor((hoje - new Date(d).setHours(0, 0, 0, 0)) / dia) : 999
-    const nome = diff <= 0 ? 'Hoje' : diff === 1 ? 'Ontem' : diff <= 7 ? 'Últimos 7 dias' : diff <= 30 ? 'Últimos 30 dias' : 'Mais antigas'
-    if (!grupos.has(nome)) grupos.set(nome, [])
-    grupos.get(nome).push(conv)
-  })
-  return [...grupos.entries()]
-}
 
 const Layout = () => {
   const navigate = useNavigate()
@@ -43,47 +28,9 @@ const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarMinimized, setSidebarMinimized] = useState(false)
   const [expandedSubmenu, setExpandedSubmenu] = useState(null)
-  const [conversas, setConversas] = useState([])
   const [gestaoAberta, setGestaoAberta] = useState(false)
   const freeTrial = isFreeTrialUser(user)
-  const conversaAtual = new URLSearchParams(location.search).get('c')
 
-  // Histórico de conversas do chat (lista da barra lateral, estilo ChatGPT)
-  const carregarConversas = useCallback(async () => {
-    if (!user || freeTrial) return
-    try {
-      const response = await api.get('/chat/conversations')
-      let data = response.data
-      if (data?.data?.data) data = data.data.data
-      else if (data?.data) data = data.data
-      const lista = Array.isArray(data)
-        ? data
-        : data?.conversations || data?.history || data?.chats || []
-      setConversas(
-        lista
-          .map((conv) => {
-            const firstUser = Array.isArray(conv.messages) ? conv.messages.find((m) => m.role === 'user') : null
-            return {
-              id: conv.conversationId || conv.id || conv._id,
-              titulo: (conv.title || conv.mensagem || conv.message || conv.userMessage || firstUser?.content || 'Nova conversa').trim(),
-              data: conv.updatedAt || conv.updated_at || conv.created_at || conv.createdAt
-            }
-          })
-          .filter((conv) => conv.id)
-          .sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0))
-      )
-    } catch {
-      /* sem histórico: a lista fica vazia */
-    }
-  }, [user, freeTrial])
-
-  useEffect(() => {
-    carregarConversas()
-    const onChange = () => carregarConversas()
-    window.addEventListener('nodon:conversas-atualizadas', onChange)
-    return () => window.removeEventListener('nodon:conversas-atualizadas', onChange)
-  }, [carregarConversas])
-  
   // Carregar dados completos do cliente master ao acessar /app
   // Isso garante que sempre temos os dados atualizados do plano, incluindo limiteAnalises
   // A API /api/clientes-master/complete retorna: { clienteMaster, user, assinatura, plano, usuarios, relacionamento }
@@ -414,31 +361,7 @@ const Layout = () => {
           )}
         </nav>
 
-        {!sidebarMinimized && !freeTrial && (
-          <div className="gpt-sb__history">
-            {conversas.length === 0 ? (
-              <p className="gpt-sb__empty">Suas conversas aparecem aqui.</p>
-            ) : (
-              agruparConversas(conversas).map(([grupo, itens]) => (
-                <div key={grupo} className="gpt-sb__hgroup">
-                  <div className="gpt-sb__hlabel">{grupo}</div>
-                  {itens.map((conv) => (
-                    <button
-                      key={conv.id}
-                      type="button"
-                      className={`gpt-sb__conv ${location.pathname === '/app/chat' && conversaAtual === String(conv.id) ? 'is-active' : ''}`}
-                      onClick={() => { navigate(`/app/chat?c=${conv.id}`); closeSidebar() }}
-                      title={conv.titulo}
-                    >
-                      {conv.titulo}
-                    </button>
-                  ))}
-                </div>
-              ))
-            )}
-          </div>
-        )}
-        {(sidebarMinimized || freeTrial) && <div className="gpt-sb__spacer" />}
+        {sidebarMinimized ? <div className="gpt-sb__spacer" /> : <HistoricoConversas userId={user?.id} aoAbrir={closeSidebar} />}
 
         <InstallAppButton className="gpt-sb__item gpt-sb__install" iconClassName="gpt-sb__ico" iconOnly={sidebarMinimized} />
 

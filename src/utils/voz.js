@@ -4,7 +4,7 @@ export const temVoz = () => Boolean(navigator.mediaDevices?.getUserMedia && wind
 // O iPhone não grava em webm: usa mp4
 export const tipoDeGravacao = () => ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find((t) => window.MediaRecorder?.isTypeSupported(t))
 
-const PAUSA = 1300 // silêncio que encerra a fala: dá tempo de pensar no meio da frase
+const PAUSA = 1000 // silêncio que encerra a fala: responde logo, sem cortar uma respirada
 const MINIMO = 450 // barulho curto (batida, tosse) não conta como fala
 const SEM_NINGUEM = 25_000
 const MAXIMO = 90_000
@@ -85,6 +85,8 @@ export function criarTocador(aoNivel) {
   const amostras = new Uint8Array(analisador.fftSize)
   const tocando = new Set()
   let proximo = 0
+  let comecou = 0 // quando a resposta atual começou a tocar
+  let total = 0
   let esperando = []
   const relogio = setInterval(() => {
     if (!tocando.size) return
@@ -106,10 +108,14 @@ export function criarTocador(aoNivel) {
       f.connect(analisador)
       proximo = Math.max(proximo, ctx.currentTime + 0.1)
       f.start(proximo)
+      if (!total) comecou = proximo
+      total += som.duration
       proximo += som.duration
       tocando.add(f)
       f.onended = () => { tocando.delete(f); conferir() }
     },
+    tempo: () => ({ tocado: total ? Math.min(total, Math.max(0, ctx.currentTime - comecou)) : 0, total }),
+    zerar() { total = 0 },
     vazio: () => new Promise((ok) => { esperando.push(ok); conferir() }),
     calar() { for (const f of tocando) { f.onended = null; f.stop() } tocando.clear(); proximo = 0; conferir() },
     fechar() { clearInterval(relogio); this.calar(); ctx.close().catch(() => {}) }

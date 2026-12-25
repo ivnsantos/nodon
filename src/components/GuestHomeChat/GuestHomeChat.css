@@ -135,12 +135,6 @@
   flex-shrink: 0;
 }
 
-.guest-home-chat__icon-btn.is-recording {
-  background: #fee2e2;
-  color: #b91c1c;
-  border-color: #fecaca;
-}
-
 .guest-home-chat__previews {
   display: flex;
   flex-wrap: wrap;
@@ -184,29 +178,6 @@
 .guest-home-chat__msg-images img {
   width: 92px;
   height: 92px;
-}
-
-.guest-home-chat__audio-preview,
-.guest-home-chat__recording {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  color: #334155;
-}
-
-.guest-home-chat__audio-preview audio {
-  flex: 1;
-  height: 32px;
-}
-
-.guest-home-chat__audio-preview button,
-.guest-home-chat__recording button {
-  border: none;
-  background: none;
-  color: #b91c1c;
-  cursor: pointer;
-  font-weight: 700;
 }
 
 .guest-home-chat__composer button:disabled,
@@ -876,14 +847,14 @@
   font-size: 1.02rem;
 }
 
-.guest-home-chat__msg--intro .guest-home-chat__md strong {
+.guest-home-chat__msg--intro .guest-home-chat__md > p > strong {
   display: block;
   font-size: 1.18rem;
   line-height: 1.3;
   color: #0f172a;
 }
 
-.guest-home-chat__msg--intro .guest-home-chat__md strong + br {
+.guest-home-chat__msg--intro .guest-home-chat__md > p > strong + br {
   display: none;
 }
 
@@ -1073,4 +1044,52 @@
   margin: 0.2rem 0.4rem;
   color: #b45309;
   font-size: 0.85rem;
+}
+
+/* Celular: a apresentação inteira cabe na primeira tela. Os recursos viram etiquetas, só com o nome. */
+@media (max-width: 720px) {
+  .guest-home-chat.is-empty .guest-home-chat__hero {
+    margin-bottom: 0;
+  }
+
+  .guest-home-chat.is-empty .guest-home-chat__hero img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .guest-home-chat__msg--intro .guest-home-chat__bubble,
+  .guest-home-chat.is-empty .guest-home-chat__bubble {
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .guest-home-chat__msg--intro .guest-home-chat__md > p {
+    margin: 0 0 0.4rem;
+  }
+
+  .guest-home-chat__msg--intro .guest-home-chat__md > p > strong {
+    font-size: 1rem;
+  }
+
+  .guest-home-chat__msg--intro .guest-home-chat__md ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .guest-home-chat__msg--intro .guest-home-chat__md li {
+    margin: 0;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #e0f2fe;
+    font-size: 0;
+    line-height: 1.4;
+  }
+
+  .guest-home-chat__msg--intro .guest-home-chat__md li strong {
+    font-size: 0.75rem;
+  }
 }

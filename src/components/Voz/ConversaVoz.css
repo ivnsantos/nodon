@@ -3,28 +3,24 @@
 .conversa-voz button { font: inherit; cursor: pointer; }
 .conversa-voz button:focus-visible { outline: 3px solid rgba(14, 165, 233, 0.5); outline-offset: 3px; }
 .conversa-voz__fechar { position: absolute; top: calc(1rem + env(safe-area-inset-top)); right: 1rem; display: flex; align-items: center; gap: 0.5rem; height: 46px; padding: 0 1.1rem; border: 1px solid #cbd5e1; border-radius: 23px; background: #fff; color: #0c4a6e; font-weight: 700 !important; z-index: 1; }
-.conversa-voz__orbe { --nivel: 0; position: relative; align-self: center; width: min(62vw, 34vh, 270px); aspect-ratio: 1; margin-top: 3.5rem; padding: 0; border: 0; border-radius: 50%; background: none; }
+.conversa-voz__orbe { --pulso: 1; position: relative; align-self: center; width: min(62vw, 34vh, 270px); aspect-ratio: 1; margin-top: 3.5rem; padding: 0; border: 0; border-radius: 50%; background: none; -webkit-tap-highlight-color: transparent; transition: scale 0.18s ease-out; }
 .conversa-voz__orbe:disabled { cursor: default; }
-.conversa-voz__orbe i { position: absolute; inset: 0; border-radius: 50%; background: #38bdf8; opacity: 0.16; transition: transform 0.12s ease-out; }
-.conversa-voz__orbe i:nth-child(1) { transform: scale(calc(1 + var(--nivel) * 0.42)); }
-.conversa-voz__orbe i:nth-child(2) { transform: scale(calc(0.9 + var(--nivel) * 0.32)); background: #0ea5e9; }
-.conversa-voz__orbe i:nth-child(3) { transform: scale(calc(0.8 + var(--nivel) * 0.22)); background: linear-gradient(145deg, #7dd3fc, #0369a1); opacity: 1; }
-.conversa-voz__orbe span { position: absolute; inset: 22%; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 6px 22px rgba(3, 105, 161, 0.28); }
-.conversa-voz__orbe img { width: 70%; height: 70%; object-fit: contain; }
-.conversa-voz__orbe--ouvindo { animation: voz-respira 3.2s ease-in-out infinite; }
-.conversa-voz__orbe--pensando i:nth-child(3) { background: conic-gradient(#0369a1, #7dd3fc, #0369a1); animation: voz-gira 1.3s linear infinite; }
-.conversa-voz__orbe--parado i { filter: grayscale(0.8); }
+.conversa-voz__orbe:active:not(:disabled) { scale: 0.95; }
+.conversa-voz__orbe canvas { position: absolute; inset: -22%; width: 144%; height: 144%; pointer-events: none; }
+.conversa-voz__orbe span { position: absolute; inset: 27%; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 6px 22px rgba(3, 105, 161, 0.28); transform: scale(var(--pulso)); }
+.conversa-voz__orbe img { width: 66%; height: 66%; object-fit: contain; }
 .conversa-voz__estado { margin: 0; display: grid; gap: 0.2rem; animation: voz-troca 0.3s ease-out; }
 .conversa-voz__estado strong { font-size: 1.3rem; color: #0c4a6e; }
 .conversa-voz__estado span { min-height: 1.5em; color: #475569; }
 .conversa-voz__texto { width: 100%; max-width: 34rem; overflow-y: auto; }
 .conversa-voz__texto p { margin: 0; white-space: pre-line; line-height: 1.5; color: #334155; }
 .conversa-voz__texto .conversa-voz__aviso { margin-bottom: 0.5rem; color: #b45309; font-weight: 600; }
+.conversa-voz__texto .conversa-voz__ouvido { margin-bottom: 0.6rem; color: #64748b; font-size: 0.92rem; animation: voz-troca 0.35s ease-out; }
+.conversa-voz__texto .conversa-voz__legenda { font-size: 1.12rem; color: #0f172a; animation: voz-troca 0.35s ease-out; }
+.conversa-voz__legenda em { font-style: normal; color: #94a3b8; }
 .conversa-voz__acao { height: 52px; }
 .conversa-voz__acao button { min-height: 48px; padding: 0 1.6rem; border: 0; border-radius: 24px; background: #0369a1; color: #fff; font-weight: 700; }
 .conversa-voz__rodape { margin: 0; max-width: 34rem; color: #64748b; font-size: 0.78rem; }
 @keyframes voz-abre { from { opacity: 0; } }
 @keyframes voz-troca { from { opacity: 0; transform: translateY(6px); } }
-@keyframes voz-respira { 50% { transform: scale(1.03); } }
-@keyframes voz-gira { from { transform: scale(0.8) rotate(0); } to { transform: scale(0.8) rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .conversa-voz, .conversa-voz * { animation: none !important; } }

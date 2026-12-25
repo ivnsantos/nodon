@@ -1,8 +1,6 @@
-export const GUEST_QUESTION_LIMIT = 2
-export const FREE_INTERACTION_LIMIT = 5
-
+// Quantas perguntas grátis cada um tem quem decide é o servidor (nodon-back/src/chat/uso-gratis.service.ts)
 export const FREE_FUNNEL_KEY = 'nodon_free_funnel'
-export const FREE_USES_KEY = 'nodon_free_uses'
+const VISITANTE_KEY = 'nodon_visitante'
 
 export const GUEST_OPENERS = [
   'Olá! Você será um futuro médico, enfermeiro ou dentista?',
@@ -16,13 +14,17 @@ export const GUEST_OPENERS = [
 export const pickRandomOpener = () =>
   GUEST_OPENERS[Math.floor(Math.random() * GUEST_OPENERS.length)]
 
-export const readFreeUses = () => {
-  const raw = Number(localStorage.getItem(FREE_USES_KEY) || 0)
-  return Number.isFinite(raw) ? Math.max(0, raw) : 0
-}
-
-export const writeFreeUses = (value) => {
-  localStorage.setItem(FREE_USES_KEY, String(Math.max(0, value)))
+/** Código deste navegador, para o servidor contar as perguntas de quem ainda não tem conta. */
+export const idVisitante = () => {
+  let id = localStorage.getItem(VISITANTE_KEY)
+  if (!id) {
+    const b = window.crypto.getRandomValues(new Uint8Array(16))
+    b[6] = (b[6] & 0x0f) | 0x40
+    b[8] = (b[8] & 0x3f) | 0x80
+    id = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5')
+    localStorage.setItem(VISITANTE_KEY, id)
+  }
+  return id
 }
 
 export const markFreeFunnel = () => {
@@ -31,52 +33,20 @@ export const markFreeFunnel = () => {
 
 export const clearFreeFunnel = () => {
   localStorage.removeItem(FREE_FUNNEL_KEY)
-  localStorage.removeItem(FREE_USES_KEY)
 }
 
-export const isFreeFunnelUser = (user) => {
-  if (localStorage.getItem(FREE_FUNNEL_KEY) === '1') return true
-  const status = String(user?.assinatura?.status || '').toUpperCase()
-  const planoId = user?.assinatura?.planoId || user?.planoId || user?.assinatura?.plano?.id
-  if (status === 'ACTIVE' && planoId) return false
-  return Boolean(user?.id)
-}
-
-// Conta criada pelo chat da home e ainda sem plano pago: usa o chat grátis da área logada
-export const isFreeTrialUser = (user) =>
-  Boolean(user?.id) && localStorage.getItem(FREE_FUNNEL_KEY) === '1' && !hasPaidPlanStatus(user)
-
-const hasPaidPlanStatus = (user) => {
+// Assinatura ativa
+export const hasPaidPlan = (user) => {
   const status = String(user?.assinatura?.status || '').toUpperCase()
   const planoId = user?.assinatura?.planoId || user?.planoId || user?.assinatura?.plano?.id
   return status === 'ACTIVE' && Boolean(planoId)
 }
 
-export const hasPaidPlan = (user) => {
-  const status = String(user?.assinatura?.status || '').toUpperCase()
-  const planoId = user?.assinatura?.planoId || user?.planoId || user?.assinatura?.plano?.id
-  return status === 'ACTIVE' && Boolean(planoId) && localStorage.getItem(FREE_FUNNEL_KEY) !== '1'
-}
-
-const PROFESSION_RE =
-  /(medic|enferm|dentist|odont|farm[aá]c|fisio|nutri|fono|psico|biomed|veterin|estudante|resid[eê]ncia)/i
-
-export const buildGuestReply = (userText, questionIndex) => {
-  const text = userText.trim()
-  const mentionsArea = PROFESSION_RE.test(text)
-
-  if (questionIndex === 1) {
-    if (mentionsArea) {
-      return `Perfeito. Dá para perceber que você vive a área da saúde de perto. Pode perguntar à vontade — aqui na home a conversa é grátis. Qual dúvida você quer tirar agora?`
-    }
-    return `Entendi. A NODON acompanha estudantes e profissionais de toda a saúde. Pode perguntar à vontade — aqui na home é grátis. Qual dúvida você quer tirar agora?`
-  }
-
-  const short = text.length > 140 ? `${text.slice(0, 140)}…` : text
-  return `Boa pergunta. Sobre “${short}”, o caminho mais seguro é organizar o raciocínio: contexto, sinais principais, hipóteses e o que ainda falta confirmar. Posso aprofundar isso com você.
-
-Para continuar de graça, crie sua conta gratuita. O plano inicial libera mais 5 interações no chat, sem cartão.`
-}
+// Conta sem plano: usa as perguntas grátis do dia e compra dentro do chat.
+// A marca do funil vale para quem acabou de se cadastrar; quem volta e faz login vem com assinatura null.
+export const isFreeTrialUser = (user) =>
+  Boolean(user?.id) && !hasPaidPlan(user) &&
+  (localStorage.getItem(FREE_FUNNEL_KEY) === '1' || (user.tipo === 'master' && user.assinatura === null))
 
 const blobToBase64 = (blob) =>
   new Promise((resolve, reject) => {
@@ -96,14 +66,15 @@ export const streamAuthenticatedChat = async ({
   clienteMasterId,
   masterHeader = true,
   voz, // { aoSom, aoFimDoSom, signal }: a resposta também vem falada
+  visitante = false, // sem conta: poucas perguntas, e nada fica salvo
   onTranscription
 }) => {
   const token = localStorage.getItem('token')
-  if (!token) throw new Error('Faça login para continuar a conversa.')
+  if (!token && !visitante) throw new Error('Faça login para continuar a conversa.')
 
   const userStr = localStorage.getItem('user')
   const headers = {
-    Authorization: `Bearer ${token}`,
+    ...(!visitante && { Authorization: `Bearer ${token}` }),
     'Content-Type': 'application/json'
   }
 
@@ -116,9 +87,8 @@ export const streamAuthenticatedChat = async ({
   }
 
   const payload = {
-    clienteMasterId,
-    history: history?.length ? history : undefined,
-    conversationId: conversationId || undefined
+    ...(visitante ? { visitante: idVisitante() } : { clienteMasterId, conversationId: conversationId || undefined }),
+    history: history?.length ? history : undefined
   }
 
   if (message?.trim()) payload.message = message.trim()
@@ -127,7 +97,7 @@ export const streamAuthenticatedChat = async ({
   if (voz) payload.voz = true
 
   const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
-  const response = await fetch(`${baseURL}/chat/stream`, {
+  const response = await fetch(`${baseURL}/chat/${visitante ? 'visitante' : 'stream'}`, {
     method: 'POST',
     headers,
     body: JSON.stringify(payload)
@@ -146,6 +116,7 @@ export const streamAuthenticatedChat = async ({
   let nextConversationId = conversationId || null
   let aoTerminarTexto
   let somOk = false
+  let estagio // onde a pessoa ficou no período grátis depois desta pergunta
 
   const ler = async () => {
     while (true) {
@@ -172,6 +143,7 @@ export const streamAuthenticatedChat = async ({
             onTranscription?.(data.content)
           } else if (data.type === 'done') {
             if (data.response) chatText = data.response
+            estagio = data.estagio
             onChunk?.(chatText)
             aoTerminarTexto?.()
           } else if (data.type === 'error') {
@@ -202,5 +174,5 @@ export const streamAuthenticatedChat = async ({
     await ler()
   }
 
-  return { text: chatText || 'Recebi sua mensagem. Pode detalhar um pouco mais?', conversationId: nextConversationId }
+  return { text: chatText || 'Recebi sua mensagem. Pode detalhar um pouco mais?', conversationId: nextConversationId, estagio }
 }

@@ -228,6 +228,16 @@
   color: #94a3b8;
 }
 
+.gpt-sb__retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0369a1;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* Baixar app: acima do perfil */
 .gpt-sb__install {
   flex-shrink: 0;

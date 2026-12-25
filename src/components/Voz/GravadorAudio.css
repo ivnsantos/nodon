@@ -1,0 +1,71 @@
+.gravador {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 46px;
+}
+
+.gravador button {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.gravador__apagar {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.gravador .gravador__enviar {
+  background: #0c4a6e;
+  color: #fff;
+}
+
+.gravador__abrindo {
+  flex: 1;
+  color: #64748b;
+}
+
+.gravador__tempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 3.4rem;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.gravador__tempo i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dc2626;
+  animation: gravador-pisca 1.2s ease-in-out infinite;
+}
+
+.gravador__onda {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.gravador__onda i {
+  flex: 1 0 2px;
+  max-width: 4px;
+  border-radius: 2px;
+  background: #0369a1;
+  transition: height 0.08s linear;
+}
+
+@keyframes gravador-pisca {
+  50% { opacity: 0.25; }
+}

@@ -108,7 +108,7 @@ const AssinaturaPendente = () => {
         // Primeiro verificar na Asaas e atualizar o banco, depois buscar do banco
         // Endpoint que verifica na Asaas primeiro e atualiza o banco
         const response = await api.get('/assinaturas/minha?sync=true')
-        const assinatura = response.data
+        const assinatura = response.data?.data?.data ?? response.data?.data
 
         // Verificar status da assinatura (já atualizado pela Asaas)
         if (assinatura?.status === 'ACTIVE') {

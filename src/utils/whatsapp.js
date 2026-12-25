@@ -3,7 +3,6 @@ import api from './api'
 // Conexão da conta com o chat da NODON no WhatsApp.
 // A pessoa recebe o link /conectar-whatsapp#c=<código> na conversa e confirma logada.
 const CODIGO_KEY = 'nodon_whatsapp_codigo'
-const CONECTADO_KEY = 'nodon_whatsapp_conectado'
 const VALIDADE_MS = 24 * 60 * 60 * 1000
 
 // Roda antes do analytics: o código sai da URL e não vai para ferramentas externas.
@@ -28,18 +27,11 @@ export const lerCodigoWhatsApp = () => {
 
 export const limparCodigoWhatsApp = () => localStorage.removeItem(CODIGO_KEY)
 
-const guardarConexao = (response) => {
-  const conexao = response.data?.data || response.data || {}
-  if (conexao.conectado) localStorage.setItem(CONECTADO_KEY, '1')
-  else localStorage.removeItem(CONECTADO_KEY)
-  return conexao
-}
+const lerConexao = (response) => response.data?.data || response.data || {}
 
-export const temWhatsAppConectado = () => localStorage.getItem(CONECTADO_KEY) === '1'
-
-export const buscarConexaoWhatsApp = (config) => api.get('/whatsapp/conexao', config).then(guardarConexao)
-export const conectarWhatsApp = (codigo) => api.post('/whatsapp/conexao', { codigo }).then(guardarConexao)
-export const desconectarWhatsApp = () => api.delete('/whatsapp/conexao').then(guardarConexao)
+export const buscarConexaoWhatsApp = (config) => api.get('/whatsapp/conexao', config).then(lerConexao)
+export const conectarWhatsApp = (codigo) => api.post('/whatsapp/conexao', { codigo }).then(lerConexao)
+export const desconectarWhatsApp = () => api.delete('/whatsapp/conexao').then(lerConexao)
 export const consultarCodigoWhatsApp = (codigo) =>
   api.post('/whatsapp/conexao/consultar', { codigo }).then((r) => r.data?.data || r.data || {})
 

@@ -760,7 +760,7 @@ const LPEstudante = () => {
             </div>
             <div className="cta-right">
               <button type="button" className="btn-form-submit" onClick={handleGoToCheckout}>
-                Continuar para Checkout
+                Continuar no chat
                 <FontAwesomeIcon icon={faArrowRight} />
               </button>
             </div>

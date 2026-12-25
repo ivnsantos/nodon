@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowUp, faImage, faMicrophone, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faArrowUp, faImage, faMicrophone, faTimes } from '@fortawesome/free-solid-svg-icons'
 import ConversaVoz from '../Voz/ConversaVoz'
-import { temVoz, tipoDeGravacao } from '../../utils/voz'
+import GravadorAudio from '../Voz/GravadorAudio'
+import { temVoz } from '../../utils/voz'
 import { baixar, erroDe, guardarFotoPronta, pegarLevada, prepararFoto } from '../../utils/galeria'
 import { NODON_LOGO_LIGHT_BG } from '../../utils/nodonLogos'
 import { useAuth } from '../../context/useAuth'
@@ -12,16 +13,11 @@ import ChatInlineRegister from './ChatInlineRegister'
 import ChatInlineCheckout from './ChatInlineCheckout'
 import api from '../../utils/api'
 import {
-  FREE_INTERACTION_LIMIT,
-  GUEST_QUESTION_LIMIT,
-  buildGuestReply,
   hasPaidPlan,
-  isFreeFunnelUser,
+  idVisitante,
   markFreeFunnel,
   pickRandomOpener,
-  readFreeUses,
-  streamAuthenticatedChat,
-  writeFreeUses
+  streamAuthenticatedChat
 } from './guestHomeChatConfig'
 import './GuestHomeChat.css'
 
@@ -54,7 +50,17 @@ const TypingDots = () => (
 const WELCOME_MESSAGE = {
   role: 'assistant',
   intro: true,
-  content: '**Estude, revise e tire suas dúvidas com a NODON.**\n\nPergunte por texto, voz ou imagem. Comece agora, é grátis.'
+  content: [
+    '**Oi, eu sou a NODON: feita para ser a melhor IA da área da saúde.**',
+    'Mais de 50 especialidades em um só lugar. Comece agora, é grátis.',
+    [
+      '- **Voz**: você fala, eu respondo falando',
+      '- **Fotos e exames**: mande e pergunte',
+      '- **Anotações**: resumos em pastas',
+      '- **Galeria**: suas imagens guardadas',
+      '- **Aplicativo**: no PC e no celular'
+    ].join('\n')
+  ].join('\n\n')
 }
 
 const withWelcome = (list) => [WELCOME_MESSAGE, ...list.filter((msg) => !msg.intro)]
@@ -65,6 +71,28 @@ const paidWelcome = (user) => ({
   intro: true,
   content: `**Olá${user?.nome ? `, ${user.nome.split(' ')[0]}` : ''}! Como posso ajudar hoje?**\n\nPergunte por texto, voz ou imagem.`
 })
+
+const ACABOU_HOJE = 'Suas perguntas grátis de hoje acabaram e voltam amanhã. Para continuar agora, escolha um plano aqui embaixo.'
+const PEDIR_CADASTRO = 'Para continuar, crie sua conta grátis aqui embaixo. Você ganha perguntas todo dia, sem cartão, e esta conversa vai junto.'
+
+// Boas-vindas de quem tem conta e ainda não tem plano
+const freeWelcome = (user, acabou) => {
+  const firstName = user?.nome ? `, ${user.nome.split(' ')[0]}` : ''
+  return {
+    role: 'assistant',
+    intro: true,
+    content: acabou
+      ? `**Que bom te ver de volta${firstName}!**\n\n${ACABOU_HOJE}`
+      : `**Boas-vindas${firstName}!**\n\nPode perguntar por texto, voz ou imagem. Você tem perguntas grátis todo dia.`
+  }
+}
+
+// O que é conversa de verdade: sem apresentação, avisos do funil e respostas pela metade
+const soConversa = (lista) => {
+  const limpa = lista.filter((msg) => !msg.intro && !msg.aviso && !msg.typing && msg.content).map(({ role, content }) => ({ role, content }))
+  const primeira = limpa.findIndex((msg) => msg.role === 'user')
+  return primeira < 0 ? [] : limpa.slice(primeira)
+}
 
 const SUGGESTIONS = [
   'Sou estudante de medicina',
@@ -80,22 +108,19 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [stage, setStage] = useState('guest')
-  const [guestQuestions, setGuestQuestions] = useState(0)
-  const [freeUses, setFreeUses] = useState(0)
   const [busy, setBusy] = useState(false)
   const [conversationId, setConversationId] = useState(null)
   const [attachedImages, setAttachedImages] = useState([])
-  const [audioBlob, setAudioBlob] = useState(null)
-  const [isRecording, setIsRecording] = useState(false)
+  const [gravando, setGravando] = useState(false)
   const [avisoFoto, setAvisoFoto] = useState('')
   const [porVoz, setPorVoz] = useState(false)
   const listRef = useRef(null)
   const ocupadoAgora = useRef(false)
   const enviarAgora = useRef(null)
   const startedRef = useRef(false)
+  // Plano e cupom escolhidos numa página de venda (ver ComprarNoChat)
+  const [comprar, setComprar] = useState(() => (embedded ? null : location.state?.comprar || null))
   const fileInputRef = useRef(null)
-  const mediaRecorderRef = useRef(null)
-  const audioChunksRef = useRef([])
 
   useEffect(() => {
     if (startedRef.current) return
@@ -112,8 +137,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
       sessionStorage.removeItem(CHAT_RESUME_KEY)
       navigate(location.pathname, { replace: true, state: null })
       setMessages(withWelcome(resume?.messages?.length ? resume.messages : [{ role: 'assistant', content: pickRandomOpener() }]))
-      setGuestQuestions(resume?.guestQuestions || 0)
-      finishGoogleAuth(googleAuth)
+      finishGoogleAuth(googleAuth, resume?.messages || [])
       return
     }
 
@@ -125,41 +149,54 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
     }
 
     if (embedded) {
-      // Dentro da área logada: boas-vindas de conta nova, sem o texto de visitante
-      const used = readFreeUses()
-      setFreeUses(used)
-      setStage(used >= FREE_INTERACTION_LIMIT ? 'paywall' : 'free')
-      const firstName = user?.nome ? `, ${user.nome.split(' ')[0]}` : ''
-      setMessages([
-        {
-          role: 'assistant',
-          intro: true,
-          content: used >= FREE_INTERACTION_LIMIT
-            ? `**Que bom te ver de volta${firstName}!**\n\nSuas interações grátis acabaram. Escolha um plano aqui embaixo para continuar, sem pressa.`
-            : `**Conta criada, bem-vindo${firstName}!**\n\nVocê ainda tem ${FREE_INTERACTION_LIMIT - used} interações grátis. Pode perguntar por texto, voz ou imagem.`
-        }
-      ])
+      setStage('free')
+      setMessages([freeWelcome(user)])
+      conferirEstagio()
       return
     }
 
-    const opener = pickRandomOpener()
-    setMessages(withWelcome([{ role: 'assistant', content: opener }]))
-
     if (user && hasPaidPlan(user)) {
+      setMessages(withWelcome([{ role: 'assistant', content: comprar ? 'Seu plano já está ativo. É só continuar a conversa por aqui.' : pickRandomOpener() }]))
       setStage('paid')
       return
     }
-    if (user && isFreeFunnelUser(user)) {
-      const used = readFreeUses()
-      setFreeUses(used)
-      setStage(used >= FREE_INTERACTION_LIMIT ? 'paywall' : 'free')
+    if (comprar) {
+      // Veio de um botão "Assinar": o plano já abre aqui no chat
+      setMessages([{ role: 'assistant', intro: true, content: '**Vamos ativar seu plano.**\n\nÉ tudo por aqui mesmo, em 4 passos rápidos.' }])
+      setStage('paywall')
+      return
     }
+    setMessages(withWelcome([{ role: 'assistant', content: pickRandomOpener() }]))
+
+    if (user) setStage('free')
+    conferirEstagio()
   }, [user])
+
+  // Pergunta ao servidor se as perguntas grátis já acabaram, para a tela abrir certa
+  const conferirEstagio = async () => {
+    try {
+      const { data } = await api.get(user ? '/chat/estagio' : `/chat/visitante/${idVisitante()}`)
+      const estagio = data?.data?.estagio ?? data?.data?.data?.estagio
+      if (estagio === 'planos') {
+        setMessages((prev) => (prev.some((msg) => msg.role === 'user') ? prev : [freeWelcome(user, true)]))
+        setStage('paywall')
+      } else if (estagio === 'cadastro') {
+        pushAviso(PEDIR_CADASTRO)
+        setStage('register')
+      } else if (estagio === 'pago') {
+        refreshUser?.()
+      }
+    } catch {
+      /* sem resposta: o servidor avisa na próxima pergunta */
+    }
+  }
+
+  const boasVindas = () => (mode === 'paid' ? paidWelcome(user) : freeWelcome(user, stage === 'paywall'))
 
   // Barra lateral da plataforma: ?c=<id> abre uma conversa, ?novo=<n> começa outra
   const [searchParams] = useSearchParams()
-  const conversaParam = embedded && mode === 'paid' ? searchParams.get('c') : null
-  const novoParam = embedded && mode === 'paid' ? searchParams.get('novo') : null
+  const conversaParam = embedded ? searchParams.get('c') : null
+  const novoParam = embedded ? searchParams.get('novo') : null
 
   useEffect(() => {
     if (!conversaParam || conversaParam === String(conversationId || '')) return
@@ -181,7 +218,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
           }))
         if (cancelado) return
         setConversationId(conversaParam)
-        setMessages(historico.length ? historico : [paidWelcome(user)])
+        setMessages(historico.length ? [...historico, ...(searchParams.get('nova') ? [boasVindas()] : [])] : [boasVindas()])
       } catch {
         if (!cancelado) pushAssistant('Não consegui abrir essa conversa agora. Tente de novo em instantes.')
       } finally {
@@ -197,32 +234,36 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
   useEffect(() => {
     if (!novoParam) return
     setConversationId(null)
-    setMessages([paidWelcome(user)])
+    setMessages([boasVindas()])
     setInput('')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [novoParam])
 
   useEffect(() => {
     const el = listRef.current
-    if (el) el.scrollTop = el.scrollHeight
+    // Na apresentação fica no topo, para o título não sumir em tela pequena
+    if (el) el.scrollTop = stage === 'guest' && !messages.some((msg) => msg.role === 'user') ? 0 : el.scrollHeight
   }, [messages, stage, busy])
 
   // A conversa "começa" na primeira mensagem da pessoa: dispara a animação de entrada
   const started = messages.some((msg) => msg.role === 'user')
 
-  const remainingFree = Math.max(0, FREE_INTERACTION_LIMIT - freeUses)
   const locked = stage === 'register' || stage === 'paywall' || busy
 
   const statusLabel = useMemo(() => {
-    if (stage === 'paid') return 'Plano ativo · chat liberado'
-    if (stage === 'free') return `Plano grátis · ${remainingFree} interações restantes`
-    if (stage === 'paywall') return 'Teste grátis concluído'
+    if (stage === 'paid') return embedded ? '' : 'Plano ativo · chat liberado'
+    if (stage === 'paywall') return comprar ? 'Assinatura pelo chat' : 'Suas perguntas grátis voltam amanhã'
     if (stage === 'register') return 'Crie sua conta grátis para continuar'
-    return 'Conversa grátis na home · sem cartão'
-  }, [stage, remainingFree])
+    return ''
+  }, [stage, embedded, comprar])
 
   const pushAssistant = (content) => {
     setMessages((prev) => [...prev, { role: 'assistant', content }])
+  }
+
+  // Recado do funil: aparece no chat, mas não faz parte da conversa
+  const pushAviso = (content) => {
+    setMessages((prev) => [...prev, { role: 'assistant', aviso: true, content }])
   }
 
   const sendAuthenticated = async (text, history, extras = {}) => {
@@ -236,7 +277,9 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
       clienteMasterId: clienteMasterId || undefined,
       masterHeader,
       voz: extras.voz,
+      visitante: extras.visitante,
       onTranscription: (ouvido) => {
+        extras.voz?.aoOuvir?.(ouvido)
         // No lugar de "Áudio enviado", o que a pessoa falou
         setMessages((prev) => prev.map((msg, i) => (i === prev.length - 2 && msg.role === 'user' ? { ...msg, content: ouvido } : msg)))
       },
@@ -253,7 +296,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
       }
     })
     if (result.conversationId) {
-      if (result.conversationId !== conversationId && embedded) {
+      if (result.conversationId !== conversationId) {
         // Conversa nova: entra no histórico da barra lateral
         window.dispatchEvent(new Event('nodon:conversas-atualizadas'))
       }
@@ -267,13 +310,15 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
       }
       return next
     })
+    return result.estagio
   }
 
   const juntarImagens = (novas) => {
     setAttachedImages((prev) => {
       const todas = [...prev, ...novas]
-      if (todas.length > MAX_IMAGENS) setAvisoFoto(`Cada mensagem pode ter até ${MAX_IMAGENS} imagens.`)
-      return todas.slice(0, MAX_IMAGENS)
+      const limite = stage === 'guest' ? 1 : MAX_IMAGENS
+      if (todas.length > limite) setAvisoFoto(limite === 1 ? 'Sem conta, dá para mandar uma imagem por vez.' : `Cada mensagem pode ter até ${limite} imagens.`)
+      return todas.slice(0, limite)
     })
   }
 
@@ -315,59 +360,18 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
     }
   }
 
-  const startRecording = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      mediaRecorderRef.current = new MediaRecorder(stream, { mimeType: tipoDeGravacao() })
-      audioChunksRef.current = []
-      mediaRecorderRef.current.ondataavailable = (event) => {
-        if (event.data.size > 0) audioChunksRef.current.push(event.data)
-      }
-      mediaRecorderRef.current.onstop = () => {
-        setAudioBlob(new Blob(audioChunksRef.current, { type: (tipoDeGravacao() || 'audio/webm').split(';')[0] }))
-        stream.getTracks().forEach((track) => track.stop())
-      }
-      mediaRecorderRef.current.start()
-      setIsRecording(true)
-    } catch {
-      window.alert('Não foi possível acessar o microfone. Verifique as permissões.')
-    }
-  }
-
-  const stopRecording = () => {
-    if (mediaRecorderRef.current && isRecording) {
-      mediaRecorderRef.current.stop()
-      setIsRecording(false)
-    }
-  }
-
-  const cancelRecording = () => {
-    if (mediaRecorderRef.current && isRecording) mediaRecorderRef.current.stop()
-    setIsRecording(false)
-    setAudioBlob(null)
-    audioChunksRef.current = []
-  }
-
   // falada: { audio, aoSom, aoTexto, aoFimDoSom, signal } quando vem da conversa por voz. Aí devolve o que aconteceu.
-  const handleSend = async (raw, falada) => {
+  const handleSend = async (raw, falada, gravado = null) => {
     const text = falada ? '' : (typeof raw === 'string' ? raw : input).trim()
     const imagesToSend = typeof raw === 'string' ? [] : [...attachedImages]
-    const audioToSend = falada ? falada.audio : typeof raw === 'string' ? null : audioBlob
+    const audioToSend = falada ? falada.audio : gravado
     const hasContent = Boolean(text || imagesToSend.length || audioToSend)
-    if (!hasContent || locked || isRecording) return { erro: 'Continue pelo chat.', fecha: true }
+    if (!hasContent || locked) return { erro: 'Continue pelo chat.', fecha: true }
 
-    if (stage === 'free' && freeUses >= FREE_INTERACTION_LIMIT) {
-      setStage('paywall')
-      return { erro: 'Suas interações grátis acabaram.', fecha: true }
-    }
-
-    if (!falada) {
-      setInput('')
-      setAudioBlob(null)
-    }
+    if (!falada) setInput('')
     setAttachedImages([])
     setAvisoFoto('')
-    const history = messages.filter((msg) => !msg.intro).map(({ role, content }) => ({ role, content }))
+    const history = messages.filter((msg) => !msg.intro && !msg.aviso).map(({ role, content }) => ({ role, content }))
     const userBits = []
     if (text) userBits.push(text)
     if (audioToSend) userBits.push('Áudio enviado')
@@ -381,49 +385,44 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
     let fecha = false
 
     try {
-      if (stage === 'guest') {
-        const nextCount = guestQuestions + 1
-        setGuestQuestions(nextCount)
-        await new Promise((resolve) => setTimeout(resolve, 450))
-        const guestText = text || (audioToSend ? 'áudio enviado' : 'imagem enviada')
-        pushAssistant(buildGuestReply(guestText, nextCount))
-        if (nextCount >= GUEST_QUESTION_LIMIT) {
-          setStage('register')
-        }
-        return
-      }
-
-      await sendAuthenticated(text, history, {
+      const estagio = await sendAuthenticated(text, history, {
         images: imagesToSend.map((img) => img.data),
         audioBlob: audioToSend,
-        voz: falada
+        voz: falada,
+        visitante: stage === 'guest'
       })
-      if (imagesToSend.length) guardarNaGaleria(imagesToSend)
+      if (imagesToSend.length && stage !== 'guest') guardarNaGaleria(imagesToSend)
 
-      if (stage === 'free') {
-        const nextUses = freeUses + 1
-        setFreeUses(nextUses)
-        writeFreeUses(nextUses)
-        if (nextUses >= FREE_INTERACTION_LIMIT) {
-          pushAssistant('Foi ótimo conversar com você! Essas foram suas 5 conversas grátis. Quando quiser seguir, é só escolher um plano aqui embaixo, sem pressa.')
-          setStage('paywall')
-          fecha = true
-        }
+      // Foi a última pergunta grátis: o próximo passo já aparece no chat
+      if (estagio === 'cadastro') {
+        pushAviso(`Gostou? ${PEDIR_CADASTRO}`)
+        setStage('register')
+        fecha = true
+      } else if (estagio === 'planos') {
+        pushAviso(`Foi ótimo conversar com você! ${ACABOU_HOJE}`)
+        setStage('paywall')
+        fecha = true
       }
       return { fecha }
     } catch (error) {
       const mensagem = error.message || 'Não consegui responder agora. Tente de novo em instantes.'
-      if (error.codigo === 'sem-fala' && falada) {
-        // Só barulho: a conversa por voz pede para repetir, sem deixar rastro no chat
+      if (error.codigo === 'sem-fala') {
+        // Só barulho: pede para repetir, sem deixar rastro no chat
         setMessages((prev) => prev.slice(0, -2))
         setAttachedImages(imagesToSend)
+        if (!falada) {
+          setInput(text)
+          setAvisoFoto(mensagem)
+        }
       } else {
         setMessages((prev) => [
           ...(prev[prev.length - 1]?.typing && !prev[prev.length - 1].content ? prev.slice(0, -1) : prev),
-          { role: 'assistant', content: mensagem }
+          { role: 'assistant', aviso: true, content: mensagem }
         ])
       }
-      return { erro: mensagem, codigo: error.codigo }
+      if (error.codigo === 'cadastro') setStage('register')
+      if (error.codigo === 'planos') setStage('paywall')
+      return { erro: mensagem, codigo: error.codigo, fecha: ['cadastro', 'planos'].includes(error.codigo) }
     } finally {
       ocupadoAgora.current = false
       setBusy(false)
@@ -440,12 +439,25 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
     return { ...(await enviarAgora.current(undefined, { audio, ...opcoes, aoFimDoSom })), som }
   }
 
-  const handleGoogleStart = () => {
+  // Leva a conversa da home para a conta. Se não der, a pessoa entra do mesmo jeito.
+  const entrarComConversa = async (lista) => {
+    const mensagens = soConversa(lista)
+    let id = null
+    if (mensagens.length) {
+      try {
+        const { data } = await api.post('/chat/importar', { mensagens: mensagens.slice(-12) })
+        id = data?.data?.conversationId ?? data?.data?.data?.conversationId
+      } catch (error) {
+        console.error('Conversa da home:', error)
+      }
+    }
+    navigate(id ? `/app/chat?c=${id}&nova=1` : '/app/chat', { replace: true })
+  }
+
+  const handleGoogleStart = (guardadas) => {
     try {
-      const snapshot = messages
-        .filter((msg) => !msg.typing)
-        .map(({ role, content }) => ({ role, content }))
-      sessionStorage.setItem(CHAT_RESUME_KEY, JSON.stringify({ messages: snapshot, guestQuestions }))
+      const snapshot = soConversa(Array.isArray(guardadas) ? guardadas : messages)
+      sessionStorage.setItem(CHAT_RESUME_KEY, JSON.stringify({ messages: snapshot }))
     } catch {
       /* sem espaço no storage: segue sem restaurar a conversa */
     }
@@ -455,7 +467,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
     window.location.href = `${API_BASE_URL}/auth/google`
   }
 
-  const finishGoogleAuth = async (googleAuth) => {
+  const finishGoogleAuth = async (googleAuth, conversa) => {
     if (googleAuth.error) {
       setStage('register')
       pushAssistant(`Não consegui entrar com o Google: ${googleAuth.error}. Tente de novo ou cadastre com e-mail.`)
@@ -474,7 +486,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
       }
       // Sem plano pago: segue no funil grátis (interações no chat e depois o plano)
       markFreeFunnel()
-      navigate('/app/chat', { replace: true })
+      await entrarComConversa(conversa)
       return
     }
 
@@ -511,10 +523,9 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
         }
       }
       markFreeFunnel()
-      writeFreeUses(0)
       sessionStorage.setItem(GOOGLE_RETRY_KEY, '1')
-      pushAssistant('Conta criada! Entrando com o Google…')
-      handleGoogleStart()
+      pushAviso('Conta criada! Entrando com o Google…')
+      handleGoogleStart(conversa)
       return
     }
 
@@ -524,32 +535,42 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
   const handleRegistered = () => {
     // Conta criada e sessão já salva (token + user): leva a pessoa para dentro da plataforma.
     // O ProtectedRoute decide o próximo passo (verificação, assinatura, consultório ou chat).
-    setFreeUses(0)
-    writeFreeUses(0)
     sessionStorage.removeItem(CHAT_RESUME_KEY)
     document.body.classList.remove('guest-home-chat-lock')
     document.documentElement.classList.remove('guest-home-chat-lock')
-    // Entra na área logada pelo chat: lá continuam as interações grátis e depois o plano
-    navigate('/app/chat', { replace: true })
+    // Entra na área logada pelo chat: lá continuam as perguntas grátis do dia e depois o plano
+    entrarComConversa(messages)
   }
 
-  const handlePaid = async (plan) => {
+  const handlePaid = async (plan, { precisaEntrar = false } = {}) => {
     setStage('paid')
-    pushAssistant(`Plano ${plan?.name || 'contratado'} ativo. Pode continuar a conversa à vontade.`)
-    if (embedded) {
-      // Plano pago: atualiza a conta e libera a plataforma completa
-      try {
-        await refreshUser?.()
-      } catch {
-        /* segue com os dados atuais */
-      }
-      setTimeout(() => navigate('/app', { replace: true }), 1800)
+    setComprar(null)
+    if (precisaEntrar) {
+      // A compra deu certo, mas a sessão não abriu (o e-mail já tinha conta com outra senha)
+      pushAssistant(`Plano ${plan?.name || 'contratado'} ativo! Agora entre com seu e-mail e senha para usar.`)
+      setTimeout(() => navigate('/login', { replace: true }), 3000)
+      return
     }
+    pushAssistant(`Plano ${plan?.name || 'contratado'} ativo. Pode continuar a conversa à vontade.`)
+    // Plano pago: atualiza a conta e libera a plataforma completa
+    try {
+      await refreshUser?.()
+    } catch {
+      /* segue com os dados atuais */
+    }
+    setTimeout(() => navigate('/app', { replace: true }), 1800)
   }
 
-  // Sem nada para enviar, o botão vira a conversa por voz (só com conta: a do visitante é uma prévia)
-  const mostraVoz = (stage === 'free' || stage === 'paid') && !input.trim() && !audioBlob && !isRecording && attachedImages.length === 0 && temVoz()
-  const canSend = !locked && !isRecording && Boolean(input.trim() || audioBlob || attachedImages.length)
+  // Abriu pelo botão "Assinar", mas quer conversar antes de decidir
+  const conversarAntes = () => {
+    setComprar(null)
+    setMessages(withWelcome([{ role: 'assistant', content: pickRandomOpener() }]))
+    setStage(user ? 'free' : 'guest')
+  }
+
+  // Sem nada para enviar, o botão vira a conversa por voz
+  const mostraVoz = ['guest', 'free', 'paid'].includes(stage) && !input.trim() && attachedImages.length === 0 && temVoz()
+  const canSend = !locked && Boolean(input.trim() || attachedImages.length)
 
   return (
     <div className={`guest-home-chat ${started || embedded ? 'is-started' : 'is-empty'}${embedded ? ' guest-home-chat--embedded' : ''}`}>
@@ -590,11 +611,17 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
           ))}
 
           {stage === 'register' ? <ChatInlineRegister onSuccess={handleRegistered} onGoogle={handleGoogleStart} prefill={registerPrefill} /> : null}
-          {stage === 'paywall' ? <ChatInlineCheckout onSuccess={handlePaid} /> : null}
+          {stage === 'paywall' ? (
+            <ChatInlineCheckout
+              onSuccess={handlePaid}
+              inicial={comprar}
+              onConversar={comprar ? conversarAntes : undefined}
+            />
+          ) : null}
           </div>
         </div>
 
-        {stage === 'guest' && guestQuestions === 0 ? (
+        {stage === 'guest' && !started ? (
           <div className="guest-home-chat__suggestions">
             {SUGGESTIONS.map((item) => (
               <button key={item} type="button" onClick={() => handleSend(item)} disabled={busy}>
@@ -604,7 +631,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
           </div>
         ) : null}
 
-        {stage !== 'guest' && !(embedded && stage === 'paid') ? <div className="guest-home-chat__status">{statusLabel}</div> : null}
+        {statusLabel ? <div className="guest-home-chat__status">{statusLabel}</div> : null}
 
         <form
           className="guest-home-chat__composer"
@@ -631,23 +658,13 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
             </div>
           ) : null}
 
-          {audioBlob ? (
-            <div className="guest-home-chat__audio-preview">
-              <FontAwesomeIcon icon={faMicrophone} />
-              <audio controls src={URL.createObjectURL(audioBlob)} />
-              <button type="button" onClick={cancelRecording} aria-label="Remover áudio">
-                <FontAwesomeIcon icon={faTrash} />
-              </button>
-            </div>
-          ) : null}
-
-          {isRecording ? (
-            <div className="guest-home-chat__recording">
-              <span>Gravando...</span>
-              <button type="button" onClick={stopRecording}>Parar</button>
-            </div>
-          ) : null}
-
+          {gravando ? (
+            <GravadorAudio
+              maximo={stage === 'guest' ? 90 : 300}
+              aoEnviar={(audio) => { setGravando(false); handleSend(undefined, null, audio) }}
+              aoCancelar={(aviso) => { setGravando(false); setAvisoFoto(aviso || '') }}
+            />
+          ) : (
           <div className="guest-home-chat__composer-row">
             <input
               ref={fileInputRef}
@@ -671,22 +688,23 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
             </button>
             <button
               type="button"
-              className={`guest-home-chat__icon-btn ${isRecording ? 'is-recording' : ''}`}
-              onClick={isRecording ? stopRecording : startRecording}
-              disabled={locked || Boolean(audioBlob)}
-              aria-label={isRecording ? 'Parar gravação' : 'Gravar áudio'}
+              className="guest-home-chat__icon-btn"
+              onClick={() => { setAvisoFoto(''); setGravando(true) }}
+              disabled={locked || !temVoz()}
+              aria-label="Gravar áudio"
+              title="Gravar áudio"
             >
               <FontAwesomeIcon icon={faMicrophone} />
             </button>
             <textarea
               rows={1}
               value={input}
-              disabled={locked || isRecording}
+              disabled={locked}
               placeholder={
                 stage === 'register'
-                  ? 'Crie sua conta acima para continuar'
+                  ? 'Crie sua conta acima'
                   : stage === 'paywall'
-                    ? 'Escolha um plano acima para continuar'
+                    ? 'Escolha um plano acima'
                     : 'Digite sua dúvida...'
               }
               onChange={(event) => setInput(event.target.value)}
@@ -729,6 +747,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
               </button>
             )}
           </div>
+          )}
         </form>
         <p className="guest-home-chat__disclaimer">
           A NODON é uma ferramenta de apoio educacional e informativo. Não substitui consulta,

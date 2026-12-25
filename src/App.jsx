@@ -6,7 +6,7 @@ import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import Register from './pages/Register'
-import Checkout from './pages/Checkout'
+import ComprarNoChat from './pages/ComprarNoChat'
 import AddClinic from './pages/AddClinic'
 import Dentistas from './pages/Dentistas'
 import Diagnosticos from './pages/Diagnosticos'
@@ -95,11 +95,7 @@ function App() {
                     <Register />
                   </PublicRoute>
                 } />
-                <Route path="/checkout" element={
-                  <PublicRoute>
-                    <Checkout />
-                  </PublicRoute>
-                } />
+                <Route path="/checkout" element={<ComprarNoChat />} />
                 <Route path="/add-clinic" element={
                   <ProtectedRoute>
                     <AddClinic />

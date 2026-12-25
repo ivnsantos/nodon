@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowRightToBracket, faTableColumns } from '@fortawesome/free-solid-svg-icons'
+import { faArrowRightToBracket, faBars, faPenToSquare, faTableColumns, faTimes } from '@fortawesome/free-solid-svg-icons'
 import { NODON_LOGO_LIGHT_BG } from '../utils/nodonLogos'
 import { useAuth } from '../context/useAuth'
 import GuestHomeChat from '../components/GuestHomeChat/GuestHomeChat'
 import InstallAppButton from '../components/InstallApp/InstallAppButton'
+import HistoricoConversas from '../components/Historico/HistoricoConversas'
 import './ChatHome.css'
 
 // A home da NODON é só o chat: cabeçalho enxuto + conversa em tela cheia
@@ -22,11 +23,39 @@ const ChatHome = () => {
     navigate('/login')
   }
 
+  // Celular: o histórico abre como gaveta
+  const [historicoAberto, setHistoricoAberto] = useState(false)
+
   if (abrirPlataforma) return <Navigate to="/app" replace />
 
   return (
-    <div className="chat-home chat-home--only">
+    <div className={`chat-home chat-home--only ${user ? 'tem-historico' : ''}`}>
+      {user ? (
+        <>
+          {historicoAberto ? <div className="chat-home-only__fundo" onClick={() => setHistoricoAberto(false)} /> : null}
+          <aside className={`chat-home-only__historico ${historicoAberto ? 'is-open' : ''}`} aria-label="Suas conversas">
+            <div className="gpt-sb__top">
+              <span className="chat-home-only__historico-titulo">Suas conversas</span>
+              <button type="button" className="gpt-sb__icon-btn chat-home-only__fechar" onClick={() => setHistoricoAberto(false)} aria-label="Fechar conversas">
+                <FontAwesomeIcon icon={faTimes} />
+              </button>
+            </div>
+            <nav className="gpt-sb__nav">
+              <button type="button" className="gpt-sb__item" onClick={() => navigate(`/app/chat?novo=${Date.now()}`)}>
+                <FontAwesomeIcon icon={faPenToSquare} className="gpt-sb__ico" />
+                <span>Novo chat</span>
+              </button>
+            </nav>
+            <HistoricoConversas userId={user.id} />
+          </aside>
+        </>
+      ) : null}
       <header className="chat-home-only__header">
+        {user ? (
+          <button type="button" className="chat-home-only__menu" onClick={() => setHistoricoAberto(true)} aria-label="Ver suas conversas">
+            <FontAwesomeIcon icon={faBars} />
+          </button>
+        ) : null}
         <img
           src={NODON_LOGO_LIGHT_BG}
           alt="NODON"

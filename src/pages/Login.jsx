@@ -213,7 +213,7 @@ const Login = () => {
           </form>
 
           <p className="auth-footer-modern">
-            Não tem uma conta? <Link to="/checkout">Cadastre-se aqui</Link>
+            Não tem uma conta? <Link to="/">Cadastre-se aqui</Link>
           </p>
         </div>
       </div>

@@ -1212,13 +1212,8 @@ const LPDentista = () => {
                   plano: plano || 'nenhum'
                 })
                 
-                const cupomParam = cupomCode ? `&cupom=${encodeURIComponent(cupomCode)}` : ''
-                
-                if (plano) {
-                  navigate(`/checkout?plano=${encodeURIComponent(plano)}&nome=${encodeURIComponent(nome)}&email=${encodeURIComponent(email)}&telefone=${encodeURIComponent(telefone)}&origem=dentista${cupomParam}`)
-                } else {
-                  navigate(`/checkout?nome=${encodeURIComponent(nome)}&email=${encodeURIComponent(email)}&telefone=${encodeURIComponent(telefone)}&origem=dentista${cupomParam}`)
-                }
+                // Dados pessoais não vão no endereço da página
+                navigate('/checkout', { state: { comprar: { plano, nome, email, telefone, cupom: cupomCode || '' } } })
               }}>
                 <div className="form-field">
                   <input type="text" name="nome" required placeholder="Nome completo" />
@@ -1238,7 +1233,7 @@ const LPDentista = () => {
                   </select>
                 </div>
                 <button type="submit" className="btn-form-submit">
-                  Continuar para Checkout
+                  Continuar no chat
                   <FontAwesomeIcon icon={faArrowRight} />
                 </button>
               </form>

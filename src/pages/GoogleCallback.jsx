@@ -43,7 +43,7 @@ const GoogleCallback = () => {
         localStorage.removeItem(PENDING_KEY)
 
         // Volta para o chat da home, que termina o login ou o cadastro.
-        // Conta nova SEMPRE vai para o chat (nunca para o /checkout antigo).
+        // Conta nova SEMPRE vai para o chat (nunca para uma página de checkout).
         if (fromChat || isNewUser) {
           navigate('/', {
             replace: true,

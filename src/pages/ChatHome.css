@@ -1445,3 +1445,81 @@
     height: 30px;
   }
 }
+
+/* Histórico de quem está logado: fixo à esquerda no computador, gaveta no celular */
+.chat-home-only__historico {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  background: #f9fafb;
+  border-right: 1px solid #eef0f3;
+}
+
+.chat-home-only__historico-titulo {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.chat-home-only__menu,
+.chat-home-only__fechar {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .chat-home--only.tem-historico {
+    padding-left: 260px;
+  }
+}
+
+@media (max-width: 900px) {
+  .chat-home-only__menu,
+  .gpt-sb__icon-btn.chat-home-only__fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chat-home-only__menu {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    margin-right: 0.35rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #0c4a6e;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .tem-historico .chat-home-only__logo {
+    margin-right: auto;
+  }
+
+  .chat-home-only__historico {
+    z-index: 1001;
+    width: 280px;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+
+  .chat-home-only__historico.is-open {
+    visibility: visible;
+    transform: none;
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.2);
+  }
+
+  .chat-home-only__fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.45);
+  }
+}

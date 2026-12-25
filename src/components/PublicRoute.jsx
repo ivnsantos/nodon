@@ -24,7 +24,7 @@ const PublicRoute = ({ children }) => {
   }
 
   const pathname = location.pathname
-  const allowedPathsWhenLoggedIn = ['/verify-email', '/select-clinic', '/assinatura-pendente', '/usuario-inativo', '/checkout']
+  const allowedPathsWhenLoggedIn = ['/verify-email', '/select-clinic', '/assinatura-pendente', '/usuario-inativo']
   
   // Rotas públicas que devem ser acessíveis mesmo quando logado
   const publicPaths = [

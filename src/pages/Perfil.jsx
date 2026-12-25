@@ -15,7 +15,7 @@ import AlertModal from '../components/AlertModal'
 import './Perfil.css'
 import ChatInlineCheckout from '../components/GuestHomeChat/ChatInlineCheckout'
 import WhatsAppCard from '../components/WhatsApp/WhatsAppCard'
-import { isFreeTrialUser, FREE_INTERACTION_LIMIT, readFreeUses } from '../components/GuestHomeChat/guestHomeChatConfig'
+import { isFreeTrialUser } from '../components/GuestHomeChat/guestHomeChatConfig'
 import '../components/GuestHomeChat/GuestHomeChat.css'
 
 const Perfil = () => {
@@ -459,7 +459,7 @@ const Perfil = () => {
             <div className="perfil-plano-uso">
               <strong>Seu plano: Grátis</strong>
               <span>
-                {Math.max(0, FREE_INTERACTION_LIMIT - readFreeUses())} de {FREE_INTERACTION_LIMIT} interações grátis restantes no chat
+                Perguntas grátis todo dia no chat, com limite diário
               </span>
             </div>
             <ChatInlineCheckout context="perfil" onSuccess={handlePlanoComprado} />

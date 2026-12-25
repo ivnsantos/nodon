@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGoogle } from '@fortawesome/free-brands-svg-icons'
 import { useAuth } from '../../context/useAuth'
 import api from '../../utils/api'
-import { markFreeFunnel, writeFreeUses } from './guestHomeChatConfig'
+import { markFreeFunnel } from './guestHomeChatConfig'
 
 export default function ChatInlineRegister({ onSuccess, onGoogle, prefill }) {
   const { login } = useAuth()
@@ -91,7 +91,6 @@ export default function ChatInlineRegister({ onSuccess, onGoogle, prefill }) {
       }
 
       markFreeFunnel()
-      writeFreeUses(0)
       onSuccess?.(loginAttempt.user)
     } catch (err) {
       setError(err.message || 'Erro ao criar a conta. Tente novamente.')
@@ -103,9 +102,9 @@ export default function ChatInlineRegister({ onSuccess, onGoogle, prefill }) {
   return (
     <form className="guest-home-chat__panel" onSubmit={handleSubmit}>
       <div className="guest-home-chat__panel-head">
-        <span className="guest-home-chat__pill">Plano inicial grátis</span>
+        <span className="guest-home-chat__pill">Conta grátis</span>
         <h3>Crie sua conta e continue conversando</h3>
-        <p>Sem cartão. Você ganha 5 interações no chat da NODON.</p>
+        <p>Sem cartão. Você tem perguntas grátis todo dia no chat da NODON.</p>
       </div>
 
       {onGoogle && !prefill ? (
