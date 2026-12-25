@@ -94,7 +94,9 @@ export const streamAuthenticatedChat = async ({
   audioBlob,
   onChunk,
   clienteMasterId,
-  masterHeader = true
+  masterHeader = true,
+  voz, // { aoSom, aoFimDoSom, signal }: a resposta também vem falada
+  onTranscription
 }) => {
   const token = localStorage.getItem('token')
   if (!token) throw new Error('Faça login para continuar a conversa.')
@@ -122,6 +124,7 @@ export const streamAuthenticatedChat = async ({
   if (message?.trim()) payload.message = message.trim()
   if (images?.length) payload.images = images
   if (audioBlob) payload.audio = await blobToBase64(audioBlob)
+  if (voz) payload.voz = true
 
   const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
   const response = await fetch(`${baseURL}/chat/stream`, {
@@ -141,37 +144,62 @@ export const streamAuthenticatedChat = async ({
   let buffer = ''
   let chatText = ''
   let nextConversationId = conversationId || null
+  let aoTerminarTexto
+  let somOk = false
 
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) break
-    buffer += decoder.decode(value, { stream: true })
-    const lines = buffer.split('\n\n')
-    buffer = lines.pop() || ''
+  const ler = async () => {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split('\n\n')
+      buffer = lines.pop() || ''
 
-    for (const line of lines) {
-      if (!line.trim()) continue
-      const dataLine = line.startsWith('data: ') ? line.slice(6) : line
-      try {
-        const data = JSON.parse(dataLine)
-        if (data.conversationId) nextConversationId = data.conversationId
-        if (data.type === 'chunk' && data.content) {
-          chatText += data.content
-          onChunk?.(chatText)
-        } else if (data.type === 'done') {
-          if (data.response) chatText = data.response
-          onChunk?.(chatText)
-        } else if (data.type === 'error') {
-          throw new Error(data.message || 'Erro ao processar resposta')
-        } else if (data.response) {
-          chatText = data.response
-          onChunk?.(chatText)
+      for (const line of lines) {
+        if (!line.trim()) continue
+        const dataLine = line.startsWith('data: ') ? line.slice(6) : line
+        try {
+          const data = JSON.parse(dataLine)
+          if (data.conversationId) nextConversationId = data.conversationId
+          if (data.type === 'chunk' && data.content) {
+            chatText += data.content
+            onChunk?.(chatText)
+          } else if (data.type === 'som') {
+            voz?.aoSom(data.audio)
+          } else if (data.type === 'som-fim') {
+            somOk = data.ok
+          } else if (data.type === 'transcription') {
+            onTranscription?.(data.content)
+          } else if (data.type === 'done') {
+            if (data.response) chatText = data.response
+            onChunk?.(chatText)
+            aoTerminarTexto?.()
+          } else if (data.type === 'error') {
+            throw Object.assign(new Error(data.message || 'Erro ao processar resposta'), { codigo: data.code })
+          } else if (data.response) {
+            chatText = data.response
+            onChunk?.(chatText)
+          }
+        } catch (error) {
+          if (error instanceof SyntaxError) continue
+          throw error
         }
-      } catch (error) {
-        if (error instanceof SyntaxError) continue
-        throw error
       }
     }
+  }
+
+  if (voz) {
+    // O texto acaba antes da fala: devolve a resposta já e deixa o som chegando
+    let escrito = false
+    const parar = () => { if (escrito) reader.cancel().catch(() => {}) }
+    voz.signal?.addEventListener('abort', parar)
+    const leitura = ler()
+    leitura.then(() => voz.aoFimDoSom(somOk), () => voz.aoFimDoSom(false))
+    await Promise.race([leitura, new Promise((ok) => { aoTerminarTexto = ok })])
+    escrito = true
+    if (voz.signal?.aborted) parar()
+  } else {
+    await ler()
   }
 
   return { text: chatText || 'Recebi sua mensagem. Pode detalhar um pouco mais?', conversationId: nextConversationId }

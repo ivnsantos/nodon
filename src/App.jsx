@@ -54,6 +54,7 @@ import PrecificacaoCategoria from './pages/PrecificacaoCategoria'
 import AdminDashboard from './pages/AdminDashboard'
 import PrecificacaoProduto from './pages/PrecificacaoProduto'
 import Anotacoes from './pages/Anotacoes'
+import Galeria from './pages/Galeria'
 import AgendamentoPublico from './pages/AgendamentoPublico'
 import ConfirmarAgendamento from './pages/ConfirmarAgendamento'
 import { AuthProvider } from './context/AuthContext.jsx'
@@ -230,6 +231,7 @@ function App() {
                   <Route path="precificacao/produto/novo" element={<PrecificacaoProduto />} />
                   <Route path="precificacao/produto/:id/editar" element={<PrecificacaoProduto />} />
                   <Route path="anotacoes" element={<Anotacoes />} />
+                  <Route path="galeria" element={<Galeria />} />
                   <Route path="chat" element={<PlatformChat />} />
                   <Route path="perfil" element={<Perfil />} />
                   <Route path="clientes" element={<Clientes />} />

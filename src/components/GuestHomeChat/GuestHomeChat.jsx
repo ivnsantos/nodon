@@ -3,6 +3,9 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowUp, faImage, faMicrophone, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons'
+import ConversaVoz from '../Voz/ConversaVoz'
+import { temVoz, tipoDeGravacao } from '../../utils/voz'
+import { baixar, erroDe, guardarFotoPronta, pegarLevada, prepararFoto } from '../../utils/galeria'
 import { NODON_LOGO_LIGHT_BG } from '../../utils/nodonLogos'
 import { useAuth } from '../../context/useAuth'
 import ChatInlineRegister from './ChatInlineRegister'
@@ -23,6 +26,7 @@ import {
 import './GuestHomeChat.css'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const MAX_IMAGENS = 4
 export const CHAT_GOOGLE_PENDING_KEY = 'nodon_chat_google_pending'
 const CHAT_RESUME_KEY = 'nodon_chat_resume'
 
@@ -83,7 +87,11 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
   const [attachedImages, setAttachedImages] = useState([])
   const [audioBlob, setAudioBlob] = useState(null)
   const [isRecording, setIsRecording] = useState(false)
+  const [avisoFoto, setAvisoFoto] = useState('')
+  const [porVoz, setPorVoz] = useState(false)
   const listRef = useRef(null)
+  const ocupadoAgora = useRef(false)
+  const enviarAgora = useRef(null)
   const startedRef = useRef(false)
   const fileInputRef = useRef(null)
   const mediaRecorderRef = useRef(null)
@@ -227,7 +235,13 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
       audioBlob: extras.audioBlob,
       clienteMasterId: clienteMasterId || undefined,
       masterHeader,
+      voz: extras.voz,
+      onTranscription: (ouvido) => {
+        // No lugar de "Áudio enviado", o que a pessoa falou
+        setMessages((prev) => prev.map((msg, i) => (i === prev.length - 2 && msg.role === 'user' ? { ...msg, content: ouvido } : msg)))
+      },
       onChunk: (chunk) => {
+        extras.voz?.aoTexto(chunk)
         setMessages((prev) => {
           const next = [...prev]
           const last = next[next.length - 1]
@@ -255,30 +269,62 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
     })
   }
 
-  const processImageFiles = (files) => {
-    files.forEach((file) => {
-      if (!file.type.startsWith('image/')) return
-      const reader = new FileReader()
-      reader.onload = (event) => {
-        setAttachedImages((prev) => [
-          ...prev,
-          { id: Date.now() + Math.random(), data: event.target.result, name: file.name }
-        ])
-      }
-      reader.readAsDataURL(file)
+  const juntarImagens = (novas) => {
+    setAttachedImages((prev) => {
+      const todas = [...prev, ...novas]
+      if (todas.length > MAX_IMAGENS) setAvisoFoto(`Cada mensagem pode ter até ${MAX_IMAGENS} imagens.`)
+      return todas.slice(0, MAX_IMAGENS)
     })
+  }
+
+  // Reduz no navegador: envia mais rápido e cabe no limite do servidor
+  const processImageFiles = async (files) => {
+    setAvisoFoto('')
+    for (const file of files) {
+      if (!file.type.startsWith('image/') && !/\.hei[cf]$/i.test(file.name)) continue
+      try {
+        const { foto, miniatura } = await prepararFoto(file)
+        juntarImagens([{ id: Date.now() + Math.random(), data: foto, miniatura, name: file.name }])
+      } catch (error) {
+        setAvisoFoto(error.message)
+      }
+    }
+  }
+
+  // "Perguntar à NODON" na Galeria: a foto já chega anexada
+  useEffect(() => {
+    const item = embedded ? pegarLevada() : null
+    if (!item) return
+    baixar(item.id)
+      .then((blob) => prepararFoto(blob))
+      .then(({ foto }) => juntarImagens([{ id: item.id, data: foto, name: item.nome, daGaleria: true }]))
+      .catch((error) => setAvisoFoto(error.message))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // As fotos mandadas no chat ficam na Galeria. Se não couber, avisa sem atrapalhar a conversa.
+  const guardarNaGaleria = async (imagens) => {
+    for (const imagem of imagens) {
+      if (imagem.daGaleria) continue
+      try {
+        await guardarFotoPronta(imagem)
+      } catch (error) {
+        if (error.response?.status === 413) return setAvisoFoto(erroDe(error))
+        console.error('Galeria:', error)
+      }
+    }
   }
 
   const startRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      mediaRecorderRef.current = new MediaRecorder(stream, { mimeType: 'audio/webm' })
+      mediaRecorderRef.current = new MediaRecorder(stream, { mimeType: tipoDeGravacao() })
       audioChunksRef.current = []
       mediaRecorderRef.current.ondataavailable = (event) => {
         if (event.data.size > 0) audioChunksRef.current.push(event.data)
       }
       mediaRecorderRef.current.onstop = () => {
-        setAudioBlob(new Blob(audioChunksRef.current, { type: 'audio/webm' }))
+        setAudioBlob(new Blob(audioChunksRef.current, { type: (tipoDeGravacao() || 'audio/webm').split(';')[0] }))
         stream.getTracks().forEach((track) => track.stop())
       }
       mediaRecorderRef.current.start()
@@ -302,21 +348,25 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
     audioChunksRef.current = []
   }
 
-  const handleSend = async (raw) => {
-    const text = (typeof raw === 'string' ? raw : input).trim()
+  // falada: { audio, aoSom, aoTexto, aoFimDoSom, signal } quando vem da conversa por voz. Aí devolve o que aconteceu.
+  const handleSend = async (raw, falada) => {
+    const text = falada ? '' : (typeof raw === 'string' ? raw : input).trim()
     const imagesToSend = typeof raw === 'string' ? [] : [...attachedImages]
-    const audioToSend = typeof raw === 'string' ? null : audioBlob
+    const audioToSend = falada ? falada.audio : typeof raw === 'string' ? null : audioBlob
     const hasContent = Boolean(text || imagesToSend.length || audioToSend)
-    if (!hasContent || locked || isRecording) return
+    if (!hasContent || locked || isRecording) return { erro: 'Continue pelo chat.', fecha: true }
 
     if (stage === 'free' && freeUses >= FREE_INTERACTION_LIMIT) {
       setStage('paywall')
-      return
+      return { erro: 'Suas interações grátis acabaram.', fecha: true }
     }
 
-    setInput('')
+    if (!falada) {
+      setInput('')
+      setAudioBlob(null)
+    }
     setAttachedImages([])
-    setAudioBlob(null)
+    setAvisoFoto('')
     const history = messages.filter((msg) => !msg.intro).map(({ role, content }) => ({ role, content }))
     const userBits = []
     if (text) userBits.push(text)
@@ -327,6 +377,8 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
       { role: 'user', content: userBits.join('\n'), images: imagesToSend.map((img) => img.data) }
     ])
     setBusy(true)
+    ocupadoAgora.current = true
+    let fecha = false
 
     try {
       if (stage === 'guest') {
@@ -343,8 +395,10 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
 
       await sendAuthenticated(text, history, {
         images: imagesToSend.map((img) => img.data),
-        audioBlob: audioToSend
+        audioBlob: audioToSend,
+        voz: falada
       })
+      if (imagesToSend.length) guardarNaGaleria(imagesToSend)
 
       if (stage === 'free') {
         const nextUses = freeUses + 1
@@ -353,13 +407,37 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
         if (nextUses >= FREE_INTERACTION_LIMIT) {
           pushAssistant('Foi ótimo conversar com você! Essas foram suas 5 conversas grátis. Quando quiser seguir, é só escolher um plano aqui embaixo, sem pressa.')
           setStage('paywall')
+          fecha = true
         }
       }
+      return { fecha }
     } catch (error) {
-      pushAssistant(error.message || 'Não consegui responder agora. Tente de novo em instantes.')
+      const mensagem = error.message || 'Não consegui responder agora. Tente de novo em instantes.'
+      if (error.codigo === 'sem-fala' && falada) {
+        // Só barulho: a conversa por voz pede para repetir, sem deixar rastro no chat
+        setMessages((prev) => prev.slice(0, -2))
+        setAttachedImages(imagesToSend)
+      } else {
+        setMessages((prev) => [
+          ...(prev[prev.length - 1]?.typing && !prev[prev.length - 1].content ? prev.slice(0, -1) : prev),
+          { role: 'assistant', content: mensagem }
+        ])
+      }
+      return { erro: mensagem, codigo: error.codigo }
     } finally {
+      ocupadoAgora.current = false
       setBusy(false)
     }
+  }
+
+  enviarAgora.current = handleSend
+
+  const perguntarPorVoz = async (audio, opcoes) => {
+    let aoFimDoSom
+    const som = new Promise((ok) => { aoFimDoSom = ok })
+    // Interrompeu cedo: espera a resposta anterior terminar de ser guardada
+    for (let i = 0; i < 100 && ocupadoAgora.current; i++) await new Promise((ok) => setTimeout(ok, 200))
+    return { ...(await enviarAgora.current(undefined, { audio, ...opcoes, aoFimDoSom })), som }
   }
 
   const handleGoogleStart = () => {
@@ -469,6 +547,8 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
     }
   }
 
+  // Sem nada para enviar, o botão vira a conversa por voz (só com conta: a do visitante é uma prévia)
+  const mostraVoz = (stage === 'free' || stage === 'paid') && !input.trim() && !audioBlob && !isRecording && attachedImages.length === 0 && temVoz()
   const canSend = !locked && !isRecording && Boolean(input.trim() || audioBlob || attachedImages.length)
 
   return (
@@ -533,6 +613,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
             handleSend()
           }}
         >
+          {avisoFoto ? <p className="guest-home-chat__aviso" role="alert">{avisoFoto}</p> : null}
           {attachedImages.length > 0 ? (
             <div className="guest-home-chat__previews">
               {attachedImages.map((img) => (
@@ -628,9 +709,25 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
                 }
               }}
             />
-            <button type="submit" disabled={!canSend} aria-label="Enviar mensagem">
-              <FontAwesomeIcon icon={faArrowUp} />
-            </button>
+            {mostraVoz ? (
+              <button
+                key="voz"
+                type="button"
+                className="guest-home-chat__voz"
+                disabled={locked}
+                onClick={() => setPorVoz(true)}
+                aria-label="Conversar por voz"
+                title="Conversar por voz"
+              >
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 10v4M9.3 6v12M14.7 8.5v7M20 10.5v3" />
+                </svg>
+              </button>
+            ) : (
+              <button key="enviar" type="submit" disabled={!canSend} aria-label="Enviar mensagem">
+                <FontAwesomeIcon icon={faArrowUp} />
+              </button>
+            )}
           </div>
         </form>
         <p className="guest-home-chat__disclaimer">
@@ -638,6 +735,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
           diagnóstico, prescrição ou orientação de um profissional de saúde habilitado.
         </p>
       </div>
+      {porVoz ? <ConversaVoz aoPerguntar={perguntarPorVoz} aoFechar={() => setPorVoz(false)} /> : null}
     </div>
   )
 }

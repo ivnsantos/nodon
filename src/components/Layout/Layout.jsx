@@ -5,7 +5,7 @@ import {
   faChartBar, faUsers, faFileAlt, faComments, faSignOutAlt, faUserFriends,
   faBars, faTimes, faUserMd, faChevronLeft, faChevronRight, faUserCircle, faBuilding,
   faCalendarAlt, faClipboardQuestion, faComment, faDollarSign, faStickyNote,
-  faFileInvoiceDollar, faPenToSquare, faChevronDown, faBriefcaseMedical
+  faFileInvoiceDollar, faImages, faPenToSquare, faChevronDown, faBriefcaseMedical
 } from '@fortawesome/free-solid-svg-icons'
 import api from '../../utils/api'
 import { isFreeTrialUser } from '../GuestHomeChat/guestHomeChatConfig'
@@ -159,6 +159,7 @@ const Layout = () => {
     { path: '/app/feedback', label: 'Feedback', icon: faComment },
     { path: '/app/chat', label: 'Chat IA NODON', icon: faComments },
     { path: '/app/anotacoes', label: 'Anotações', icon: faStickyNote },
+    { path: '/app/galeria', label: 'Galeria', icon: faImages },
     { 
       path: '/app/perfil', 
       label: 'Perfil', 
@@ -187,7 +188,7 @@ const Layout = () => {
   if (limiteAnalises === 0) {
     // Plano sem análises: Chat IA, Anotações e Perfil (sem Dashboard)
     menuItems = menuItems.filter(item => 
-      (item.path === '/app/chat' || item.path === '/app/anotacoes' || item.path === '/app/perfil') &&
+      (item.path === '/app/chat' || item.path === '/app/anotacoes' || item.path === '/app/galeria' || item.path === '/app/perfil') &&
       item.path !== '/app' // Excluir Dashboard
     )
   } else {
@@ -202,6 +203,7 @@ const Layout = () => {
       menuItems = menuItems.filter(item => 
         item.path === '/app/chat' || 
         item.path === '/app/anotacoes' ||
+        item.path === '/app/galeria' ||
         item.path === '/app/perfil'
       )
     } else if (planoAcesso === 'all') {
@@ -219,7 +221,7 @@ const Layout = () => {
 
   // Itens de gestão (tudo que não é chat, anotações e perfil)
   const gestaoItems = menuItems.filter(
-    (item) => !['/app/chat', '/app/anotacoes', '/app/perfil'].includes(item.path)
+    (item) => !['/app/chat', '/app/anotacoes', '/app/galeria', '/app/perfil'].includes(item.path)
   )
   const gestaoAtiva = gestaoItems.some(
     (item) => location.pathname === item.path ||
@@ -358,6 +360,15 @@ const Layout = () => {
               {!sidebarMinimized && <span>Anotações</span>}
             </button>
           )}
+          <button
+            type="button"
+            className={`gpt-sb__item ${location.pathname === '/app/galeria' ? 'is-active' : ''}`}
+            onClick={() => { navigate('/app/galeria'); closeSidebar() }}
+            title="Galeria"
+          >
+            <FontAwesomeIcon icon={faImages} className="gpt-sb__ico" />
+            {!sidebarMinimized && <span>Galeria</span>}
+          </button>
 
           {/* Telas de gestão do consultório: só para planos com acesso completo */}
           {!freeTrial && gestaoItems.length > 0 && (

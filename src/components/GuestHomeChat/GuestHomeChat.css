@@ -112,6 +112,7 @@
   min-height: 46px;
 }
 
+.guest-home-chat__composer-row > .guest-home-chat__voz,
 .guest-home-chat__composer-row > button[type='submit'] {
   width: 46px;
   height: 46px;
@@ -1061,4 +1062,15 @@
 .guest-home-chat__login-hint a {
   color: #0369a1;
   font-weight: 700;
+}
+
+.guest-home-chat__voz svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.guest-home-chat__aviso {
+  margin: 0.2rem 0.4rem;
+  color: #b45309;
+  font-size: 0.85rem;
 }

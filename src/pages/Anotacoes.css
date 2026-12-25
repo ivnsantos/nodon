@@ -616,3 +616,57 @@
   }
 }
 
+/* Pastas */
+.anotacoes-botoes { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.anotacoes-botoes button { font-family: inherit; }
+.btn-nova-pasta { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.2rem; background: #fff; color: #0c4a6e; border: 1px solid #cbd5e1; border-radius: 0.5rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.btn-nova-pasta:hover:not(:disabled) { background: #f0f9ff; border-color: #0ea5e9; }
+.btn-nova-pasta:disabled { opacity: 0.6; cursor: not-allowed; }
+.anotacoes-busca { width: 100%; box-sizing: border-box; margin: 0 0 1.5rem; padding: 0.75rem 1rem; border: 1px solid #e2e8f0; border-radius: 0.6rem; background: #fff; color: #0f172a; font: inherit; font-size: 1rem; }
+.anotacoes-busca:focus { outline: none; border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15); }
+.anotacoes-dica { color: #64748b; line-height: 1.5; }
+.anotacoes-secao { font-size: 1rem; color: #334155; margin: 0 0 0.9rem; }
+.pastas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.9rem; margin-bottom: 1.6rem; }
+.pasta-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; min-width: 0; padding: 1rem; border: 1px solid #e2e8f0; border-top: 5px solid var(--pasta); border-radius: 12px; background: #fff; color: #0f172a; font: inherit; text-align: left; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.pasta-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); }
+.pasta-card__icone { font-size: 1.8rem; color: var(--pasta); filter: saturate(1.6) brightness(0.85); margin-bottom: 0.2rem; }
+.pasta-card strong { overflow-wrap: anywhere; }
+.pasta-card small { color: #64748b; }
+.pasta-topo { display: flex; align-items: center; gap: 0.4rem 1rem; flex-wrap: wrap; flex: 1 1 280px; min-width: 0; }
+.pasta-topo h1 { display: flex; align-items: center; gap: 0.6rem; min-width: 0; font-size: 1.6rem; background: none; -webkit-text-fill-color: currentColor; color: #0c4a6e; }
+.pasta-topo h1 span { overflow-wrap: anywhere; min-width: 0; }
+.pasta-topo h1 svg { filter: saturate(1.6) brightness(0.85); }
+.pasta-voltar { flex-basis: 100%; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0; border: 0; background: none; color: #0369a1; font: inherit; font-weight: 600; cursor: pointer; }
+.pasta-form { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; }
+.cores-grid--pequena { display: flex; flex-wrap: wrap; }
+.cores-grid--pequena .cor-option { width: 36px; height: 36px; }
+.form-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* Fotos das anotações */
+.nota-fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-bottom: 0.75rem; }
+.nota-fotos button { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: rgba(0, 0, 0, 0.08); cursor: pointer; }
+.nota-fotos .foto-mini, .nota-foto-mini .foto-mini, .foto-solta .foto-mini { width: 100%; height: 100%; }
+.nota-fotos__mais { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.5); color: #fff; font-weight: 700; font-size: 1.1rem; }
+.nota-fotos-form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.nota-foto-mini, .nota-foto-add { position: relative; width: 84px; height: 84px; border-radius: 10px; overflow: hidden; }
+.nota-foto-mini > button, .foto-solta__tirar { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(15, 23, 42, 0.7); color: #fff; font-size: 0.8rem; cursor: pointer; }
+.nota-foto-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; border: 2px dashed #94a3b8; background: #f8fafc; color: #334155; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.nota-foto-add svg { font-size: 1.3rem; color: #0ea5e9; }
+.fotos-soltas { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; }
+.foto-solta { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; }
+.foto-solta > button:first-child { display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; }
+.nota-foto-tela { position: fixed; inset: 0; z-index: 11000; display: flex; align-items: center; justify-content: center; padding: 4rem 0.5rem 3rem; background: rgba(0, 0, 0, 0.92); color: #fff; }
+.nota-foto-tela img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.nota-foto-tela button { position: absolute; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.nota-foto-tela__fechar { top: 0.75rem; right: 0.75rem; }
+.nota-foto-tela__seta--esq { left: 0.5rem; }
+.nota-foto-tela__seta--dir { right: 0.5rem; }
+.nota-foto-tela__conta { position: absolute; bottom: 1rem; font-size: 0.9rem; }
+@media (max-width: 768px) {
+  .anotacoes-botoes { width: 100%; }
+  .anotacoes-botoes button { flex: 1 1 auto; justify-content: center; }
+  .pasta-topo { flex-basis: auto; width: 100%; }
+  .pastas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .fotos-soltas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+  .form-linha { grid-template-columns: 1fr; gap: 1.5rem; }
+}
