@@ -5,7 +5,7 @@ import api from '../../utils/api'
 import { mapPlanosCheckout } from '../../utils/checkoutPlans'
 import { getCicloFromPlano } from '../../utils/planoCiclo'
 import { trackConversion, trackEvent, trackPlanSelection } from '../../utils/gtag'
-import { CUPOM_PADRAO } from '../../utils/cupomPadrao'
+import { aceitaCupom, CUPOM_PADRAO } from '../../utils/cupomPadrao'
 import { useAuth } from '../../context/useAuth'
 import { clearFreeFunnel } from './guestHomeChatConfig'
 
@@ -189,8 +189,9 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat', inicia
   }, [step])
 
   const discount = parseFloat(appliedCoupon?.discountValue) || 0
+  const descontoDo = (plan) => (aceitaCupom(plan) ? discount : 0)
   const price = useMemo(
-    () => applyDiscount(parseFloat(selectedPlan?.price) || 0, discount),
+    () => applyDiscount(parseFloat(selectedPlan?.price) || 0, descontoDo(selectedPlan)),
     [selectedPlan, discount]
   )
   const cicloInfo = selectedPlan ? getCicloFromPlano(selectedPlan) : { periodoCurto: '/mês' }
@@ -390,7 +391,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat', inicia
         creditCardToken: token,
         ...(lastFourDigits && { creditCardNumber: lastFourDigits }),
         ...(brand && { creditCardBrand: brand }),
-        ...(appliedCoupon ? { couponName: appliedCoupon.name } : {})
+        ...(appliedCoupon && aceitaCupom(selectedPlan) ? { couponName: appliedCoupon.name } : {})
       })
 
       const outerData = response.data?.data
@@ -425,10 +426,10 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat', inicia
 
   const priceLine = (plan) => (
     <>
-      {plan.oldPrice || discount > 0 ? (
+      {plan.oldPrice || descontoDo(plan) > 0 ? (
         <s className="gc-co__old">{formatMoney(plan.oldPrice || plan.price)}</s>
       ) : null}
-      <strong>{formatMoney(applyDiscount(plan.price, discount))}</strong>
+      <strong>{formatMoney(applyDiscount(plan.price, descontoDo(plan)))}</strong>
       <small>{getCicloFromPlano(plan).periodoCurto}</small>
     </>
   )
@@ -473,7 +474,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat', inicia
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
-            {appliedCoupon && discount > 0 ? (
+            {appliedCoupon && descontoDo(selectedPlan) > 0 ? (
               <p className="gc-co__note">Desconto de {discount}% já aplicado (cupom {appliedCoupon.name}).</p>
             ) : null}
           </div>
@@ -524,7 +525,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat', inicia
                       {plan.badge ? <em>{plan.badge}</em> : null}
                     </strong>
                     {plan.ciclo > 1 ? (
-                      <small>Sai por {formatMoney(applyDiscount(plan.price, discount) / plan.ciclo)} por mês</small>
+                      <small>Sai por {formatMoney(applyDiscount(plan.price, descontoDo(plan)) / plan.ciclo)} por mês</small>
                     ) : plan.patients ? (
                       <small>{plan.patients}</small>
                     ) : null}
@@ -536,7 +537,7 @@ export default function ChatInlineCheckout({ onSuccess, context = 'chat', inicia
           </div>
 
           {appliedCoupon && discount > 0 ? (
-            <p className="gc-co__note">Cupom {appliedCoupon.name} aplicado: {discount}% de desconto. Os preços acima já têm o desconto.</p>
+            <p className="gc-co__note">Cupom {appliedCoupon.name}: {discount}% de desconto no {plans.filter(aceitaCupom).map((p) => p.name).join(' e ')}, já no preço acima. O Mensal não tem cupom.</p>
           ) : null}
           {couponOpen ? (
             <div className="guest-home-chat__coupon">

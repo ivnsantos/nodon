@@ -26,6 +26,7 @@ import headerVideo from '../video/header.mp4'
 import didaticaVideo from '../video/didatica.mp4'
 import precificacaoVideo from '../video/precificacao.mp4'
 import { getCicloFromPlano } from '../utils/planoCiclo'
+import { aceitaCupom } from '../utils/cupomPadrao'
 import { isPlanoChatExcluirDentista, resolvePlanoBadge, resolvePlanoFeatured } from '../utils/planosSaude'
 import './LPDentistaPROv2.css'
 import './LPDentistaPRO_plans.css'
@@ -36,7 +37,7 @@ import LoginShortcut from '../components/LoginShortcut/LoginShortcut'
 const PricingCard = ({ 
   plano, 
   index, 
-  cupomValido, 
+  cupomValido: cupomAtivo, 
   cupomData, 
   cupomCode, 
   formatarValor, 
@@ -45,6 +46,7 @@ const PricingCard = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState(false)
 
+  const cupomValido = cupomAtivo && aceitaCupom(plano)
   const valorOriginal = Number(plano.valorOriginal) || 0
   const valorPromocional = plano.valorPromocional !== null && plano.valorPromocional !== undefined 
     ? Number(plano.valorPromocional) 

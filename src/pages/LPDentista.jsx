@@ -408,7 +408,7 @@ const LPDentista = () => {
                     maximumFractionDigits: 0
                   })}% de desconto
                 </strong>{' '}
-                aplicado.
+                no Trimestral.
               </span>
             ) : cupomValido ? (
               <span>Cupom <strong>{cupomCode}</strong> ativo! Desconto aplicado</span>

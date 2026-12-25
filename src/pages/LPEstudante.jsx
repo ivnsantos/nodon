@@ -300,7 +300,7 @@ const LPEstudante = () => {
               
               return (
                 <span>
-                  Cupom <strong>{cupomCode}</strong> ativo! {percentual}% de desconto aplicado.
+                  Cupom <strong>{cupomCode}</strong> ativo! {percentual}% de desconto no Trimestral.
                 </span>
               );
             })()}

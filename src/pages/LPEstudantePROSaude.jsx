@@ -746,8 +746,8 @@ const LPEstudantePROSaude = () => {
             <div className="faq-item">
               <h3>Como funciona o cupom MILAFAZODONTO?</h3>
               <p>
-                O cupom MILAFAZODONTO oferece desconto especial no Plano Estudante. Basta inserir o código 
-                no checkout e o desconto será aplicado automaticamente no valor da sua assinatura mensal.
+                O cupom MILAFAZODONTO oferece desconto especial no Trimestral. Basta inserir o código 
+                no checkout e o desconto será aplicado automaticamente no valor do plano Trimestral.
               </p>
             </div>
 

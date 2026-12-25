@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCheckCircle, faChevronDown, faTag } from '@fortawesome/free-solid-svg-icons'
 import { getCicloFromPlano } from '../../utils/planoCiclo'
+import { aceitaCupom } from '../../utils/cupomPadrao'
 import './PlanoSaudeCard.css'
 
 const arredondarMoeda = (valor) => Math.round((Number(valor) || 0) * 100) / 100
@@ -30,7 +31,7 @@ const PlanoSaudeCard = ({
   index = 0,
   features,
   tagline,
-  cupomValido = false,
+  cupomValido: cupomAtivo = false,
   cupomData = null,
   cupomLabel = '',
   onSelect,
@@ -39,6 +40,7 @@ const PlanoSaudeCard = ({
   showTokens = true
 }) => {
   const [expanded, setExpanded] = useState(defaultExpanded)
+  const cupomValido = cupomAtivo && aceitaCupom(plano)
 
   const planoId = plano.id || `plano-${index}`
   const nomePlano = plano.nome || 'Plano'

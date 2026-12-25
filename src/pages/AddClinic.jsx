@@ -10,6 +10,7 @@ import {
 import { NODON_LOGO_LIGHT_BG as nodoLogo } from '../utils/nodonLogos'
 import api from '../utils/api'
 import { useAuth } from '../context/useAuth'
+import { aceitaCupom } from '../utils/cupomPadrao'
 import { getCicloFromPlano } from '../utils/planoCiclo'
 import './Checkout.css'
 
@@ -119,6 +120,11 @@ const AddClinic = () => {
       return false
     }
 
+    if (!aceitaCupom(selectedPlan)) {
+      showAlert('O plano Mensal não aceita cupom')
+      return false
+    }
+
     // Garantir que o código do cupom sempre seja enviado em maiúsculas
     const codigoNormalizado = code.toString().toUpperCase().trim()
 
@@ -207,6 +213,16 @@ const AddClinic = () => {
 
   const handlePlanSelect = (plan) => {
     setSelectedPlan(plan)
+    // O desconto acompanha o plano escolhido; o Mensal não tem cupom
+    if (couponApplied && !aceitaCupom(plan)) {
+      setCouponApplied(false)
+      setAppliedCoupon(null)
+      setCouponCode('')
+      setDiscount(0)
+      setDiscountValue(0)
+    } else if (couponApplied) {
+      setDiscountValue(((Number(plan.price) || 0) * discount) / 100)
+    }
     if (currentStep === 1) {
       setCurrentStep(2)
     }

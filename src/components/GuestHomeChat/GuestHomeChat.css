@@ -514,6 +514,17 @@
   background: #0ea5e9;
 }
 
+/* Preço cheio em cima do preço com desconto: não encosta no nome do plano */
+.gc-co__plan .gc-co__price {
+  flex: none;
+  max-width: 8.5rem;
+}
+
+.gc-co__plan .gc-co__old {
+  flex-basis: 100%;
+  text-align: right;
+}
+
 .gc-co__plan-info {
   flex: 1;
   min-width: 0;
