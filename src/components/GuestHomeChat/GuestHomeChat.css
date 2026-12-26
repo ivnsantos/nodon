@@ -1057,7 +1057,30 @@
   font-size: 0.85rem;
 }
 
-/* Celular: a apresentação inteira cabe na primeira tela. Os recursos viram etiquetas, só com o nome. */
+/* Os recursos da apresentação viram etiquetas, só com o nome */
+.guest-home-chat__msg--intro .guest-home-chat__md ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guest-home-chat__msg--intro .guest-home-chat__md li {
+  margin: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #e0f2fe;
+  font-size: 0;
+  line-height: 1.4;
+}
+
+.guest-home-chat__msg--intro .guest-home-chat__md li strong {
+  font-size: 0.8rem;
+}
+
+/* Celular: a apresentação inteira cabe na primeira tela */
 @media (max-width: 720px) {
   .guest-home-chat.is-empty .guest-home-chat__hero {
     margin-bottom: 0;
@@ -1083,24 +1106,63 @@
   }
 
   .guest-home-chat__msg--intro .guest-home-chat__md ul {
-    display: flex;
-    flex-wrap: wrap;
     gap: 0.3rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .guest-home-chat__msg--intro .guest-home-chat__md li {
-    margin: 0;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    background: #e0f2fe;
-    font-size: 0;
-    line-height: 1.4;
   }
 
   .guest-home-chat__msg--intro .guest-home-chat__md li strong {
     font-size: 0.75rem;
+  }
+}
+
+/* Números da NODON, acima da apresentação */
+.guest-home-chat__numeros {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  animation: gc-fade-up 0.55s ease 0.15s both;
+}
+
+.guest-home-chat__numeros li {
+  flex: 0 1 11rem;
+  padding: 0 0.75rem;
+  text-align: center;
+}
+
+.guest-home-chat__numeros li + li {
+  border-left: 1px solid #e2e8f0;
+}
+
+.guest-home-chat__numeros strong {
+  display: block;
+  color: #0369a1;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.guest-home-chat__numeros span {
+  color: #475569;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 720px) {
+  .guest-home-chat__numeros {
+    margin-bottom: 0.5rem;
+  }
+
+  .guest-home-chat__numeros li {
+    flex: 1 1 0;
+    padding: 0 0.4rem;
+  }
+
+  .guest-home-chat__numeros strong {
+    font-size: 1.2rem;
+  }
+
+  .guest-home-chat__numeros span {
+    display: block;
+    font-size: 0.68rem;
   }
 }

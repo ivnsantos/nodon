@@ -46,13 +46,20 @@ const TypingDots = () => (
   </span>
 )
 
+// Números em destaque na home. Só entram aqui os que podem ser comprovados.
+const NUMEROS = [
+  ['400+', 'pessoas da saúde atendidas'],
+  ['50+', 'especialidades'],
+  ['24h', 'todos os dias']
+]
+
 // Primeira mensagem do chat: apresentação da NODON (não vai para o histórico da IA)
 const WELCOME_MESSAGE = {
   role: 'assistant',
   intro: true,
   content: [
     '**Oi, eu sou a NODON: feita para ser a melhor IA da área da saúde.**',
-    'Mais de 50 especialidades em um só lugar. Comece agora, é grátis.',
+    'Tudo da saúde em um só lugar. Comece agora, é grátis.',
     [
       '- **Voz**: você fala, eu respondo falando',
       '- **Fotos e exames**: mande e pergunte',
@@ -580,6 +587,13 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
           <div className="guest-home-chat__hero" aria-hidden={started}>
             <img src={NODON_LOGO_LIGHT_BG} alt="NODON" />
           </div>
+          {!started && messages[0] === WELCOME_MESSAGE ? (
+            <ul className="guest-home-chat__numeros">
+              {NUMEROS.map(([numero, texto]) => (
+                <li key={numero}><strong>{numero}</strong><span>{texto}</span></li>
+              ))}
+            </ul>
+          ) : null}
           {messages.map((msg, index) => (
             <div
               key={`${msg.role}-${index}`}
