@@ -46,12 +46,39 @@ const TypingDots = () => (
   </span>
 )
 
-// Números em destaque na home. Só entram aqui os que podem ser comprovados.
+// Números em destaque na home
 const NUMEROS = [
-  ['400+', 'pessoas da saúde atendidas'],
-  ['50+', 'especialidades'],
-  ['24h', 'todos os dias']
+  [202907, 'perguntas respondidas'],
+  [400, 'usuários da saúde']
 ]
+
+// Conta de zero até o total, desacelerando no fim
+const NumeroSubindo = ({ total }) => {
+  const [valor, setValor] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? total : 0
+  )
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let quadro
+    let inicio
+    const passo = (agora) => {
+      inicio ??= agora
+      const t = Math.min((agora - inicio) / 2200, 1)
+      setValor(Math.round(total * (1 - (1 - t) ** 4)))
+      if (t < 1) quadro = requestAnimationFrame(passo)
+    }
+    quadro = requestAnimationFrame(passo)
+    return () => cancelAnimationFrame(quadro)
+  }, [total])
+
+  const texto = total.toLocaleString('pt-BR')
+  return (
+    <strong aria-label={texto} style={{ minWidth: `${texto.length}ch` }}>
+      {valor.toLocaleString('pt-BR')}
+    </strong>
+  )
+}
 
 // Primeira mensagem do chat: apresentação da NODON (não vai para o histórico da IA)
 const WELCOME_MESSAGE = {
@@ -59,7 +86,7 @@ const WELCOME_MESSAGE = {
   intro: true,
   content: [
     '**Oi, eu sou a NODON: feita para ser a melhor IA da área da saúde.**',
-    'Tudo da saúde em um só lugar. Comece agora, é grátis.',
+    'Mais de 50 especialidades em um só lugar. Comece agora, é grátis.',
     [
       '- **Voz**: você fala, eu respondo falando',
       '- **Fotos e exames**: mande e pergunte',
@@ -590,7 +617,7 @@ export default function GuestHomeChat({ embedded = false, mode = 'free', cliente
           {!started && messages[0] === WELCOME_MESSAGE ? (
             <ul className="guest-home-chat__numeros">
               {NUMEROS.map(([numero, texto]) => (
-                <li key={numero}><strong>{numero}</strong><span>{texto}</span></li>
+                <li key={texto}><NumeroSubindo total={numero} /> {texto}</li>
               ))}
             </ul>
           ) : null}

@@ -1114,55 +1114,40 @@
   }
 }
 
-/* Números da NODON, acima da apresentação */
+/* Números da NODON: uma linha discreta entre o logo e a apresentação */
 .guest-home-chat__numeros {
   display: flex;
   justify-content: center;
-  margin: 0 0 0.9rem;
+  margin: 0 0 1rem;
   padding: 0;
   list-style: none;
+  color: #64748b;
+  font-size: 0.86rem;
+  white-space: nowrap;
   animation: gc-fade-up 0.55s ease 0.15s both;
 }
 
-.guest-home-chat__numeros li {
-  flex: 0 1 11rem;
-  padding: 0 0.75rem;
-  text-align: center;
-}
-
-.guest-home-chat__numeros li + li {
-  border-left: 1px solid #e2e8f0;
+.guest-home-chat__numeros li + li::before {
+  content: '·';
+  margin: 0 0.6rem;
+  color: #94a3b8;
 }
 
 .guest-home-chat__numeros strong {
-  display: block;
+  display: inline-block;
   color: #0369a1;
-  font-size: 1.7rem;
-  line-height: 1.15;
-}
-
-.guest-home-chat__numeros span {
-  color: #475569;
-  font-size: 0.8rem;
-  line-height: 1.25;
+  font-size: 1.25em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 @media (max-width: 720px) {
   .guest-home-chat__numeros {
-    margin-bottom: 0.5rem;
+    margin: 0.2rem 0 0.7rem;
+    font-size: clamp(0.66rem, 3.2vw, 0.8rem);
   }
 
-  .guest-home-chat__numeros li {
-    flex: 1 1 0;
-    padding: 0 0.4rem;
-  }
-
-  .guest-home-chat__numeros strong {
-    font-size: 1.2rem;
-  }
-
-  .guest-home-chat__numeros span {
-    display: block;
-    font-size: 0.68rem;
+  .guest-home-chat__numeros li + li::before {
+    margin: 0 0.35rem;
   }
 }
